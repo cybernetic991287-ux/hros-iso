@@ -1,4 +1,4 @@
-//! HrBud's AI brain: Ollama running on this computer. The backend downloads it into the
+//! GoAssist's AI brain: Ollama running on this computer. The backend downloads it into the
 //! hros-data folder (or uses an Ollama that's already running) and passes the chat through.
 
 use crate::http::{self, j, Req, Res};

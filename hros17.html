@@ -422,7 +422,7 @@ html.dark .sh-tabs span{color:#9aa6b8}
 .set .meter{height:10px;max-width:420px;background:#d3d7de;margin:8px 0 14px}
 .set .meter i{display:block;height:100%;background:var(--accent)}
 
-/* HrBud — refreshed assistant workspace */
+/* GoAssist — refreshed assistant workspace */
 .bud{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 12% 0%,rgba(72,111,255,.16),transparent 44%),#0b111b;color:#eaf0fb;font-family:inherit}
 .bud-h{flex:none;padding:13px 15px;background:linear-gradient(120deg,#1b2d4a,#39266a 70%,#5431a1);font-weight:650;display:flex;align-items:center;gap:11px;color:#fff;border-bottom:1px solid rgba(255,255,255,.13)}
 .bud-avatar{width:36px;height:36px;display:grid;place-items:center;flex:none;border-radius:12px;background:linear-gradient(145deg,#57b5ff,#8b5cf6);box-shadow:0 5px 18px #0004}
@@ -650,7 +650,7 @@ html.dark .nt-it.on{background:#1b212b}
 @media (prefers-reduced-motion:reduce){.win,#start,#sres,#cal,#fly,#toast,.bud-b{animation:none}*{transition:none!important}}
 /* hrbud-upgraded */
  
-/* ===== HrBud upgrade: visuals & effects ===== */
+/* ===== GoAssist upgrade: visuals & effects ===== */
 @keyframes budFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 @keyframes budDot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-5px);opacity:1}}
 @keyframes budIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
@@ -685,7 +685,7 @@ html.dark .nt-it.on{background:#1b212b}
 .bud-stat{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:4px}
 .bud-stat span{color:#8fa6c8}
 @media (prefers-reduced-motion:reduce){.bud-h,.bud-live,.bud-typing i{animation:none}}
-/* ===== HrBud v3: refined look & motion (overrides earlier HrBud rules) ===== */
+/* ===== GoAssist v3: refined look & motion (overrides earlier GoAssist rules) ===== */
 @keyframes b3Aurora{0%{transform:translate(-8%,-6%) scale(1)}50%{transform:translate(8%,6%) scale(1.15)}100%{transform:translate(-8%,-6%) scale(1)}}
 @keyframes b3Ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
 @keyframes b3Wave{0%,60%,100%{transform:translateY(0) scale(.8);opacity:.4}30%{transform:translateY(-6px) scale(1.1);opacity:1}}
@@ -755,7 +755,7 @@ html.dark .nt-it.on{background:#1b212b}
   </div>
   <div id="bar">
     <button id="startBtn" title="Start Menu" aria-label="Start Menu"><b>Start Menu</b></button>
-    <div id="search" role="search"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l5 5"/></svg><input id="q" type="text" placeholder="Search apps, files, notes, settings, answers…" aria-label="Search apps, commands, HrBud and windows" autocomplete="off" spellcheck="false"></div>
+    <div id="search" role="search"><svg viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l5 5"/></svg><input id="q" type="text" placeholder="Search apps, files, notes, settings, answers…" aria-label="Search apps, commands, GoAssist and windows" autocomplete="off" spellcheck="false"></div>
     <div id="tasks"></div>
     <div id="tray">
       <svg id="wifi" class="opt" viewBox="0 0 16 16" role="img" aria-label="Network"><title>Network</title><path class="w" d="M6.2 9.6a2.6 2.6 0 013.6 0"/><path class="w" d="M4.1 7.6a5.5 5.5 0 017.8 0"/><path class="w" d="M2 5.5a8.5 8.5 0 0112 0"/><circle class="fc dot" cx="8" cy="11.6" r=".95"/><path class="off" d="M2.5 2.5l11 11" style="display:none"/></svg>
@@ -1052,9 +1052,9 @@ function buildShell(){
       '<button type="button" data-dash-open="rust"><b>⌁ Rust Editor</b><small>Write code</small></button>'+
       '<button type="button" data-dash-open="sheet"><b>▦ HrSheets</b><small>Open spreadsheet</small></button>'+
       '<button type="button" data-dash-open="set"><b>⚙ Settings</b><small>Personalise Go</small></button>'+
-      '<button type="button" data-dash-open="bud"><b>✦ HrBud</b><small>Ask questions and troubleshoot</small></button>'+
+      '<button type="button" data-dash-open="bud"><b>✦ GoAssist</b><small>Ask questions and troubleshoot</small></button>'+
       '<button type="button" data-dash-open="market"><b>▣ Web Apps</b><small>Browse and install apps</small></button>'+
-    '</div><div class="dash-foot"><strong>Workspace status</strong>Local browser workspace is ready. Search for apps, open HrBud, or visit Web Apps to install optional apps. Settings and supported app data are stored in this browser.</div></section>';
+    '</div><div class="dash-foot"><strong>Workspace status</strong>Local browser workspace is ready. Search for apps, open GoAssist, or visit Web Apps to install optional apps. Settings and supported app data are stored in this browser.</div></section>';
   var dashList=apps.querySelector("#dashAppList");
   var coarse=window.matchMedia&&matchMedia("(pointer:coarse)").matches;
   ORDER.forEach(function(id){
@@ -1383,7 +1383,7 @@ function buildItems(){
 var sFilter="all",sCounts={};
 var SRCAT={"Calculator":"answer","Open windows":"windows","Apps":"apps","Web Apps":"apps","Terminal":"commands","Calendar notes":"calendar"};
 var SRORDER=["answer","windows","apps","contacts","settings","files","notes","mail","calendar","help","commands","web","ask"];
-var SRTITLE={answer:"Answer",windows:"Open windows",apps:"Apps",settings:"Settings",files:"Files",notes:"Notes",help:"Help & how-to",commands:"Commands",calendar:"Calendar",mail:"Email",contacts:"Contacts",web:"Web",ask:"Ask HrBud"};
+var SRTITLE={answer:"Answer",windows:"Open windows",apps:"Apps",settings:"Settings",files:"Files",notes:"Notes",help:"Help & how-to",commands:"Commands",calendar:"Calendar",mail:"Email",contacts:"Contacts",web:"Web",ask:"Ask GoAssist"};
 var SRCAP={answer:2,windows:3,apps:4,settings:4,files:5,notes:3,help:3,commands:3,calendar:3,mail:4,contacts:3,web:1,ask:1};
 var SRCHIPS=[["all","All"],["apps","Apps"],["files","Files"],["notes","Notes"],["settings","Settings"],["help","Help"],["commands","Commands"],["calendar","Calendar"],["mail","Email"],["contacts","Contacts"]];
 function srScore(it,ql){
@@ -1548,7 +1548,7 @@ $("#lgForm").addEventListener("submit",function(e){
   var okPw=window.HrOSAuth?window.HrOSAuth.check(inp.value):inp.value===PW;
   if(okPw){
     er.style.color="";er.textContent="";
-    unlock();toast("Welcome to Go 18");
+    unlock();toast((window.GoRoast&&GoRoast.on())?GoRoast.login():"Welcome to Go 18");
   }
   else{
     er.style.color="";
@@ -2280,7 +2280,7 @@ function buildSettings(body,ctx){
   var wrap=document.createElement("div");wrap.className="set";
   var nav=document.createElement("nav"),main=document.createElement("main");
   wrap.appendChild(nav);wrap.appendChild(main);body.appendChild(wrap);
-  var TABS=[["person","Personalization"],["system","System"],["bud","HrBud"],["net","Network"],["batt","Battery"],["about","About"]],tab="person",lat="",timer;
+  var TABS=[["person","Personalization"],["system","System"],["bud","GoAssist"],["net","Network"],["batt","Battery"],["about","About"]],tab="person",lat="",timer;
   if(window.HrOSX)TABS=TABS.slice(0,2).concat(HrOSX.tabs,TABS.slice(2));
   if(ctx&&ctx.opt&&ctx.opt.tab)tab=ctx.opt.tab;
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
@@ -2403,15 +2403,15 @@ function buildSettings(body,ctx){
       n.appendChild(document.createTextNode(""));
       main.appendChild(n);
     }else if(tab==="bud"){
-      main.appendChild(el("h3","","HrBud"));
-      main.appendChild(el("p","note","Control whether HrBud can use activity from inside this Go page to give contextual help. This does not track other browser tabs or your device."));
+      main.appendChild(el("h3","","GoAssist"));
+      main.appendChild(el("p","note","Control whether GoAssist can use activity from inside this Go page to give contextual help. This does not track other browser tabs or your device."));
       var bt=el("label","row"),bs=el("input","toggle-slider");
-      bs.type="checkbox";bs.checked=!!S.budTracking;bs.id="setBudTracking";bs.setAttribute("role","switch");bs.setAttribute("aria-label","Allow HrBud to use Go tab and terminal context");bs.setAttribute("aria-valuetext",S.budTracking?"On":"Off");
-      var btxt=el("span","","HrBud tab tracking / workspace context");
-      var bstate=el("small","",S.budTracking?"On — HrBud can use open-window and terminal-error context.":"Off — HrBud will not collect or show new workspace context.");bstate.style.cssText="display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4";btxt.appendChild(bstate);
-      bs.onchange=function(){S.budTracking=bs.checked;bs.setAttribute("aria-valuetext",S.budTracking?"On":"Off");if(!S.budTracking){HRBUD_TERMINAL_CONTEXT={command:"",output:"",error:"",time:0};HRBUD_ACTIVE_TERMINAL_COMMAND="";}save();bstate.textContent=S.budTracking?"On — HrBud can use open-window and terminal-error context.":"Off — HrBud will not collect or show new workspace context.";document.dispatchEvent(new CustomEvent("hrbud-tracking-changed",{detail:{enabled:S.budTracking}}));toast(S.budTracking?"HrBud context tracking enabled":"HrBud context tracking disabled")};
+      bs.type="checkbox";bs.checked=!!S.budTracking;bs.id="setBudTracking";bs.setAttribute("role","switch");bs.setAttribute("aria-label","Allow GoAssist to use Go tab and terminal context");bs.setAttribute("aria-valuetext",S.budTracking?"On":"Off");
+      var btxt=el("span","","GoAssist tab tracking / workspace context");
+      var bstate=el("small","",S.budTracking?"On — GoAssist can use open-window and terminal-error context.":"Off — GoAssist will not collect or show new workspace context.");bstate.style.cssText="display:block;color:var(--muted);font-size:11px;margin-top:4px;line-height:1.4";btxt.appendChild(bstate);
+      bs.onchange=function(){S.budTracking=bs.checked;bs.setAttribute("aria-valuetext",S.budTracking?"On":"Off");if(!S.budTracking){HRBUD_TERMINAL_CONTEXT={command:"",output:"",error:"",time:0};HRBUD_ACTIVE_TERMINAL_COMMAND="";}save();bstate.textContent=S.budTracking?"On — GoAssist can use open-window and terminal-error context.":"Off — GoAssist will not collect or show new workspace context.";document.dispatchEvent(new CustomEvent("hrbud-tracking-changed",{detail:{enabled:S.budTracking}}));toast(S.budTracking?"GoAssist context tracking enabled":"GoAssist context tracking disabled")};
       bt.appendChild(bs);bt.appendChild(btxt);main.appendChild(bt);
-      main.appendChild(el("p","note","When Off, HrBud still works when you message it, but it will not use the list of open Go windows or retain terminal errors for troubleshooting. Dictionary and encyclopedia lookups continue to work."));
+      main.appendChild(el("p","note","When Off, GoAssist still works when you message it, but it will not use the list of open Go windows or retain terminal errors for troubleshooting. Dictionary and encyclopedia lookups continue to work."));
     }else if(tab==="net"){
       var ni=TRAY.net();
       main.appendChild(el("h3","","Network"));
@@ -2876,7 +2876,7 @@ register("notes",{title:"Notes",label:"Notes",desc:"Write and keep notes with ti
         return fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(safe))
           .then(function(r){if(!r.ok)throw new Error("not found");return r.json()})
           .then(function(data){var e=data&&data[0],d=e&&e.meanings&&e.meanings[0]&&e.meanings[0].definitions&&e.meanings[0].definitions[0];return d?"I couldn't find an encyclopedia article, but here's a dictionary definition of ‘"+safe+"’: "+d.definition:"I couldn't find an encyclopedia summary for ‘"+safe+"’. Check the spelling or try a different topic."})
-          .catch(function(){return "I couldn't look up ‘"+safe+"’. HrBud's encyclopedia and dictionary lookups need an internet connection."});
+          .catch(function(){return "I couldn't look up ‘"+safe+"’. GoAssist's encyclopedia and dictionary lookups need an internet connection."});
       });
   }
 
@@ -2911,16 +2911,16 @@ register("notes",{title:"Notes",label:"Notes",desc:"Write and keep notes with ti
   function reply(t,say){
     var q=t.trim(),l=q.toLowerCase().replace(/[?!.]+$/,""),m,b,n,i;
     if(!l)return "Say something and I'll help.";
-    if(/^(hi|hello|hey|yo|sup)\b/.test(l))return "Hey! I'm HrBud. ask for dictionary definitions or encyclopedia-style topic summaries, open Web Apps, do math, or manage apps. Type help to see more.";
+    if(/^(hi|hello|hey|yo|sup)\b/.test(l))return "Hey! I'm GoAssist. ask for dictionary definitions or encyclopedia-style topic summaries, open Web Apps, do math, or manage apps. Type help to see more.";
     if(/\b(help|what can you do|commands)\b/.test(l))return "Try:\n- battery / wifi\n- open settings, open rust\n- what is 12*7\n- add note buy milk / show notes\n- wallpaper dusk / accent purple\n- 24 hour clock / dark mode\n- what's open / lock / clean up\n- run diagnostics / diagnose sheet\n- storage, performance, uptime\n- timer 5 minutes / password\n- 8 ball will I win?, rock, choose a or b\n- fortune, guess the number\n- flip a coin, roll a dice, tell me a joke\n- define serendipity / meaning of curious\n- explain photosynthesis / tell me about Singapore\n- open Web Apps to install HTML Studio or HrDraw";
     if(/\b(what am i doing|what am i working on|current context|what is open|what's open|what do you see)\b/.test(l)){
-      if(S.budTracking===false)return "HrBud workspace tracking is Off. Turn it on in Settings > HrBud if you want me to use open-window and terminal-error context.";
+      if(S.budTracking===false)return "GoAssist workspace tracking is Off. Turn it on in Settings > GoAssist if you want me to use open-window and terminal-error context.";
       var active=order.length?order.map(function(k){return wins[k].title+(wins[k].min?" (minimized)":"")}).join(", "):"no app windows are open";
       var tc=HRBUD_TERMINAL_CONTEXT;
       return "Go context snapshot\nOpen windows: "+active+".\nLast terminal command: "+(tc&&tc.command?tc.command:"none recorded this session")+(tc&&tc.error?"\nLatest terminal error: "+tc.error:"")+"\nI can only see activity inside this Go page; I cannot inspect other tabs or your whole computer.";
     }
     if(/(explain|diagnose|fix|why).*(terminal|command|error|failed|not work)|((terminal|command).*(error|failed|didn.t work|doesn.t work))|last terminal error|what went wrong/.test(l)){
-      if(S.budTracking===false)return "HrBud workspace tracking is Off, so I haven't recorded terminal context. Turn it on in Settings > HrBud, or paste the command and error into this chat for help.";
+      if(S.budTracking===false)return "GoAssist workspace tracking is Off, so I haven't recorded terminal context. Turn it on in Settings > GoAssist, or paste the command and error into this chat for help.";
       var tc=HRBUD_TERMINAL_CONTEXT;
       if(!tc||!tc.command)return "I haven't seen a terminal command fail in this session yet. Run the command in Go Terminal, then ask me to explain the last terminal error.";
       if(!tc.error)return "The latest command I observed was: "+tc.command+". I didn't record an error for it. If it failed in another terminal or another browser tab, paste the exact error here and I'll help troubleshoot it.";
@@ -2936,7 +2936,7 @@ register("notes",{title:"Notes",label:"Notes",desc:"Write and keep notes with ti
     if(/^(?:help me|can you help|i need advice|give me advice|what should i do|what do i do)\b/.test(l))return "I can help you think it through. Tell me what happened, what outcome you want, and what's making the choice difficult. I'll help you separate the facts, possible options, and a practical next step—without pretending to know details you haven't shared.";
     if(/\b(stressed|overwhelmed|anxious|worried|upset|sad|lonely|angry|frustrated)\b/.test(l) && /\b(i am|i'm|im|i feel|feeling|i've been|ive been)\b/.test(l))return "That sounds difficult. You don't have to solve everything at once. A useful first step is to name the main thing bothering you, then choose one small action you can take now. If you want, tell me what happened and whether you'd prefer practical advice, help making a plan, or just sorting through your thoughts.";
     if(/\b(compare|difference between|pros and cons|which is better)\b/.test(l))return "I can compare the options. I'll look at the main trade-offs, but I need the exact options and what matters most to you (for example: cost, speed, privacy, or ease of use). Try: ‘Compare A and B for privacy and price.’";
-    if(/who are you|your name|what are you/.test(l))return "I'm HrBud, the built-in helper for Go 16. I run inside this page. I can manage Go, and I can look up dictionary definitions and encyclopedia summaries online when your connection allows it; I am not a full general-purpose AI.";
+    if(/who are you|your name|what are you/.test(l))return "I'm GoAssist, the built-in helper for Go 16. I run inside this page. I can manage Go, and I can look up dictionary definitions and encyclopedia summaries online when your connection allows it; I am not a full general-purpose AI.";
     if(m=/(24|12)[\s-]*(hour|hr)/.exec(l)){S.h24=m[1]==="24";save();tick();return "Done, the clock now uses "+m[1]+"-hour time."}
     if(guessN!==null){
       if(/give up|quit|stop/.test(l)){var gn=guessN;guessN=null;return "No problem, the number was "+gn+"."}
@@ -2985,7 +2985,7 @@ register("notes",{title:"Notes",label:"Notes",desc:"Write and keep notes with ti
     if(m=/timer\s+(?:for\s+)?(\d+)\s*(s|secs?|seconds?|m|mins?|minutes?|h|hours?)?/.exec(l)){
       var amt=parseInt(m[1],10),un=(m[2]||"m").charAt(0),ms=amt*(un==="s"?1000:un==="h"?3600000:60000),lab=amt+" "+(un==="s"?"second":un==="h"?"hour":"minute")+(amt===1?"":"s");
       if(!amt||ms>86400000)return "Pick a timer between 1 second and 24 hours.";
-      setTimeout(function(){toast("HrBud: your "+lab+" timer is done");if(say)say("Your "+lab+" timer is done.")},ms);
+      setTimeout(function(){toast("GoAssist: your "+lab+" timer is done");if(say)say("Your "+lab+" timer is done.")},ms);
       return "Timer set for "+lab+". Keep Go open until it goes off.";
     }
     if(/password/.test(l)){
@@ -3077,11 +3077,11 @@ register("notes",{title:"Notes",label:"Notes",desc:"Write and keep notes with ti
   }
   function build(body,ctx){
     var root=document.createElement("div");root.className="bud";
-    root.innerHTML='<div class="bud-h"><div class="bud-avatar">'+IC.bud+'</div><div class="bud-brand"><b>HrBud <span style="font-weight:400;opacity:.8">/ Assistant</span></b><small><i class="bud-live"></i>Go context-aware helper</small></div><button data-clr title="Clear conversation">Clear</button></div><div class="bud-context"><div class="bc-dot">⌘</div><span data-context><b>Workspace context</b><br>Checking open Go apps…</span><button type="button" data-explain-error>Explain last error</button></div><div class="bud-m" aria-live="polite"></div><div class="bud-c"></div><form class="bud-f"><input type="text" placeholder="Ask HrBud about an error, app, word or topic…" aria-label="Message HrBud" autocomplete="off" spellcheck="false"><button type="submit">Send ↑</button></form>';
+    root.innerHTML='<div class="bud-h"><div class="bud-avatar">'+IC.bud+'</div><div class="bud-brand"><b>GoAssist <span style="font-weight:400;opacity:.8">/ Assistant</span></b><small><i class="bud-live"></i>Go context-aware helper</small></div><button data-clr title="Clear conversation">Clear</button></div><div class="bud-context"><div class="bc-dot">⌘</div><span data-context><b>Workspace context</b><br>Checking open Go apps…</span><button type="button" data-explain-error>Explain last error</button></div><div class="bud-m" aria-live="polite"></div><div class="bud-c"></div><form class="bud-f"><input type="text" placeholder="Ask GoAssist about an error, app, word or topic…" aria-label="Message GoAssist" autocomplete="off" spellcheck="false"><button type="submit">Send ↑</button></form>';
     body.appendChild(root);
     var msgs=root.querySelector(".bud-m"),chips=root.querySelector(".bud-c"),form=root.querySelector("form"),inp=root.querySelector("input"),context=root.querySelector("[data-context]");
     function contextText(){
-      if(S.budTracking===false){context.innerHTML="<b>Workspace context</b><br>Tracking is Off — HrBud is not using workspace activity.";return}
+      if(S.budTracking===false){context.innerHTML="<b>Workspace context</b><br>Tracking is Off — GoAssist is not using workspace activity.";return}
       var apps=order.map(function(k){return wins[k].title+(wins[k].min?" (minimized)":"")});
       var tc=HRBUD_TERMINAL_CONTEXT;
       var line=apps.length?apps.slice(-3).join(", "):"no windows open";
@@ -3147,13 +3147,13 @@ register("notes",{title:"Notes",label:"Notes",desc:"Write and keep notes with ti
       var hello="I noticed a recent terminal error in this Go session. Select ‘Explain last error’ or ask ‘Why did my terminal command fail?’ and I'll explain what the shell reported.";
       add(hello,"bot");
     }else{
-      var hello=document.createElement("div");hello.className="bud-welcome";hello.innerHTML=S.budTracking===false?"<b>Hi, I'm HrBud.</b><p>Workspace tracking is off. I can still answer your messages, look up dictionary words and encyclopedia topics, and help with information you provide directly.</p>":"<b>Hi, I'm HrBud.</b><p>I can help with Go tasks, troubleshoot recorded terminal errors, run diagnostics, define words, and search Wikipedia for sourced topic references. I will say when I cannot verify something instead of inventing an answer.</p>";msgs.appendChild(hello);
+      var hello=document.createElement("div");hello.className="bud-welcome";hello.innerHTML=S.budTracking===false?"<b>Hi, I'm GoAssist.</b><p>Workspace tracking is off. I can still answer your messages, look up dictionary words and encyclopedia topics, and help with information you provide directly.</p>":"<b>Hi, I'm GoAssist.</b><p>I can help with Go tasks, troubleshoot recorded terminal errors, run diagnostics, define words, and search Wikipedia for sourced topic references. I will say when I cannot verify something instead of inventing an answer.</p>";msgs.appendChild(hello);
     }
     contextText();
     setTimeout(function(){inp.focus()},30);
-    return {focus:function(){if(inp&&inp.isConnected)inp.focus()},destroy:function(){/* HrBud owns no global listeners; closing the window should never throw. */}};
+    return {focus:function(){if(inp&&inp.isConnected)inp.focus()},destroy:function(){/* GoAssist owns no global listeners; closing the window should never throw. */}};
   }
-  register("bud",{title:"HrBud",label:"HrBud",desc:"Your built-in assistant",icon:IC.bud,w:380,h:520,single:true,build:build});
+  register("bud",{title:"GoAssist",label:"GoAssist",desc:"Your built-in assistant",icon:IC.bud,w:380,h:520,single:true,build:build});
 })();
 
 
@@ -3491,7 +3491,7 @@ buildShell=function(){
     if(/^forget (everything|all|me|it all)/.test(l)){MEM={name:"",facts:[],asked:true};memSave();return "Done. My memory of you is wiped."}
     if(/^(hi|hello|hey|yo|sup|howdy|hiya)\b/.test(l)||/^good (morning|afternoon|evening)/.test(l)){
       lastIntent="greet";
-      var g=greet()+(MEM.name?", "+MEM.name+"! Good to see you again.":"! I'm **HrBud**.");
+      var g=greet()+(MEM.name?", "+MEM.name+"! Good to see you again.":"! I'm **GoAssist**.");
       if(!MEM.name&&!MEM.asked){MEM.asked=true;memSave();g+=" What should I call you?"}
       else g+=" What are we up to?";
       return g;
@@ -3505,7 +3505,7 @@ buildShell=function(){
     if(/^(thanks|thank you|thx|ty|cheers|much appreciated)\b/.test(l))return pick(["Anytime"+nm()+"!","Happy to help.","You got it. I'm right here if you need anything else."]);
     if(/^(bye|goodbye|see you|see ya|cya|good night|gn|later|i'?m (off|leaving|going))\b/.test(l)){lastIntent="bye";return pick(["Bye"+nm()+"! Your notes and settings stay saved.","See you later"+nm()+".","Good night"+nm()+"! I'll be here."])}
     if(/^(who|what) are you|^(tell me|talk) about yourself|^introduce yourself|^what'?s your name|^who made you|^who built you/.test(l))
-      return "I'm **HrBud**, the built-in chatbot for Go 16.\n- I run entirely inside this page, with no cloud AI\n- I work from patterns and a small memory, plus Wikipedia and dictionary lookups\n- I can chat, remember things you tell me, and run Go tasks\nSo I'm simple, but I try to be honest about what I don't know.";
+      return "I'm **GoAssist**, the built-in chatbot for Go 16.\n- I run entirely inside this page, with no cloud AI\n- I work from patterns and a small memory, plus Wikipedia and dictionary lookups\n- I can chat, remember things you tell me, and run Go tasks\nSo I'm simple, but I try to be honest about what I don't know.";
     if(/^are you (an? )?(ai|bot|robot|human|real|alive|chatgpt|claude|gpt|a person|sentient|conscious)/.test(l))
       return "I'm a simple rule-based chatbot, not a person and not a large AI model. I match what you say against patterns, keep a small memory, and look things up online when I can.";
     if(/^(how old are you|when were you (born|made|created))/.test(l))return "I was born when this page loaded, about "+Math.max(1,Math.round((Date.now()-BOOT)/60000))+" minute(s) ago. Technically, I'm very young.";
@@ -3563,7 +3563,7 @@ buildShell=function(){
     if(!l)return null;
     if(!skipChat&&!(window.HrAI&&HrAI.ready())){var cc=chat(q,l); if(cc!==null)return cc}
     if(/^(hi|hello|hey|yo|sup|good (morning|afternoon|evening))\b/.test(l))
-      return greet()+"! I'm **HrBud**. Ask me to open apps, fix a terminal error, run diagnostics, convert units, define words or explain topics. Try `help` for the full menu.";
+      return greet()+"! I'm **GoAssist**. Ask me to open apps, fix a terminal error, run diagnostics, convert units, define words or explain topics. Try `help` for the full menu.";
     if(/^(thanks|thank you|thx|ty|cheers)\b/.test(l))return pick(["Anytime! Shout if you need anything else.","Happy to help.","You got it \u2014 I'm right here if something breaks."]);
     if(/^how are you|how('s| is) it going/.test(l))return pick(["Running smoothly \u2014 all systems green on my side. How about you?","Feeling snappy! What are we working on?"]);
     if(/^(help|what can you do|commands|menu)$/.test(l))
@@ -3590,18 +3590,18 @@ buildShell=function(){
 
      
     var w=msgs.querySelector(".bud-welcome");
-    if(w)w.innerHTML="<b>"+greet()+" \u2014 I'm HrBud \u2728</b><p>Your built-in Go helper. I can open apps, troubleshoot terminal errors, run health checks, convert units, define words and pull sourced summaries from Wikipedia. If I can't verify something, I'll tell you instead of guessing.</p>";
+    if(w)w.innerHTML="<b>"+greet()+" \u2014 I'm GoAssist \u2728</b><p>Your built-in Go helper. I can open apps, troubleshoot terminal errors, run health checks, convert units, define words and pull sourced summaries from Wikipedia. If I can't verify something, I'll tell you instead of guessing.</p>";
 
      
     function decorate(n){
       if(!n.classList||!n.classList.contains("bud-b")||n.dataset.done)return;
-      if(n.classList.contains("pending")){n.dataset.done="1";n.innerHTML='<span class="bud-typing" aria-label="HrBud is typing"><i></i><i></i><i></i></span>';return}
+      if(n.classList.contains("pending")){n.dataset.done="1";n.innerHTML='<span class="bud-typing" aria-label="GoAssist is typing"><i></i><i></i><i></i></span>';return}
       if(n.querySelector("img"))return;
       n.dataset.done="1";
       var raw=n.textContent, isBot=n.classList.contains("bot");
       n.innerHTML=isBot?rich(raw):esc(raw);
       var meta=document.createElement("div");meta.className="bmeta";
-      var t=document.createElement("span");t.textContent=(isBot?"HrBud \u00B7 ":"You \u00B7 ")+hhmm()+(isBot&&MODE?" \u00B7 "+MODE:"");if(isBot)MODE="";meta.appendChild(t);
+      var t=document.createElement("span");t.textContent=(isBot?"GoAssist \u00B7 ":"You \u00B7 ")+hhmm()+(isBot&&MODE?" \u00B7 "+MODE:"");if(isBot)MODE="";meta.appendChild(t);
       if(isBot){
         var c=document.createElement("button");c.type="button";c.textContent="Copy";
         c.onclick=function(){try{navigator.clipboard.writeText(raw);c.textContent="Copied \u2713"}catch(e){c.textContent="Press Ctrl+C"}setTimeout(function(){c.textContent="Copy"},1400)};
@@ -3662,10 +3662,10 @@ buildShell=function(){
     refreshChips();
   }
 
-  app.build=function(body,ctx){var api=origBuild(body,ctx);try{enhance(body.querySelector(".bud"))}catch(err){console.warn("HrBud upgrade:",err)}return api};
+  app.build=function(body,ctx){var api=origBuild(body,ctx);try{enhance(body.querySelector(".bud"))}catch(err){console.warn("GoAssist upgrade:",err)}return api};
 })();
 
-/* ===== HrBud AI brain (Ollama, runs entirely on this Mac via hros-backend) ===== */
+/* ===== GoAssist AI brain (Ollama, runs entirely on this Mac via hros-backend) ===== */
 var HrAI=(function(){
   var MODELS=[
     {id:"llama3.2:1b",name:"Small",size:"1.3 GB",note:"Quick answers. Works on any Mac."},
@@ -3710,23 +3710,23 @@ var HrAI=(function(){
     var name="";try{name=String(localStorage.getItem("xl10.displayName")||"").trim()}catch(e){}
     var open=Object.keys(wins).map(function(k){return wins[k].title}).slice(-6).join(", ")||"none";
     var now=new Date();
-    return "You are HrBud, the friendly built-in assistant in Go 18, a desktop operating system. "+
+    return "You are GoAssist, the friendly built-in assistant in Go 18, a desktop operating system. "+
       "Be warm and upbeat. Keep answers short and clear (a few sentences or a short list) unless the user asks for more detail. "+
       "Use simple Markdown: **bold**, bullet lists with '-', `code`, and ``` code blocks for code. "+
       "Be honest: if you are not sure about something, say so instead of guessing. Keep everything appropriate for a school student. "+
       "Today is "+now.toLocaleDateString([],{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" and the time is "+now.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+". "+
       (name?"The user's name is "+name+". ":"")+"Open Go windows: "+open+". "+
-      "If the user wants Go to do something, tell them the HrBud command to type, for example: open notes, open search, dark mode, wallpaper dusk, accent purple, add note <text>, show notes, wifi off, battery, lock, status, run diagnostics.";
+      "If the user wants Go to do something, tell them the GoAssist command to type, for example: open notes, open search, dark mode, wallpaper dusk, accent purple, add note <text>, show notes, wifi off, battery, lock, status, run diagnostics.";
   }
   function meta(b,label,text){
     var m=document.createElement("div");m.className="bmeta";
-    var t=document.createElement("span");t.textContent="HrBud · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · "+label;m.appendChild(t);
+    var t=document.createElement("span");t.textContent="GoAssist · "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+" · "+label;m.appendChild(t);
     if(text!=null){var c=document.createElement("button");c.type="button";c.textContent="Copy";c.onclick=function(){try{navigator.clipboard.writeText(text);c.textContent="Copied ✓"}catch(e){c.textContent="Press Ctrl+C"}setTimeout(function(){c.textContent="Copy"},1400)};m.appendChild(c)}
     b.appendChild(m);return m;
   }
   function answer(q,msgs,openPanel){
     var b=document.createElement("div");b.className="bud-b bot hrai";b.dataset.done="1";
-    b.innerHTML='<span class="bud-typing" aria-label="HrBud is thinking"><i></i><i></i><i></i></span>';
+    b.innerHTML='<span class="bud-typing" aria-label="GoAssist is thinking"><i></i><i></i><i></i></span>';
     msgs.appendChild(b);msgs.scrollTop=msgs.scrollHeight;
     hist.push({role:"user",content:q});if(hist.length>14)hist=hist.slice(-14);
     var text="",ctrl=window.AbortController?new AbortController():null,stopped=false,body=document.createElement("div"),started=false;
@@ -3770,7 +3770,7 @@ var HrAI=(function(){
     function close(){clearInterval(poll);p.remove();updateBtn(root)}
     function draw(){
       if(!p.isConnected){clearInterval(poll);return}
-      var eng=st.engine,h='<div class="hrai-top"><b>🧠 HrBud’s AI brain</b><button type="button" data-x class="hrai-x" title="Close AI settings">Done</button></div>'+
+      var eng=st.engine,h='<div class="hrai-top"><b>🧠 GoAssist’s AI brain</b><button type="button" data-x class="hrai-x" title="Close AI settings">Done</button></div>'+
         '<p class="hrai-intro">Runs <b>entirely on your Mac</b> with Ollama — private and free. Your messages never leave this computer.</p>';
       if(!live){p.innerHTML=h+'<p class="hrai-warn">This needs the Go app (or hros-backend). Open Go from the Go app to set it up.</p>';p.querySelector("[data-x]").onclick=close;return}
       h+='<div class="hrai-step"><div class="hrai-n">1</div><div><b>AI engine</b>';
@@ -3790,7 +3790,7 @@ var HrAI=(function(){
         h+='</div>';
       });
       h+='</div></div><label class="hrai-tog"><input type="checkbox" data-on'+(on()?" checked":"")+(model()?"":" disabled")+'> Use the AI brain for answers</label>'+
-        '<p class="hrai-foot">HrBud’s normal commands (open apps, notes, Wi-Fi, …) still work as before; everything else goes to the AI. AI can make mistakes — check important facts.</p>';
+        '<p class="hrai-foot">GoAssist’s normal commands (open apps, notes, Wi-Fi, …) still work as before; everything else goes to the AI. AI can make mistakes — check important facts.</p>';
       p.innerHTML=h;
       p.querySelector("[data-x]").onclick=close;
       var ins=p.querySelector("[data-install]");if(ins)ins.onclick=function(){post("/api/ai/install").then(function(){st.engine="downloading";st.pct=0;draw();watch()})};
@@ -3824,7 +3824,7 @@ var HrAI=(function(){
   }
   function updateBtn(root){
     var b=root&&root.querySelector(".hrai-btn");if(!b)return;
-    b.classList.toggle("on",ready());b.title=ready()?"AI brain is on ("+model()+")":"Set up HrBud’s AI brain";
+    b.classList.toggle("on",ready());b.title=ready()?"AI brain is on ("+model()+")":"Set up GoAssist’s AI brain";
   }
   return {ready:ready,on:on,model:model,answer:answer,panel:panel,updateBtn:updateBtn,reset:function(){hist=[]},refresh:refresh};
 })();
@@ -3864,7 +3864,7 @@ window.HrAI=HrAI;
         tip.innerHTML="<b>New:</b> I can have a real AI brain that runs privately on your Mac. Tap the <b>🧠</b> button above to set it up.";
         root.querySelector(".bud-m").appendChild(tip);
       }
-    }catch(e){console.warn("HrBud AI:",e)}
+    }catch(e){console.warn("GoAssist AI:",e)}
     return api;
   };
 })();
@@ -6011,7 +6011,7 @@ document.addEventListener("keydown",function(e){
   var GROUPS=[
     {t:"Open apps",r:[
       ["Alt+T","Terminal"],["Alt+N","Notes"],["Alt+C","Calculator"],["Alt+S","HrSheets"],
-      ["Alt+B","HrBud"],["Alt+R","Rust Editor"],["Alt+,","Settings"],["Alt+I","HrTimer"],
+      ["Alt+B","GoAssist"],["Alt+R","Rust Editor"],["Alt+,","Settings"],["Alt+I","HrTimer"],
       ["Alt+K","HrTasks"],["Alt+O","HrMonitor"],["Alt+Y","Go Search"],["Alt+E","EC Launcher"],
       ["Alt+F","Files",1],["Alt+P","Web Apps",1],
       ["Alt+1\u20139","Open or switch to the Nth app pinned on the taskbar",1]
@@ -13735,7 +13735,7 @@ var GROUPS=[
   {id:"dev",name:"Develop",open:false,titles:["Terminal","Rust Editor","HTML Studio"]},
   {id:"util",name:"Utilities",open:false,titles:["Calculator","HrTimer","HrMonitor"]},
   {id:"fun",name:"Create and play",open:false,titles:["HrDraw","Go Search","EC Launcher"]},
-  {id:"sys",name:"System and help",open:true,titles:["Settings","HrBud","Web Apps"]}
+  {id:"sys",name:"System and help",open:true,titles:["Settings","GoAssist","Web Apps"]}
 ];
 
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY));return v&&typeof v==="object"?v:{}}catch(e){return {}}}
@@ -14196,7 +14196,7 @@ if(q&&!REDUCE){
 <!-- ===== Go add-on: Window fades + Minimized shelf =====
      Paste this whole block just before the final </body> tag, after ALL other add-ons.
      - Windows fade/slide in on open and restore, and fade/shrink out on close (every close path:
-       X button, Alt+W, Terminal "exit", taskkill, HrBud, restart).
+       X button, Alt+W, Terminal "exit", taskkill, GoAssist, restart).
      - Minimizing makes the window fly down into a "shelf" in the taskbar, between the app icons and the tray.
        Each minimized window gets a sleeping chip (breathing icon, floating "z", live title, so a minimized
        HrTimer keeps counting). Click to restore (the window flies back out of its chip), hover for a peek,
@@ -15047,7 +15047,8 @@ if(startEl)new MutationObserver(function(){
   if(startEl.hidden||!anim("start"))return;
   var els=startEl.querySelectorAll("#apps .dash-head,#apps .dash-stat,#apps .cat,#apps .dash-quick button,#apps .nc,#apps #resetAllBtn");
   Array.prototype.slice.call(els,0,24).forEach(function(n,i){
-    n.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],
+    var chip=n.classList.contains("dash-stat");
+    n.animate(chip?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],
       {duration:340,delay:70+i*26,easing:"cubic-bezier(.2,.9,.3,1)",fill:"backwards"});
   });
 }).observe(startEl,{attributes:true,attributeFilter:["hidden"]});
@@ -15292,7 +15293,7 @@ function shoot(force){
 /* ---------- Terminal: keep the look, drop the neon blur ---------- */
 .term,.term .pr{text-shadow:none!important}
 
-/* ---------- HrBud: no sweeping shine, no bouncing chips ---------- */
+/* ---------- GoAssist: no sweeping shine, no bouncing chips ---------- */
 .bud-h::after{display:none!important}
 .bud-avatar,.bud-live{animation:none!important}
 .bud-avatar:hover{transform:none!important}
@@ -15416,7 +15417,7 @@ function shoot(force){
 /* ---------- Terminal: keep the look, drop the neon blur ---------- */
 .term,.term .pr{text-shadow:none!important}
 
-/* ---------- HrBud: no sweeping shine, no bouncing chips ---------- */
+/* ---------- GoAssist: no sweeping shine, no bouncing chips ---------- */
 .bud-h::after{display:none!important}
 .bud-avatar,.bud-live{animation:none!important}
 .bud-avatar:hover{transform:none!important}
@@ -15983,7 +15984,7 @@ window.addEventListener("online",function(){show("net",I.net,"Back online",2400,
 window.addEventListener("offline",function(){show("net",I.net,"You are offline",3200,false,"warn",true)});
 var login=document.getElementById("login");
 if(login)new MutationObserver(function(){
-  if(login.classList.contains("out"))setTimeout(function(){show("welcome",I.ok,"Welcome, "+userName(),2600,false,"ok")},450);
+  if(login.classList.contains("out"))setTimeout(function(){show("welcome",I.ok,(window.GoRoast&&GoRoast.on())?GoRoast.login(userName()):"Welcome, "+userName(),3600,false,"ok")},450);
 }).observe(login,{attributes:true,attributeFilter:["class"]});
 var lb={ch:null,low:false,crit:false};
 function bat(){
@@ -16358,7 +16359,7 @@ var apps=document.getElementById("apps"),start=document.getElementById("start"),
 if(!apps||!start||apps.__sm)return;
 apps.__sm=1;
 var KEY="xl10.recent";
-var TITLES={term:"Terminal",rust:"Rust Editor",sheet:"HrSheets",set:"Settings",bud:"HrBud",market:"Web Apps"};
+var TITLES={term:"Terminal",rust:"Rust Editor",sheet:"HrSheets",set:"Settings",bud:"GoAssist",market:"Web Apps"};
 var COARSE=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches);
 
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
@@ -16487,7 +16488,7 @@ new MutationObserver(function(){
      - Pin / unpin with the star on any app row, or right-click an app (Start menu row, desktop icon,
        taskbar icon) > "Pin to Start" / "Unpin from Start"
      - Drag pinned tiles to reorder them, hover a tile and click x to unpin
-     - Starts with Terminal, Notes, HrBud and Settings pinned. Saved in this browser (max 12). -->
+     - Starts with Terminal, Notes, GoAssist and Settings pinned. Saved in this browser (max 12). -->
 <style id="pn-style">
 #start #apps .pn{order:-2;margin:0 0 4px}
 #start #apps .rc{order:-1}
@@ -16526,7 +16527,7 @@ new MutationObserver(function(){
 var apps=document.getElementById("apps"),start=document.getElementById("start");
 if(!apps||!start||apps.__pn)return;
 apps.__pn=1;
-var KEY="xl10.pinned",DEF=["Terminal","Notes","HrBud","Settings"],MAX=12,P=load(),dragIdx=-1;
+var KEY="xl10.pinned",DEF=["Terminal","Notes","GoAssist","Settings"],MAX=12,P=load(),dragIdx=-1;
 function deskKey(){var b=document.querySelector("#dkSw button.on");return b&&b.getAttribute("data-d")==="2"?KEY+".d2":KEY}
 
 function load(){try{var v=JSON.parse(localStorage.getItem(deskKey()));if(Array.isArray(v))return v.filter(function(x){return typeof x==="string"})}catch(e){}return DEF.slice()}
@@ -16853,7 +16854,7 @@ html body .crw .crx:focus-visible{
   transform:scale(1.35)!important;
 }
 </style>
-<!-- ===== Go add-on: HrBud Pro (QoL + smarter replies) ===== -->
+<!-- ===== Go add-on: GoAssist Pro (QoL + smarter replies) ===== -->
 <style id="hbp-style">
 .hbp-pal{position:absolute;left:12px;right:12px;bottom:64px;z-index:6;max-height:210px;overflow:auto;border-radius:14px;padding:5px;background:rgba(14,20,32,.97);border:1px solid rgba(110,150,210,.3);box-shadow:0 14px 40px rgba(0,0,0,.55)}
 .hbp-pal[hidden]{display:none}
@@ -17001,7 +17002,7 @@ function setBr(b){b=Math.max(50,Math.min(150,b));var d=document.getElementById("
 
  
 var HELP="What I can do now\n**Plan**\n- `remind me to stretch in 20 minutes`, `remind me to call mom at 6pm`\n- `add task buy milk`, `show tasks`, `done buy milk`\n- `brief` for your day, `suggest something`\n**Dates & time**\n- `days until christmas`, `days since 1 jan 2026`, `what day is 25 dec`\n- `date in 30 days`, `time in Tokyo`\n**Maths**\n- `tip 15% on 80 split 3`, `20% off 59.90`, `average of 4, 8, 15`\n- `is 97 prime`, `prime factors of 360`, `gcd of 12 and 18`, `12 factorial`\n- `255 to hex`, `0xff to decimal`, `#ff8800 to rgb`, then `times 3` to follow up on the last answer\n**Text**\n- `slug: Hello World`, `title case: the quick fox`, `base64 encode hi`, `palindrome: level`\n**Control Go**\n- `volume 40`, `brightness 90`, `tile windows`, `close all`, `close notes`, `switch to terminal`, `show desktop`\n**Notes**\n- `search notes for budget`\n**Chat**\n- Type `/` for commands, Up/Down for history, `again` to repeat. Typos like `opne terminal` are fixed for you.";
-var TIPS="HrBud tips\n- Type **/** to see every command; Tab completes it\n- **Up / Down** recalls earlier messages\n- **Ctrl+L** clears the chat, **Esc** clears the box\n- Use the mic button to talk, the speaker button to hear replies\n- The download button saves the chat as a text file\n- Your chat is remembered when you reopen HrBud";
+var TIPS="GoAssist tips\n- Type **/** to see every command; Tab completes it\n- **Up / Down** recalls earlier messages\n- **Ctrl+L** clears the chat, **Esc** clears the box\n- Use the mic button to talk, the speaker button to hear replies\n- The download button saves the chat as a text file\n- Your chat is remembered when you reopen GoAssist";
 function suggest(){
   var ws=winList(),tk=ls("tasks",[]).filter(function(x){return !x.d}),h=new Date().getHours(),o=[];
   if(tk.length)o.push("You have "+tk.length+" open task"+(tk.length>1?"s":"")+". Next up: **"+tk[0].t+"**.");
@@ -17229,7 +17230,7 @@ function clearChat(){var b=document.querySelector(".bud [data-clr]");if(b)b.clic
 function chatText(){
   var out=[];Array.prototype.forEach.call(document.querySelectorAll(".bud-m .bud-b"),function(n){
     if(n.classList.contains("pending")||n.querySelector("img"))return;
-    out.push((n.classList.contains("me")?"You: ":"HrBud: ")+rawOf(n));
+    out.push((n.classList.contains("me")?"You: ":"GoAssist: ")+rawOf(n));
   });return out.join("\n\n");
 }
 function exportChat(){
@@ -17251,7 +17252,7 @@ function listen(){
 var spkB=null;
 function toggleSpeak(){
   speakOn=!speakOn;ss("hbp.speak",speakOn);if(spkB)spkB.classList.toggle("on",speakOn);
-  say(speakOn?"HrBud will read replies aloud":"Read-aloud off");
+  say(speakOn?"GoAssist will read replies aloud":"Read-aloud off");
   if(!speakOn&&window.speechSynthesis)speechSynthesis.cancel();
 }
 
@@ -17397,7 +17398,7 @@ new MutationObserver(scan).observe(wins,{childList:true,subtree:true});
 scan();
 })();
 </script>
-<!-- ===== Go add-on: HrBud Mind (personalized, learns from you, no sources shown) ===== -->
+<!-- ===== Go add-on: GoAssist Mind (personalized, learns from you, no sources shown) ===== -->
 <style id="hbl-style">
 .hbl-more{align-self:flex-start;margin:-6px 0 0 6px;border:0;background:none;color:#9dc8ff;font-size:11px;padding:2px 6px;border-radius:6px}
 .hbl-more:hover{background:rgba(255,255,255,.08)}
@@ -17571,7 +17572,7 @@ new MutationObserver(function(recs){
   recs.forEach(function(r){Array.prototype.forEach.call(r.addedNodes,function(n){
     if(n.nodeType!==1||!n.classList||!n.classList.contains("win"))return;
     var t=n.querySelector(".tt"),title=t?t.textContent.trim():"";
-    if(!title||title==="HrBud"||title==="Keyboard Shortcuts")return;
+    if(!title||title==="GoAssist"||title==="Keyboard Shortcuts")return;
     var h=new Date().getHours();
     P.st.apps[title]=(P.st.apps[title]||0)+1;
     var o=P.st.hrApps[h]||(P.st.hrApps[h]={});o[title]=(o[title]||0)+1;
@@ -17608,7 +17609,7 @@ function profileText(){
   return "What I know about you\n"+L.join("\n")+"\nSay `forget <thing>` to remove something, or `reset learning` to wipe it all.";
 }
 function statsText(){
-  var S=P.st,days=Math.max(1,Math.ceil((now()-S.first)/864e5)),L=["Your HrBud stats","- Messages: **"+S.msgs+"** over "+days+" day"+(days>1?"s":"")];
+  var S=P.st,days=Math.max(1,Math.ceil((now()-S.first)/864e5)),L=["Your GoAssist stats","- Messages: **"+S.msgs+"** over "+days+" day"+(days>1?"s":"")];
   var cs=Object.keys(S.cats).sort(function(a,b){return S.cats[b]-S.cats[a]}).slice(0,3);
   if(cs.length)L.push("- You mostly use me for: "+cs.map(function(c){return CATNAME[c]+" ("+S.cats[c]+")"}).join(", "));
   var bh=0;S.hours.forEach(function(v,i){if(v>S.hours[bh])bh=i});
@@ -17984,7 +17985,7 @@ function enhance(root){
   function welcome(){
     var w=msgs.querySelector(".bud-welcome");if(!w)return;
     var n=nm(),tk=lsGet("xl10.tasks",[]).filter(function(x){return !x.d}),rm=lsGet("xl10.hbp.rem",[]),bits=[];
-    if(!n&&P.st.msgs<3){w.innerHTML="<b>Hi, I'm HrBud.</b><p>I get to know you as we chat: your name, what you like and how you like replies. It stays in this browser. Try <code>my name is ...</code> or <code>I like ...</code>, and say <code>what do you know about me</code> any time.</p>";return}
+    if(!n&&P.st.msgs<3){w.innerHTML="<b>Hi, I'm GoAssist.</b><p>I get to know you as we chat: your name, what you like and how you like replies. It stays in this browser. Try <code>my name is ...</code> or <code>I like ...</code>, and say <code>what do you know about me</code> any time.</p>";return}
     if(tk.length)bits.push(tk.length+" open task"+(tk.length>1?"s":""));
     if(rm.length)bits.push(rm.length+" reminder"+(rm.length>1?"s":"")+" set");
     var ah=appHabit();if(ah)bits.push("you usually open "+ah+" about now");
@@ -19156,7 +19157,7 @@ function ft(s){s=isFinite(s)?Math.max(0,Math.floor(s)):0;return Math.floor(s/60)
 function vol(){var m=100;try{var r=localStorage.getItem("xl10.masterVolume");if(r!==null&&isFinite(+r))m=+r}catch(e){}return m/100}
 
  
-var NAME={term:"Terminal",terminal:"Terminal",notes:"Notes",calc:"Calculator",sheet:"HrSheets",bud:"HrBud",rust:"Rust Editor",set:"Settings",settings:"Settings",files:"Files",timer:"HrTimer",tasks:"HrTasks",mon:"HrMonitor",monitor:"HrMonitor",market:"Web Apps",draw:"HrDraw",player:"HrPlayer"};
+var NAME={term:"Terminal",terminal:"Terminal",notes:"Notes",calc:"Calculator",sheet:"HrSheets",bud:"GoAssist",rust:"Rust Editor",set:"Settings",settings:"Settings",files:"Files",timer:"HrTimer",tasks:"HrTasks",mon:"HrMonitor",monitor:"HrMonitor",market:"Web Apps",draw:"HrDraw",player:"HrPlayer"};
 window.HrOS=window.HrOS||{};
 if(typeof HrOS.open!=="function")HrOS.open=function(id){
   var want=String(NAME[id]||id).toLowerCase(),rows=document.querySelectorAll("#dashAppList .sapp"),i,b;
@@ -20227,6 +20228,69 @@ window.HrOSNightmare={start,stop};
 
 
 <!-- HROOM EXTENSION MENU v2 — paste immediately before the final </body> tag -->
+<script id="go-roast">
+(function(){try{["xl10.pinned"].forEach(function(k){var v=localStorage.getItem(k);if(v&&v.indexOf("HrBud")>=0)localStorage.setItem(k,v.split("\"HrBud\"").join("\"GoAssist\""))})}catch(e){}})();
+/* ---------- Go 18.0.5: roast greetings (replaces "Welcome" / "Good to see you") ---------- */
+(function(){
+  var R={
+    late:[ /* 11 PM – 3:59 AM */
+      "It's {t}, {n}. wtf 💀",
+      "{n}. It's {t}. Bed. Now.",
+      "Ah yes, {t}. Peak decision-making hours, {n}.",
+      "Your bed called, {n}. It misses you 🛏️",
+      "Another {t} session? Your sleep schedule left the chat.",
+      "{n}, even the wallpaper switched to night mode.",
+      "{t}?? The moon is judging you, {n} 🌙",
+      "Sleep is free, {n}. Just saying.",
+      "Bold of you to log in at {t}, {n}.",
+      "Future {n} is going to be so tired 😭"
+    ],
+    early:[ /* 4 AM – 6:59 AM */
+      "{n}, it's {t}. Did you even sleep?",
+      "{t}?? The sun isn't even up yet, {n} ☀️",
+      "Up before the sunrise wallpaper, {n}? Respect. Kinda.",
+      "Either you're super productive or you never slept, {n} 👀",
+      "Rise and grind, {n}. Mostly grind, apparently.",
+      "Even the birds are still asleep, {n} 🐦",
+      "{t}. Go back to bed, {n}."
+    ],
+    morning:[ /* 7 AM – 11:59 AM */
+      "Morning, {n}. Coffee first, code later ☕",
+      "Look who's up at a normal time, {n}!",
+      "Morning, {n}. Shouldn't you be at school? 👀"
+    ],
+    afternoon:[ /* 12 PM – 5:59 PM */
+      "Afternoon, {n}. Homework done? 👀",
+      "{n} has entered the chat."
+    ],
+    evening:[ /* 6 PM – 10:59 PM */
+      "Evening, {n}. Just one more feature, right? 😏",
+      "Evening, {n}. Don't let this turn into a 1 AM session.",
+      "Welcome back, {n}. Try not to break anything 😌",
+      "Oh hey {n}, didn't see you there 👋"
+    ]
+  };
+  function bucket(h){return h>=23||h<4?"late":h<7?"early":h<12?"morning":h<18?"afternoon":"evening"}
+  function on(){try{var o=JSON.parse(localStorage.getItem("xl10.qol")||"{}");return o.roast!==false}catch(e){return true}}
+  function hourText(d){var h=d.getHours(),m=d.getMinutes(),a=h<12?"AM":"PM";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+a}
+  var cur=null;
+  function fresh(name){
+    var d=new Date(),b=bucket(d.getHours()),list=R[b],last=-1;
+    try{last=+localStorage.getItem("go18.roast.last."+b)}catch(e){}
+    var i=Math.floor(Math.random()*list.length);if(list.length>1&&i===last)i=(i+1)%list.length;
+    try{localStorage.setItem("go18.roast.last."+b,String(i))}catch(e){}
+    var n=String(name||"").trim().split(" ")[0]||"bro";
+    cur={b:b,n:n,text:list[i].replace(/\{n\}/g,n).replace(/\{t\}/g,hourText(d))};
+    return cur.text;
+  }
+  function current(name){var n=String(name||"").trim().split(" ")[0]||"bro";if(!cur||cur.b!==bucket(new Date().getHours())||cur.n!==n)return fresh(name);return cur.text}
+  function nameNow(){try{var n=String(localStorage.getItem("xl10.displayName")||"").trim();if(n)return n}catch(e){}var e=document.querySelector("#lgForm h2");return e?e.textContent.trim():""}
+  var at=0;
+  /* one roast per login: the first caller picks it, anyone within 4 s reuses it */
+  function login(name){var t=Date.now();if(cur&&t-at<4000)return cur.text;at=t;return fresh(name||nameNow())}
+  window.GoRoast={on:on,fresh:fresh,current:current,login:login,list:R};
+})();
+</script>
 <style id="go-toolbox-style">
 #h17e-ext-panel{display:none!important}
 #gotb-launch{width:37px;height:37px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;cursor:pointer;padding:0;position:relative;transition:background .15s}
@@ -20859,7 +20923,7 @@ function header(){
   var eb=head.querySelector(".dash-eyebrow"),ti=head.querySelector(".dash-title"),sub=head.querySelector(".dash-sub");
   if(eb)eb.textContent="Go 18";
   if(ti){
-    var nm=userName(),txt=greeting()+(nm?", "+nm:"")+".";
+    var nm=userName(),txt=(window.GoRoast&&GoRoast.on())?GoRoast.current(nm):greeting()+(nm?", "+nm:"")+".";
     if(!ti.querySelector(".hs-greet")){ti.textContent="";var g=mk("span","hs-greet");g.appendChild(mk("span","hs-hello"));g.appendChild(mk("span","hs-clock"));ti.appendChild(g)}
     ti.querySelector(".hs-hello").textContent=txt;
     ti.querySelector(".hs-clock").textContent=new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
@@ -21048,6 +21112,11 @@ html body #start #apps .dash-stats .dash-stat{flex:0 1 112px;min-width:92px;heig
   background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.08)!important}
 html body #start #apps .dash-stats .dash-stat span{margin:0 0 1px!important;font-size:9.5px!important;letter-spacing:.1em}
 html body #start #apps .dash-stats .dash-stat b{font-size:14px!important}
+/* 18.0.4 fix: chips grow with the text instead of cutting the number in half */
+html body #start #apps .dash-stats .dash-stat{height:auto!important;min-height:44px;box-sizing:border-box;overflow:visible!important;justify-content:center;align-items:stretch!important;gap:2px}
+html body #start #apps .dash-stats .dash-stat span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25!important}
+html body #start #apps .dash-stats .dash-stat b{display:block;line-height:1.25!important;overflow:visible!important;white-space:nowrap;text-overflow:clip}
+html body #start #apps .dash-stats{position:relative;z-index:2}
 
 /* ---------- left column: apps ---------- */
 html body #start #apps .dash-section{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent}
@@ -21768,7 +21837,7 @@ if(!regShell()){var tries=0,t=setInterval(function(){if(regShell()||++tries>40)c
 })();
 </script>
 
-<!-- ===== Go add-on: HrBud Understand (natural language, intents, Go know-how) ===== -->
+<!-- ===== Go add-on: GoAssist Understand (natural language, intents, Go know-how) ===== -->
 <style id="hbu-style">
 .bud-b .hbu-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .bud-b .hbu-acts button{border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 16%,transparent);color:inherit;font:inherit;font-size:11.5px;padding:4px 10px;border-radius:999px;cursor:pointer}
@@ -21920,7 +21989,7 @@ var KB=[
  {k:"display name username user name change name rename account",t:"Change your display name",a:"Open **Settings › Account** and edit **Display name**. It shows on the lock screen and in the Start menu. (To make *me* call you something, say `call me Sam`.)"},
  {k:"brightness dim screen brighter darker screen",t:"Brightness",a:"Use the slider in **Settings › System**, or tell me `brightness 80%`, `brighter` or `dimmer`."},
  {k:"24 hour clock 12 hour clock time format military time",t:"Clock format",a:"Press **Alt+H** to switch between 12-hour and 24-hour time, or use **Settings › System**."},
- {k:"keyboard shortcuts hotkeys keys shortcut list",t:"Keyboard shortcuts",a:"Handy ones:\n- **Alt+T** Terminal, **Alt+N** Notes, **Alt+F** Files, **Alt+B** HrBud\n- **Alt+`** switch windows, **Alt+W** close, **Alt+D** desktop\n- **Alt+L** lock, **Alt+U** dark mode, **Alt+Shift+V** clipboard\nThe full list is in the Keyboard shortcuts app.",acts:[{l:"Show all shortcuts",run:function(){C.open("keys")}}]},
+ {k:"keyboard shortcuts hotkeys keys shortcut list",t:"Keyboard shortcuts",a:"Handy ones:\n- **Alt+T** Terminal, **Alt+N** Notes, **Alt+F** Files, **Alt+B** GoAssist\n- **Alt+`** switch windows, **Alt+W** close, **Alt+D** desktop\n- **Alt+L** lock, **Alt+U** dark mode, **Alt+Shift+V** clipboard\nThe full list is in the Keyboard shortcuts app.",acts:[{l:"Show all shortcuts",run:function(){C.open("keys")}}]},
  {k:"pin app pin to start favourite apps unpin start menu taskbar",t:"Pin apps",a:"In the **Start menu**, click the star on any app row, or right-click an app and choose **Pin to Start**. Pinned apps appear at the top of the Start menu."},
  {k:"slow lag laggy performance speed up faster freezing frozen hrmonitor monitor cpu memory",t:"If Go feels slow",a:"- Ask me `how is performance` and I'll measure it now.\n- Open **HrMonitor** (**Alt+O**) to see frame rate, main-thread load and memory per window.\n- Close windows you aren't using. Big spreadsheets and many open apps cost the most.",acts:[{l:"Check performance now",q:"how is performance"},{l:"Open HrMonitor",run:function(){C.open("mon")}}]},
  {k:"timer alarm countdown stopwatch",t:"Timers",a:"Tell me `set a timer for 10 minutes`, or open **HrTimer** (**Alt+I**) for a countdown and stopwatch."},
@@ -21928,8 +21997,8 @@ var KB=[
  {k:"tasks to-do list checklist add task",t:"To-do list",a:"Say `add task finish essay` and `show tasks`, or open **HrTasks** (**Alt+K**)."},
  {k:"download file save to computer export file get file out",t:"Save files to your real computer",a:"In **Files**, right-click a file › **Download**. Notes has **Export .txt**, and HrSheets has **File › Export CSV**."},
  {k:"upload file import file add file from computer",t:"Bring files into Go",a:"In **Files**, press **Upload** and choose files from your computer. They're saved inside Go in this browser."},
- {k:"teach hrbud remember name call me learn shortcut be brief own command custom command alias personalise personalize",t:"Personalise HrBud",a:"- `call me Sam`: I'll use your name\n- `teach: what is our wifi => it's on the fridge`: I'll remember the answer\n- `be brief` or `more detail` changes how long my replies are\n- `shortcut hw => open notes` makes your own command"},
- {k:"search bar taskbar search quick search run command from search",t:"Taskbar search",a:"Press **Alt+/** to jump to the taskbar search. It searches everything at once: apps, open windows, files (names **and** contents), notes, settings pages, how-to help, sums (`12*7`) and conversions (`5 km in miles`). Results are grouped, with the best match at the top. Press **Tab** to filter by type, start with `>` to run a Terminal command, or pick **Ask HrBud** at the bottom."},
+ {k:"teach hrbud remember name call me learn shortcut be brief own command custom command alias personalise personalize",t:"Personalise GoAssist",a:"- `call me Sam`: I'll use your name\n- `teach: what is our wifi => it's on the fridge`: I'll remember the answer\n- `be brief` or `more detail` changes how long my replies are\n- `shortcut hw => open notes` makes your own command"},
+ {k:"search bar taskbar search quick search run command from search",t:"Taskbar search",a:"Press **Alt+/** to jump to the taskbar search. It searches everything at once: apps, open windows, files (names **and** contents), notes, settings pages, how-to help, sums (`12*7`) and conversions (`5 km in miles`). Results are grouped, with the best match at the top. Press **Tab** to filter by type, start with `>` to run a Terminal command, or pick **Ask GoAssist** at the bottom."},
  {k:"notes app how to use notes new note pin note export note where notes saved stored kept",t:"Notes",a:"Open **Notes** (**Alt+N**) and press **+ New**. Notes save automatically as files in `~/Documents/Notes`. Use **Pin**, **Export .txt**, **Send to…** and **Paste…** on the toolbar. Or say `add note buy milk`."},
  {k:"reopen closed window undo close accidentally closed get window back recently closed",t:"Reopen a closed window",a:"Press **Alt+Shift+T** to bring back the last window you closed, at the same size and place. Older ones are in **Settings › Quality of life › Recently closed**, or search for `reopen`.",acts:[{l:"Reopen last closed",run:function(){window.HrOSQol&&HrOSQol.reopen(0)}}]},
  {k:"window menu right click title bar keep on top always on top pin window snap center move desk close others",t:"The window menu",a:"Right-click any window's title bar for: **Minimize**, **Maximize**, **Keep on top**, **Snap left/right**, **Center**, **Move to the other desk**, **New window**, **Close other windows** and **Reopen** the last closed one."},
@@ -22022,8 +22091,8 @@ var GL={
  adverb:"An **adverb** describes a verb, an adjective or another adverb (quickly, very).",
  metaphor:"A **metaphor** says something *is* something else to compare them: \"the classroom was a zoo\".",
  simile:"A **simile** compares using *like* or *as*: \"as brave as a lion\".",
- hros:"**Go 18** is a desktop operating system that runs entirely inside this web page. It has windows, desks, a Terminal with a real file system, apps you can install, automations and me, HrBud.",
- hrbud:"I'm **HrBud**, Go's built-in assistant. I run inside this page with no cloud AI. I can open and control apps, change settings, answer Go how-to questions, do maths and unit conversions, find files and check performance. When you're online, I can also look things up.",
+ hros:"**Go 18** is a desktop operating system that runs entirely inside this web page. It has windows, desks, a Terminal with a real file system, apps you can install, automations and me, GoAssist.",
+ hrbud:"I'm **GoAssist**, Go's built-in assistant. I run inside this page with no cloud AI. I can open and control apps, change settings, answer Go how-to questions, do maths and unit conversions, find files and check performance. When you're online, I can also look things up.",
  "task view":"**Task View** shows previews of every open window, grouped by desk. Open it with the taskbar button or **Alt+Shift+`**.",
  desks:"**Desks** are Go's virtual desktops. Keep different windows on Desk 1 and Desk 2 and switch with the taskbar buttons."
 };
@@ -22242,7 +22311,7 @@ var COLORS={blue:"#2b8cff",green:"#0f9d58",orange:"#e8590c",pink:"#d6336c",red:"
 /* ================= facts & small talk ================= */
 var FACTS=["Octopuses have three hearts and blue blood.","Honey never spoils. Edible honey has been found in ancient Egyptian tombs.","A day on Venus is longer than its year.","Bananas are berries, but strawberries aren't.","The Eiffel Tower can be about 15 cm taller in summer because the metal expands.","Sharks are older than trees. They've been around for over 400 million years.","Your brain uses about 20% of your body's energy.","There are more possible chess games than atoms in the observable universe.","Wombat poo is cube-shaped.","The first computer 'bug' was a real moth found in a relay in 1947.","Light from the Sun takes about 8 minutes 20 seconds to reach Earth.","A group of flamingos is called a flamboyance.","Hot water can sometimes freeze faster than cold water (the Mpemba effect).","Sloths can hold their breath longer than dolphins, up to 40 minutes.","The word 'robot' comes from a Czech word meaning forced labour.","Saturn would float in water if you had a big enough bathtub. It's less dense than water.","Humans share about 60% of their DNA with bananas.","The QWERTY layout was designed partly to stop early typewriters jamming."];
 
-/* Go 18 HrBud: helpers for system commands */
+/* Go 18 GoAssist: helpers for system commands */
 function OSG(){return !!(window.HrData&&HrData.osMode&&HrData.live)}
 function osGet(p){return fetch(p,{cache:"no-store"}).then(function(r){return r.json()}).catch(function(){return null})}
 function osPost(p,f){return fetch(p,{method:"POST",headers:{"X-HrOS":"1","Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(f||{}).toString()}).then(function(r){return r.json()}).catch(function(){return null})}
@@ -22259,7 +22328,7 @@ var OFFER=null;
 function R(t,acts,extra){var o={t:t,acts:acts||null};if(extra)for(var k in extra)o[k]=extra[k];return o}
 
 var INTENTS=[
- /* ===== Go 18: HrBud runs the computer (say it or type it) ===== */
+ /* ===== Go 18: GoAssist runs the computer (say it or type it) ===== */
  {id:"g18wall",re:/^(?:(?:change|set|switch|put|use|make|show)(?: the| my| me)?(?: to)? )?(?:(?:wallpaper|background)(?: to)? (?:the )?)?(sunrise|morning|day|daytime|sunset|evening|night|night ?time|automatic|auto|time of day)(?: (?:wallpaper|background|one|picture))?(?: please)?$|^(?:use|go back to|switch to) (?:the )?(?:automatic|auto|changing) (?:wallpaper|background)s?$/,guard:function(m,s){return /wallpaper|background|^(?:use|show|switch|change|set|put) /.test(s)&&!/\bmode\b/.test(s)},run:function(m,q){
    var W=window.HrGoWalls;if(!W)return R("The Go 18 wallpapers aren't ready yet.");
    var w=(m[1]||"auto").replace(/\s+/g,"");var map={sunrise:"go-sunrise",morning:"go-sunrise",day:"go-day",daytime:"go-day",sunset:"go-sunset",evening:"go-sunset",night:"go-night",nighttime:"go-night",automatic:"go-auto",auto:"go-auto",timeofday:"go-auto"};
@@ -22435,7 +22504,7 @@ function kbReply(e){return R((e.a.split("\n").length>=2?e.t:"**"+e.t+"**")+"\n"+
 INTENTS.forEach(function(it){if(it.re)vocab(it.re.source.replace(/\\[a-z]/g," "))});
 vocab("password recovery security brightness wallpaper accent clipboard desktop folder performance battery storage install uninstall automation terminal spreadsheet calculator settings minimize maximize screenshot keyboard shortcuts permission reminder timer");
 
-/* ---------- things the older HrBud layers already do well: let them answer ---------- */
+/* ---------- things the older GoAssist layers already do well: let them answer ---------- */
 var PASS=[/^\//,/^remind me\b/,/\breminders?\b/,/^(?:add|new|create)(?: a)? (?:task|to-?do)\b/,/^(?:to-?do|task)[:\s]/,/^(?:show|list|view)(?: my)? (?:tasks|to-?dos?)\b/,/^(?:done|finish|complete|tick off|check off)\b/,/\btasks?\b.*\b(?:done|finished)\b/,
  /^(?:brief|daily brief|my brief|briefing|agenda|plan my day|suggest)\b/,/^teach\b/,/^shortcut\b/,/^(?:my name is|call me|i am called|remember (?:that|this)|forget\b|what do you (?:know|remember)|what is my name|who am i)\b/,
  /^(?:be brief|more detail|default length|shorter|longer)\b/,/\btimer\b/,/\bstopwatch\b/,/^(?:days? (?:until|till|since|to)|how many days)\b/,/^(?:what time is it in|time in)\b/,/\btranslate\b/,/\bjoke\b/,/\bfortune\b/,/\b8 ?ball\b/,/\b(?:flip a coin|coin flip|roll (?:a )?di(?:e|ce))\b/,/\bguess the number\b/,
@@ -22609,7 +22678,7 @@ window.HrBudUnderstand={understand:understand,normalize:normalize,math:mathQuery
 
 
 
-<!-- ===== Go add-on: Search everything (files, notes, settings, answers, help, Ask HrBud) ===== -->
+<!-- ===== Go add-on: Search everything (files, notes, settings, answers, help, Ask GoAssist) ===== -->
 <script>
 (function(){
 "use strict";
@@ -22695,7 +22764,7 @@ var PAGES=[
   ["Profile picture","profile picture avatar photo pfp image account picture"],
   ["Account","account display name username user name password change password recovery code security questions passwd sign in login"],
   ["System","system startup start up ask password login screen boot 24 hour clock time format brightness display sound volume"],
-  ["HrBud","hrbud assistant tracking context privacy chatbot"],
+  ["GoAssist","goassist hrbud assistant tracking context privacy chatbot"],
   ["Network","network wifi wi-fi internet connection online offline"],
   ["Battery","battery power charging energy"],
   ["About","about version hros info information system details build"]
@@ -22737,7 +22806,7 @@ SP.register(function(q,ql){
   return out;
 });
 
-/* ---------- help & how-to (HrBud's guides) ---------- */
+/* ---------- help & how-to (GoAssist's guides) ---------- */
 SP.register(function(q,ql){
   var U=window.HrBudUnderstand;if(!U||ql.length<3||ql.charAt(0)===">"||!/[a-z]{3,}/.test(ql))return [];
   var r;try{r=U.kb(ql,.38)}catch(e){return []}
@@ -22755,14 +22824,14 @@ SP.register(function(q,ql){
   return out;
 });
 
-/* ---------- always offer: Ask HrBud ---------- */
+/* ---------- always offer: Ask GoAssist ---------- */
 function askBud(text){
   C.open("bud");
   var tries=0;(function go(){if(window.HrBudUnderstand&&HrBudUnderstand.ask(text))return;if(++tries<30)setTimeout(go,100)})();
 }
 SP.register(function(q,ql){
   if(!ql||ql.charAt(0)===">")return [];
-  return [{cat:"ask",t:"Ask HrBud: “"+q+"”",s:"Get an answer, a how-to, or have HrBud do it for you",icon:I.bud,score:.05,run:function(){askBud(q)}}];
+  return [{cat:"ask",t:"Ask GoAssist: “"+q+"”",s:"Get an answer, a how-to, or have GoAssist do it for you",icon:I.bud,score:.05,run:function(){askBud(q)}}];
 });
 })();
 </script>
@@ -22807,7 +22876,7 @@ if(window.__qol)return;window.__qol=1;
 var C=window.HrOSCore;if(!C)return;
 var WINS=document.getElementById("wins"),LOGIN=document.getElementById("login");
 var KEY="xl10.qol",VERSION="17.4";
-var DEF={restore:true,remember:true,shake:true,typeSearch:true,snippets:true,deskScroll:true,autoDark:false,darkFrom:"19:00",darkTo:"07:00",idleLock:0,corners:false,custom:[]};
+var DEF={roast:true,restore:true,remember:true,shake:true,typeSearch:true,snippets:true,deskScroll:true,autoDark:false,darkFrom:"19:00",darkTo:"07:00",idleLock:0,corners:false,custom:[]};
 function load(){var o={};try{o=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){o={}}var r={};for(var k in DEF)r[k]=o.hasOwnProperty(k)?o[k]:DEF[k];if(!Array.isArray(r.custom))r.custom=[];return r}
 var CFG=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(CFG))}catch(e){}}
@@ -23111,6 +23180,8 @@ function page(main){
   main.appendChild(sw("Shake a window to minimize the others","shake","Grab a title bar and shake it side to side. Shake again to undo."));
   main.appendChild(sw("Hot corners","corners","Push the pointer into the top-left corner for Task View, or top-right to show the desktop"));
   main.appendChild(sw("Scroll over the desk switcher to change desks","deskScroll"));
+  main.appendChild(el("h4","","Fun"));
+  main.appendChild(sw("Roast greetings","roast","When you log in, Go roasts you instead of saying \u201cWelcome\u201d. Extra spicy late at night \uD83D\uDE08"));
   main.appendChild(el("h4","","Typing"));
   main.appendChild(sw("Start typing on the desktop to search","typeSearch","Click an empty part of the desktop, then just type"));
   main.appendChild(sw("Text shortcuts","snippets","Type a shortcut like ;date in any text box and it expands"));
@@ -23773,7 +23844,7 @@ window.HrOSIcons={paths:P,svg:function(id,cls){return P[id]?'<svg class="hl-ic'+
   var volTimer=0,briTimer=0;
   function setVolume(v){OS.volume=OS.volume||{level:v,muted:false};OS.volume.level=v;clearTimeout(volTimer);volTimer=setTimeout(function(){post("/api/os/volume",{level:v})},120)}
   function setBrightness(v){if(!OS.brightness)return;OS.brightness.level=v;clearTimeout(briTimer);briTimer=setTimeout(function(){post("/api/os/brightness",{level:v})},80)}
-  // Go's own volume (Settings, HrBud "volume 50", ...) now drives the real speakers too
+  // Go's own volume (Settings, GoAssist "volume 50", ...) now drives the real speakers too
   var P=Storage.prototype,oSet=P.setItem;
   P.setItem=function(k,v){var r=oSet.apply(this,arguments);if(this===window.localStorage&&k==="xl10.masterVolume"){var n=parseInt(v,10);if(n>=0&&n<=100)setVolume(n)}return r};
   var prevRows=HD.flyRows;
@@ -24189,7 +24260,7 @@ var D={
 "Mo":["一","Is","தி","Lu","Lu"],"Tu":["二","Se","செ","Ma","Ma"],"We":["三","Ra","பு","Mi","Me"],"Th":["四","Kh","வி","Ju","Je"],"Fr":["五","Ju","வெ","Vi","Ve"],"Sa":["六","Sa","ச","Sá","Sa"],"Su":["日","Ah","ஞா","Do","Di"],
 "Task Manager":["任务管理器","Pengurus Tugas","பணி மேலாளர்","Administrador de tareas","Gestionnaire des tâches"],
 "Search the web for “{0}”":["在网上搜索“{0}”","Cari “{0}” di web","“{0}” என இணையத்தில் தேடு","Buscar “{0}” en la web","Rechercher « {0} » sur le Web"],
-"Ask HrBud about “{0}”":["向 HrBud 询问“{0}”","Tanya HrBud tentang “{0}”","“{0}” பற்றி HrBud-இடம் கேள்","Preguntar a HrBud sobre “{0}”","Demander à HrBud : « {0} »"],
+"Ask GoAssist about “{0}”":["向 GoAssist 询问“{0}”","Tanya GoAssist tentang “{0}”","“{0}” பற்றி GoAssist-இடம் கேள்","Preguntar a GoAssist sobre “{0}”","Demander à GoAssist : « {0} »"],
 "Screenshot saved to Files":["截图已保存到“文件”","Tangkapan skrin disimpan ke Fail","திரைப்பிடிப்பு கோப்புகளில் சேமிக்கப்பட்டது","Captura guardada en Archivos","Capture enregistrée dans Fichiers"],
 "Nothing copied yet. Copy some text and it shows up here.":["还没有复制任何内容。复制文字后会显示在这里。","Belum ada yang disalin. Salin teks dan ia akan muncul di sini.","இதுவரை எதுவும் நகலெடுக்கப்படவில்லை. உரையை நகலெடுத்தால் இங்கே தோன்றும்.","Aún no has copiado nada. Copia texto y aparecerá aquí.","Rien de copié pour l’instant. Copiez du texte et il apparaîtra ici."],
 "Type to filter":["输入以筛选","Taip untuk menapis","வடிகட்ட தட்டச்சு செய்","Escribe para filtrar","Tapez pour filtrer"],
@@ -24630,7 +24701,7 @@ document.addEventListener("contextmenu",function(e){
     var short=txt.length>28?txt.slice(0,26)+"…":txt;
     items.push("-");
     items.push({label:t("Search the web for “{0}”",short),icon:"🔎",run:function(){C.open("search",{q:txt})}});
-    items.push({label:t("Ask HrBud about “{0}”",short),icon:"✦",run:function(){C.open("bud");setTimeout(function(){try{HrBudUnderstand.ask(txt)}catch(x){}},500)}});
+    items.push({label:t("Ask GoAssist about “{0}”",short),icon:"✦",run:function(){C.open("bud");setTimeout(function(){try{HrBudUnderstand.ask(txt)}catch(x){}},500)}});
   }
   HUB.ui.menu(e.clientX,e.clientY,items);
 });
@@ -25004,7 +25075,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 (function(){
 "use strict";
 if(window.__hrosV10)return;window.__hrosV10=1;
-window.HROS_VERSION="18.0.4";
+window.HROS_VERSION="18.0.5";
 var HD=window.HrData||{},C=window.HrOSCore,HUB=window.HrOS,NATIVE=window.hrosNative||null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function say(x){try{if(x)HUB.ui.toast(x)}catch(e){}}
@@ -25112,7 +25183,7 @@ function imeBadge(){
 }
 var IME_NAMES={en:"English",zh:"中文 (拼音) · Chinese",ta:"தமிழ் · Tamil"};
 function imeShort(m){return m==="zh"?"中":m==="ta"?"த":"EN"}
-/* pick the input language from a small list (taskbar, Start menu, HrBud) */
+/* pick the input language from a small list (taskbar, Start menu, GoAssist) */
 function imeMenu(x,y,above){
   var L=imeList(),items=[{header:"Input language"}];
   L.forEach(function(m){items.push({label:IME_NAMES[m]||m,hint:m===imeMode?"✓":"",run:function(){imeSwitch(m)}})});
@@ -25685,7 +25756,7 @@ backup:function(main){
 updates:function(main){
   main.innerHTML='<h3>Updates</h3>';
   var ver=(document.title.match(/17[.\d]*/)||[""])[0];
-  var c=card(main,"Go",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"18.0.4")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
+  var c=card(main,"Go",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"18.0.5")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
   if(!OSM){c.insertAdjacentHTML("beforeend",'<div class="v10note">On a Mac or in a browser, get new versions by downloading the newest Go zip and running setup again. When Go is the operating system, it updates itself from here.</div>');return}
   var st=c.querySelector("[data-st]"),log=c.querySelector("[data-log]");
   function poll(){api("GET","/api/os/job").then(function(j){if(!j)return;log.hidden=false;log.textContent=j.log;log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else st.textContent="System update finished."})}
@@ -27551,7 +27622,7 @@ function regTouch(){
 }
 
 /* Screen time was removed in Go 17.11 (it could be dodged by switching accounts). */
-function appName(id){var t={desktop:"Desktop",search:"Go Search",term:"Terminal",set:"Settings",files:"Files",notes:"Notes",calc:"Calculator",sheet:"HrSheets",bud:"HrBud",market:"Web Apps",code:"Code Studio",linux:"Linux Apps",camera:"Camera",media:"Media Player",photos:"Photos",pdf:"PDF Viewer",mail:"Mail",calendar:"Calendar",contacts:"Contacts",computer:"This Computer",linuxwin:"Linux app",rust:"Rust Editor"};return t[id]||id}
+function appName(id){var t={desktop:"Desktop",search:"Go Search",term:"Terminal",set:"Settings",files:"Files",notes:"Notes",calc:"Calculator",sheet:"HrSheets",bud:"GoAssist",market:"Web Apps",code:"Code Studio",linux:"Linux Apps",camera:"Camera",media:"Media Player",photos:"Photos",pdf:"PDF Viewer",mail:"Mail",calendar:"Calendar",contacts:"Contacts",computer:"This Computer",linuxwin:"Linux app",rust:"Rust Editor"};return t[id]||id}
 
 /* =================== Voice typing (Win+H, or the 🎤 button) =================== */
 /* In a browser that can (Chrome), it uses the browser's own speech recognition.
@@ -28639,7 +28710,7 @@ function buildClock(body,ctx){
     if(edit)h+=editor(edit);
     if(sn.length)h+=sn.map(function(s,i){return '<div class="hrc-al sn"><div class="tm">'+esc(new Date(s.at).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))+'</div><div class="info"><b>'+esc(s.label||"Alarm")+'</b><small>Snoozed</small></div>'+btn("Cancel",'data-unsnooze="'+i+'"')+'</div>'}).join("");
     h+=l.length?l.map(function(a){var nx=nextRing(a);return '<div class="hrc-al'+(a.on?"":" off")+'" data-id="'+esc(a.id)+'"><div class="tm" data-edit>'+esc(niceTime(a.time))+'</div><div class="info" data-edit><b>'+esc(a.label||"Alarm")+'</b><small>'+esc(repeatTxt(a))+(nx?" · in "+untilTxt(nx):"")+'</small></div><input type="checkbox" class="v10sw" data-on'+(a.on?" checked":"")+' title="On or off"><button class="del" data-del title="Delete">✕</button></div>'}).join(""):
-      (edit?"":'<div class="v10empty">'+AIC.clock+'<h3>No alarms yet</h3><p>Add one to wake up, or to remember something at a time. You can also tell HrBud “set an alarm for 7am”.</p></div>');
+      (edit?"":'<div class="v10empty">'+AIC.clock+'<h3>No alarms yet</h3><p>Add one to wake up, or to remember something at a time. You can also tell GoAssist “set an alarm for 7am”.</p></div>');
     pane.innerHTML=h;
     if(edit){var e=pane.querySelector(".hrc-ed input[type=time]");if(e&&!edit.focused){edit.focused=1;e.focus()}}
     nextLine();
@@ -28851,7 +28922,7 @@ function weatherAt(lat,lon,force){
 function deg(v){return Math.round(v)+"°"}
 function windDir(d){return ["N","NE","E","SE","S","SW","W","NW"][Math.round(((d%360)+360)%360/45)%8]}
 function hhmm(iso){var d=new Date(iso);return d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
-/* a sentence about the weather, for HrBud and the widget */
+/* a sentence about the weather, for GoAssist and the widget */
 function wxSentence(c,placeTxt){
   var j=c.d,cu=j.current,w=wmo(cu.weather_code,cu.is_day),dl=j.daily;
   var s="It's **"+deg(cu.temperature_2m)+"** and "+w.t.toLowerCase()+" "+w.i+(placeTxt?" in "+placeTxt:"")+" (feels like "+deg(cu.apparent_temperature)+").";
@@ -29169,7 +29240,7 @@ function buildMaps(body,ctx){
   body.querySelector("[data-sv]").onclick=showSaved;
   body.querySelector("[data-l]").onchange=function(){V.layerSet(this.value);xset2("mapLayer",this.value)};
   document.addEventListener("pointerdown",function hide(e){if(dead){document.removeEventListener("pointerdown",hide,true);return}if(!e.target.closest(".ms"))res.hidden=true},true);
-  /* opened with a place (from Search, Contacts, HrBud…) */
+  /* opened with a place (from Search, Contacts, GoAssist…) */
   var o=ctx.opt||{};
   if(o.place)setTimeout(function(){placeAt(o.place,true)},50);
   else if(o.query){q.value=o.query;photon(o.query,null).then(function(r){if(r[0])placeAt(r[0],true)})}
@@ -29180,17 +29251,17 @@ function buildMaps(body,ctx){
 
 /* ----- Help & Tips ----- */
 var GUIDE=[
- {t:"Welcome to Go",a:"Go is your desktop: apps open in windows, your files stay in Go, and **HrBud** can answer questions or do things for you.\n\nGood first steps:\n1. Connect to Wi-Fi (the Wi-Fi icon in the taskbar).\n2. Pick a wallpaper and dark or light mode in **Settings › Personalization**.\n3. Open **Files** and look around your Documents folder.\n4. Try asking HrBud: `open notes`, `set an alarm for 7am`, `what's the weather`.",acts:[["Open Settings","set"],["Open HrBud","bud"]]},
+ {t:"Welcome to Go",a:"Go is your desktop: apps open in windows, your files stay in Go, and **GoAssist** can answer questions or do things for you.\n\nGood first steps:\n1. Connect to Wi-Fi (the Wi-Fi icon in the taskbar).\n2. Pick a wallpaper and dark or light mode in **Settings › Personalization**.\n3. Open **Files** and look around your Documents folder.\n4. Try asking GoAssist: `open notes`, `set an alarm for 7am`, `what's the weather`.",acts:[["Open Settings","set"],["Open GoAssist","bud"]]},
  {t:"The desktop and taskbar",a:"- The **Go button** (bottom left) opens the Start menu with all your apps.\n- The **search box** finds apps, files, notes, settings, emails, events and contacts.\n- Open apps show in the middle of the taskbar. Click one to bring it forward.\n- On the right: alarms ⏰, notifications 🔔, Wi-Fi, battery and the clock.\n- **Desk 1 / Desk 2** gives you two separate desktops."},
  {t:"Open and switch apps",a:"- Click an app in the Start menu or the taskbar, or type its name in search.\n- **Alt+`** switches between windows. **Alt+W** closes the window you're in.\n- Drag a window's title bar to move it. Double-click the title bar to make it big.\n- Right-click a title bar for more: keep on top, snap to a side, centre.\n- Closed something by mistake? **Alt+Shift+T** brings it back.",acts:[["Keyboard shortcuts","keys"]]},
  {t:"Files, This Computer and the Recycle Bin",a:"- **Files** keeps Go's own folders (Documents, Desktop, Downloads…) and your saved files.\n- **This Computer** shows the real disk and USB sticks when Go is the operating system.\n- Deleted files go to the **Recycle Bin** first. Open it to get them back. It empties itself after 30 days (change this in **Settings › Storage**).\n- Pick which app opens each kind of file in **Settings › Default apps**.",acts:[["Open Files","files"],["Open Recycle Bin","bin"]]},
  {t:"Settings to check first",a:"- **Personalization**: wallpaper, dark mode, accent colour.\n- **Language & typing**: Go speaks English, Chinese, Malay, Tamil, Spanish and French.\n- **Accounts**: add people who share this computer, or use Guest.\n- **Notifications**: Do Not Disturb and its schedule.\n- **Privacy**: location, camera, microphone.\n- **Backup**: make a backup before big changes.",acts:[["Open Settings","set"]]},
- {t:"Ask HrBud",a:"HrBud is your helper. You can ask it things or tell it to do things:\n- `open calculator`, `close all windows`, `dark mode`\n- `set a timer for 10 minutes`, `set an alarm for 6:45am`\n- `what's the weather`, `directions to the library`\n- `find homework`, `make a folder called Science`\n- Maths and conversions: `15% of 80`, `5 km in miles`",acts:[["Open HrBud","bud"]]},
+ {t:"Ask GoAssist",a:"GoAssist is your helper. You can ask it things or tell it to do things:\n- `open calculator`, `close all windows`, `dark mode`\n- `set a timer for 10 minutes`, `set an alarm for 6:45am`\n- `what's the weather`, `directions to the library`\n- `find homework`, `make a folder called Science`\n- Maths and conversions: `15% of 80`, `5 km in miles`",acts:[["Open GoAssist","bud"]]},
  {t:"Notifications, Do Not Disturb and alarms",a:"- Click the **bell** in the taskbar to see your notifications. You can search them or clear them.\n- **Do Not Disturb** keeps pop-ups quiet. Turn it on in the bell panel, or set a schedule in **Settings › Notifications**.\n- **Clock** has alarms and a world clock. Alarms ring even in Do Not Disturb, while Go is on.",acts:[["Open Clock","clock"]]},
  {t:"Weather and Maps",a:"- **Weather** shows now, the next 24 hours and 7 days, for where you are and any cities you add.\n- **Maps** finds places and addresses and gives directions for car, walking or bike. Right-click the map for more.\n- They use your location. Go asks first, and you can turn it off or set your place by hand in **Settings › Privacy › Location**.",acts:[["Open Weather","weather"],["Open Maps","maps"]]},
  {t:"Keep your stuff safe",a:"- Make a **backup** in **Settings › Backup** now and then. Go also saves a **restore point** every day.\n- Set up **account recovery** in **Settings › Account** in case you forget your password.\n- **Alt+L** locks the screen when you walk away.\n- Only install apps you trust from the App Store."}
 ];
-var TIPS=["Press Alt+Shift+T to reopen the window you just closed.","Type ;date in any text box to insert today's date.","Right-click a window's title bar to keep it on top.","Shake a window to minimize all the others.","Start typing on the desktop to search right away.","Drag files from your real computer straight into Files.","Ask HrBud “15% of 80” or “5 km in miles”.","Alt+` switches between your windows.","Click the bell to search old notifications.","Use Desk 2 to keep school and fun apart.","Right-click the map in Maps for directions to any spot.","Add cities in Weather to see the weather where your friends are.","Settings › Storage › Free up space cleans the Recycle Bin and temporary files.","Alt+L locks Go when you walk away.","Ctrl+Shift+R starts a screen recording.","Tell HrBud “set an alarm for 7am every day”.","Pin your favourite apps to Start: right-click them.","Turn on a Do Not Disturb schedule for homework time.","The World clock in Clock shows the time in other cities.","Settings › Default apps chooses which app opens each kind of file."];
+var TIPS=["Press Alt+Shift+T to reopen the window you just closed.","Type ;date in any text box to insert today's date.","Right-click a window's title bar to keep it on top.","Shake a window to minimize all the others.","Start typing on the desktop to search right away.","Drag files from your real computer straight into Files.","Ask GoAssist “15% of 80” or “5 km in miles”.","Alt+` switches between your windows.","Click the bell to search old notifications.","Use Desk 2 to keep school and fun apart.","Right-click the map in Maps for directions to any spot.","Add cities in Weather to see the weather where your friends are.","Settings › Storage › Free up space cleans the Recycle Bin and temporary files.","Alt+L locks Go when you walk away.","Ctrl+Shift+R starts a screen recording.","Tell GoAssist “set an alarm for 7am every day”.","Pin your favourite apps to Start: right-click them.","Turn on a Do Not Disturb schedule for homework time.","The World clock in Clock shows the time in other cities.","Settings › Default apps chooses which app opens each kind of file."];
 function md(s){
   var lines=String(s||"").split("\n"),out="",list=null;
   function inline(t){return esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>")}
@@ -29207,7 +29278,7 @@ function md(s){
 function kbAll(){try{return (window.HrBudUnderstand&&HrBudUnderstand.kbAll&&HrBudUnderstand.kbAll())||[]}catch(e){return []}}
 function buildHelp(body,ctx){
   body.classList.add("v10app","hrhelp");xset("helpSeen",true);
-  body.innerHTML='<div class="v10split"><nav class="side"><input data-q placeholder="Search help"><button data-t="start" class="on">🚀 Get started</button><button data-t="all">📚 All topics</button><button data-t="tips">💡 Tips</button><button data-t="new">✨ What\'s new</button><button data-t="ask">💬 Ask HrBud</button></nav><div class="main"><div class="art" data-a></div></div></div>';
+  body.innerHTML='<div class="v10split"><nav class="side"><input data-q placeholder="Search help"><button data-t="start" class="on">🚀 Get started</button><button data-t="all">📚 All topics</button><button data-t="tips">💡 Tips</button><button data-t="new">✨ What\'s new</button><button data-t="ask">💬 Ask GoAssist</button></nav><div class="main"><div class="art" data-a></div></div></div>';
   var A=body.querySelector("[data-a]"),q=body.querySelector("[data-q]"),tab="start";
   function acts(list){return list&&list.length?'<div class="acts">'+list.map(function(x,i){return btn(x[0]||x.l,'data-act="'+i+'"',i===0)}).join("")+'</div>':""}
   function article(x,back){
@@ -29225,12 +29296,12 @@ function buildHelp(body,ctx){
     else if(tab==="all"){listOf(GUIDE.concat(kbAll()).slice().sort(function(a,b){return a.t.localeCompare(b.t)}),"All topics")}
     else if(tab==="tips"){var d=Math.floor(Date.now()/DAY)%TIPS.length;A.innerHTML='<h2>Tips</h2><div class="tod"><small>Tip of the day</small><b>'+esc(TIPS[d])+'</b></div><ul class="tips">'+TIPS.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'}
     else if(tab==="new"){A.innerHTML='<h2>What\'s new</h2>'+md("**Go 17.10**\n- **Weather** and **Maps**, using your live location\n- **Help & Tips** (this app)\n- Search finds your emails, events and contacts\n\n**Go 17.9**\n- Notification history in the bell, **Do Not Disturb** with a schedule\n- **Clock** with alarms and a world clock\n\n**Go 17.8**\n- **Recycle Bin** for every file, including real files\n- **Settings › Storage** with Free up space, and **Default apps**\n- Sync now removes files you deleted on the other computer")}
-    else if(tab==="ask"){A.innerHTML='<h2>Ask HrBud</h2><p>Type a question in your own words.</p><div class="askrow"><input data-ask placeholder="How do I change the wallpaper?"><button class="v10btn pri" data-go>Ask</button></div>'+md(GUIDE[5].a);var ai=A.querySelector("[data-ask]");ai.focus();ai.onkeydown=function(e){if(e.key==="Enter")A.querySelector("[data-go]").click()}}
+    else if(tab==="ask"){A.innerHTML='<h2>Ask GoAssist</h2><p>Type a question in your own words.</p><div class="askrow"><input data-ask placeholder="How do I change the wallpaper?"><button class="v10btn pri" data-go>Ask</button></div>'+md(GUIDE[5].a);var ai=A.querySelector("[data-ask]");ai.focus();ai.onkeydown=function(e){if(e.key==="Enter")A.querySelector("[data-go]").click()}}
   }
   function search(v){
     var ql=v.toLowerCase(),words=ql.split(/\s+/).filter(Boolean),all=GUIDE.concat(kbAll());
     var hits=all.map(function(x){var hay=(x.t+" "+(x.k||"")+" "+x.a).toLowerCase(),s=0;words.forEach(function(w){if(hay.indexOf(w)>=0)s+=x.t.toLowerCase().indexOf(w)>=0?3:1});return {x:x,s:s}}).filter(function(h){return h.s>0}).sort(function(a,b){return b.s-a.s}).map(function(h){return h.x});
-    if(hits.length)listOf(hits,"Results for “"+v+"”");else A.innerHTML='<h2>Nothing found</h2><p>Try other words, or ask HrBud.</p><button class="v10btn pri" data-askit>Ask HrBud “'+esc(v)+'”</button>';
+    if(hits.length)listOf(hits,"Results for “"+v+"”");else A.innerHTML='<h2>Nothing found</h2><p>Try other words, or ask GoAssist.</p><button class="v10btn pri" data-askit>Ask GoAssist “'+esc(v)+'”</button>';
   }
   var st=null;
   q.oninput=function(){clearTimeout(st);var v=q.value.trim();st=setTimeout(function(){if(v.length>=2)search(v);else draw()},200)};
@@ -30413,7 +30484,7 @@ function bootToolbox(){
 
 /* ---------- Settings search ---------- */
 function bootSetSearch(){
-  var IDX={"items":[["Personalization","Personalization"],["Dark mode","Personalization"],["Choose your wallpaper","Personalization"],["Custom wallpaper","Personalization"],["Accent color","Personalization"],["Display name","Account"],["Password & recovery","Account"],["Confirm it's you","Account"],["Change password","Account"],["Security questions","Account"],["Recovery code","Account"],["System","System"],["Display and sound","System"],["Lock screen","System"],["Sound effects","System"],["Play sound effects","System"],["Volume","System"],["Typing sounds","System"],["Play typing sounds","System"],["Keyboard sound","System"],["Extra effects","System"],["Enable extra effects","System"],["Dynamic Island","System"],["Hide Dynamic Island","System"],["Display","Display"],["Text and screen size","Display"],["Night light","Display"],["Warmth","Display"],["Screens","Display"],["Graphics","Display"],["Lite graphics","Display"],["Several screens","Display"],["Sound","Sound"],["Notifications","Notifications"],["Do Not Disturb","Notifications"],["Turn on by itself","Notifications"],["Quiet time","Notifications"],["On these days","Notifications"],["Notification history","Notifications"],["Keep notifications for","Notifications"],["Alarms","Notifications"],["Bluetooth & devices","Bluetooth & devices"],["Bluetooth","Bluetooth & devices"],["USB drives and SD cards","Bluetooth & devices"],["Touchpad","Bluetooth & devices"],["Tap to click","Bluetooth & devices"],["Natural scrolling","Bluetooth & devices"],["Ignore the touchpad while typing","Bluetooth & devices"],["Pointer speed","Bluetooth & devices"],["Printers","Printers"],["Power","Power"],["When you're away","Power"],["Put the computer to sleep after","Power"],["Lock Go after","Power"],["Dim the screen after","Power"],["When you close the lid","Power"],["Closing the lid","Power"],["Battery saver","Power"],["Temperature","Power"],["CPU speed allowed","Power"],["How busy the CPU is","Power"],["Storage","Storage"],["This computer","Storage"],["Notes, settings and apps","Storage"],["Free up space","Storage"],["Biggest files in your Files library","Storage"],["Recycle Bin","Storage"],["Empty it by itself","Storage"],["Keep deleted items for","Storage"],["Default apps","Default apps"],["Which app opens which file","Default apps"],["PDF documents","Default apps"],["Text files","Default apps"],["Web pages","Default apps"],["Spreadsheets","Default apps"],["Calendar files","Default apps"],["Contact cards","Default apps"],["Start over","Default apps"],["Language & typing","Language & typing"],["Language","Language & typing"],["Typing languages","Language & typing"],["Input language now","Language & typing"],["\u4e2d\u6587 (\u62fc\u97f3) \u2014 Chinese, type pinyin like \u201cnihao\u201d","Language & typing"],["Region and time zone","Language & typing"],["Keyboard layout","Language & typing"],["Accounts","Accounts"],["People on this computer","Accounts"],["Guest","Accounts"],["Show Guest on the lock screen","Accounts"],["Your password","Accounts"],["Accessibility","Accessibility"],["Seeing","Accessibility"],["Screen reader","Accessibility"],["Reading speed","Accessibility"],["High contrast","Accessibility"],["Big mouse pointer","Accessibility"],["Magnifier","Accessibility"],["Bigger text","Accessibility"],["Moving and typing","Accessibility"],["Reduce motion","Accessibility"],["On-screen keyboard","Accessibility"],["Privacy","Privacy"],["Camera, microphone and location","Privacy"],["Camera","Privacy"],["Microphone","Privacy"],["Location","Privacy"],["What you've allowed","Privacy"],["History","Privacy"],["How Go finds you","Privacy"],["Your place","Privacy"],["Last found","Privacy"],["Backup","Backup"],["Make a backup","Backup"],["Restore from a backup","Backup"],["Restore points","Backup"],["USB stick","Backup"],["Updates","Updates"],["Automatic","Updates"],["Undo the last update","Updates"],["Sync","Sync"],["Let another computer sync with this one","Sync"],["Sync with my other Go","Sync"],["Address of the other computer","Sync"],["Sync code","Sync"],["Good to know","Sync"],["Security & drivers","Security & drivers"],["Firewall","Security & drivers"],["Drivers","Security & drivers"],["HrBud","HrBud"],["HrBud tab tracking / workspace context","HrBud"],["Network","Network"],["Status","Network"],["Internet","Network"],["Proxy","Network"],["Use a proxy","Network"],["Script address (PAC)","Network"],["Proxy server","Network"],["Don't use it for","Network"],["VPN","Network"],["Battery","Battery"],["Now","Battery"],["Battery health","Battery"],["Hibernate","Battery"],["More","Battery"],["Quality of life","Quality of life"],["Windows","Quality of life"],["Reopen my windows after a reload","Quality of life"],["Remember where each app's window was","Quality of life"],["Shake a window to minimize the others","Quality of life"],["Hot corners","Quality of life"],["Scroll over the desk switcher to change desks","Quality of life"],["Typing","Quality of life"],["Start typing on the desktop to search","Quality of life"],["Text shortcuts","Quality of life"],["Dark mode at night","Quality of life"],["Security","Quality of life"],["Recently closed","Quality of life"],["Shortcuts","Quality of life"],["About","About"]],"syn":{"brightness":"Display","screen size":"Display","zoom":"Display","resolution":"Display","monitor":"Display","volume":"Sound","speaker":"Sound","microphone":"Sound","wifi":"Network","wi-fi":"Network","internet":"Network","vpn":"Network","proxy":"Network","ethernet":"Network","theme":"Personalization","wallpaper":"Personalization","background":"Personalization","colour":"Personalization","color":"Personalization","password":"Account","pin":"Account","clock":"System","24-hour":"System","time zone":"Language & typing","timezone":"Language & typing","keyboard":"Language & typing","typing":"Language & typing","chinese":"Language & typing","tamil":"Language & typing","update":"Updates","upgrade":"Updates","battery":"Battery","charge":"Battery","sleep":"Power","lid":"Power","heat":"Power","fan":"Power","performance":"Power","disk":"Storage","space":"Storage","backup":"Backup","usb":"Backup","restore":"Backup","sync":"Sync","privacy":"Privacy","location":"Privacy","history":"Privacy","users":"Accounts","guest":"Accounts","bluetooth":"Bluetooth & devices","mouse":"Bluetooth & devices","touchpad":"Bluetooth & devices","printer":"Printers","print":"Printers","notifications":"Notifications","do not disturb":"Notifications","alarms":"Notifications","default app":"Default apps","open with":"Default apps","accessibility":"Accessibility","high contrast":"Accessibility","reduce motion":"Accessibility","drivers":"Security & drivers","firewall":"Security & drivers","antivirus":"Security & drivers","hrbud":"HrBud","assistant":"HrBud","ai":"HrBud","about":"About","version":"About"}};
+  var IDX={"items":[["Personalization","Personalization"],["Dark mode","Personalization"],["Choose your wallpaper","Personalization"],["Custom wallpaper","Personalization"],["Accent color","Personalization"],["Display name","Account"],["Password & recovery","Account"],["Confirm it's you","Account"],["Change password","Account"],["Security questions","Account"],["Recovery code","Account"],["System","System"],["Display and sound","System"],["Lock screen","System"],["Sound effects","System"],["Play sound effects","System"],["Volume","System"],["Typing sounds","System"],["Play typing sounds","System"],["Keyboard sound","System"],["Extra effects","System"],["Enable extra effects","System"],["Dynamic Island","System"],["Hide Dynamic Island","System"],["Display","Display"],["Text and screen size","Display"],["Night light","Display"],["Warmth","Display"],["Screens","Display"],["Graphics","Display"],["Lite graphics","Display"],["Roast greetings","Quality of life"],["Several screens","Display"],["Sound","Sound"],["Notifications","Notifications"],["Do Not Disturb","Notifications"],["Turn on by itself","Notifications"],["Quiet time","Notifications"],["On these days","Notifications"],["Notification history","Notifications"],["Keep notifications for","Notifications"],["Alarms","Notifications"],["Bluetooth & devices","Bluetooth & devices"],["Bluetooth","Bluetooth & devices"],["USB drives and SD cards","Bluetooth & devices"],["Touchpad","Bluetooth & devices"],["Tap to click","Bluetooth & devices"],["Natural scrolling","Bluetooth & devices"],["Ignore the touchpad while typing","Bluetooth & devices"],["Pointer speed","Bluetooth & devices"],["Printers","Printers"],["Power","Power"],["When you're away","Power"],["Put the computer to sleep after","Power"],["Lock Go after","Power"],["Dim the screen after","Power"],["When you close the lid","Power"],["Closing the lid","Power"],["Battery saver","Power"],["Temperature","Power"],["CPU speed allowed","Power"],["How busy the CPU is","Power"],["Storage","Storage"],["This computer","Storage"],["Notes, settings and apps","Storage"],["Free up space","Storage"],["Biggest files in your Files library","Storage"],["Recycle Bin","Storage"],["Empty it by itself","Storage"],["Keep deleted items for","Storage"],["Default apps","Default apps"],["Which app opens which file","Default apps"],["PDF documents","Default apps"],["Text files","Default apps"],["Web pages","Default apps"],["Spreadsheets","Default apps"],["Calendar files","Default apps"],["Contact cards","Default apps"],["Start over","Default apps"],["Language & typing","Language & typing"],["Language","Language & typing"],["Typing languages","Language & typing"],["Input language now","Language & typing"],["\u4e2d\u6587 (\u62fc\u97f3) \u2014 Chinese, type pinyin like \u201cnihao\u201d","Language & typing"],["Region and time zone","Language & typing"],["Keyboard layout","Language & typing"],["Accounts","Accounts"],["People on this computer","Accounts"],["Guest","Accounts"],["Show Guest on the lock screen","Accounts"],["Your password","Accounts"],["Accessibility","Accessibility"],["Seeing","Accessibility"],["Screen reader","Accessibility"],["Reading speed","Accessibility"],["High contrast","Accessibility"],["Big mouse pointer","Accessibility"],["Magnifier","Accessibility"],["Bigger text","Accessibility"],["Moving and typing","Accessibility"],["Reduce motion","Accessibility"],["On-screen keyboard","Accessibility"],["Privacy","Privacy"],["Camera, microphone and location","Privacy"],["Camera","Privacy"],["Microphone","Privacy"],["Location","Privacy"],["What you've allowed","Privacy"],["History","Privacy"],["How Go finds you","Privacy"],["Your place","Privacy"],["Last found","Privacy"],["Backup","Backup"],["Make a backup","Backup"],["Restore from a backup","Backup"],["Restore points","Backup"],["USB stick","Backup"],["Updates","Updates"],["Automatic","Updates"],["Undo the last update","Updates"],["Sync","Sync"],["Let another computer sync with this one","Sync"],["Sync with my other Go","Sync"],["Address of the other computer","Sync"],["Sync code","Sync"],["Good to know","Sync"],["Security & drivers","Security & drivers"],["Firewall","Security & drivers"],["Drivers","Security & drivers"],["GoAssist","GoAssist"],["GoAssist tab tracking / workspace context","GoAssist"],["Network","Network"],["Status","Network"],["Internet","Network"],["Proxy","Network"],["Use a proxy","Network"],["Script address (PAC)","Network"],["Proxy server","Network"],["Don't use it for","Network"],["VPN","Network"],["Battery","Battery"],["Now","Battery"],["Battery health","Battery"],["Hibernate","Battery"],["More","Battery"],["Quality of life","Quality of life"],["Windows","Quality of life"],["Reopen my windows after a reload","Quality of life"],["Remember where each app's window was","Quality of life"],["Shake a window to minimize the others","Quality of life"],["Hot corners","Quality of life"],["Scroll over the desk switcher to change desks","Quality of life"],["Typing","Quality of life"],["Start typing on the desktop to search","Quality of life"],["Text shortcuts","Quality of life"],["Dark mode at night","Quality of life"],["Security","Quality of life"],["Recently closed","Quality of life"],["Shortcuts","Quality of life"],["About","About"]],"syn":{"brightness":"Display","screen size":"Display","zoom":"Display","resolution":"Display","monitor":"Display","volume":"Sound","speaker":"Sound","microphone":"Sound","wifi":"Network","wi-fi":"Network","internet":"Network","vpn":"Network","proxy":"Network","ethernet":"Network","theme":"Personalization","wallpaper":"Personalization","background":"Personalization","colour":"Personalization","color":"Personalization","password":"Account","pin":"Account","clock":"System","24-hour":"System","time zone":"Language & typing","timezone":"Language & typing","keyboard":"Language & typing","typing":"Language & typing","chinese":"Language & typing","tamil":"Language & typing","update":"Updates","upgrade":"Updates","battery":"Battery","charge":"Battery","sleep":"Power","lid":"Power","heat":"Power","fan":"Power","performance":"Power","disk":"Storage","space":"Storage","backup":"Backup","usb":"Backup","restore":"Backup","sync":"Sync","privacy":"Privacy","location":"Privacy","history":"Privacy","users":"Accounts","guest":"Accounts","bluetooth":"Bluetooth & devices","mouse":"Bluetooth & devices","touchpad":"Bluetooth & devices","printer":"Printers","print":"Printers","notifications":"Notifications","do not disturb":"Notifications","alarms":"Notifications","default app":"Default apps","open with":"Default apps","accessibility":"Accessibility","high contrast":"Accessibility","reduce motion":"Accessibility","drivers":"Security & drivers","firewall":"Security & drivers","antivirus":"Security & drivers","hrbud":"GoAssist","assistant":"GoAssist","ai":"GoAssist","about":"About","version":"About"}};
   function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim()}
   function find(q){q=norm(q);if(!q)return[];var out=[],seen={};
     function add(label,page,score){var k=label+"|"+page;if(seen[k])return;seen[k]=1;out.push({l:label,p:page,s:score})}
