@@ -40,6 +40,7 @@ lb config \
   --linux-flavours "$ARCH" \
   --debian-installer none \
   --apt-recommends false \
+  --firmware-chroot false --firmware-binary false \
   --memtest none \
   --iso-application "Go 18" --iso-publisher "Go 18" --iso-volume "GO18" \
   --bootappend-live "boot=live components quiet splash loglevel=3 username=hros hostname=go18 noautologin locales=en_US.UTF-8 keyboard-layouts=us" \
