@@ -1692,14 +1692,14 @@ function buildTerm(body,ctx){
     }
     box.scrollTop=box.scrollHeight;
   }
-  print("QNX Software - HrOS 17 [Version 17.15.0]","hi");
+  print("QNX Software - HrOS 17 [Version 17.15.1]","hi");
   print("(c) HrOS. Type 'help' for a list of commands.\n");
   var CMD={
     help:function(){print("HrOS 17 Terminal commands:\n\nSYSTEM & APPS\n  help              show this command list\n  help files        show Bash file and folder commands\n  open <app>        open an app (terminal, calc, sheet, rust, notes, hrbud, settings)\n  apps              list installed apps\n  ver               show HrOS version\n  neofetch          system summary\n  sysinfo           system and hardware summary\n  whoami            current user\n  hostname          computer name\n  date / time       current date or time\n  uptime            time since boot\n  restart           restart HrOS 17\n  lock              lock the screen\n  exit              close this terminal window\n\nFILES & FOLDERS\n  pwd               show current folder\n  cd <folder>       change folder\n  ls [-lah] [path]  list files (including .txt and .html)\n  dir [path]        list files (alias for ls)\n  tree [path]       show folder tree\n  mkdir [-p] <dir>  create a folder\n  touch <file>      create an empty file\n  cat <file>        display file contents\n  write <file> <text>  create/replace file contents\n  append <file> <text> add text to the end of a file\n  cp [-r] <src> <dest> copy a file or folder\n  mv <src> <dest>   move or rename a file/folder\n  rm [-r] <path>    delete a file/folder\n  rmdir <folder>    remove an empty folder\n  find [path] -name <pattern> find files by name\n  locate <name>     search filenames\n  whereis <name>    alias for locate\n  search <text> [path] search inside file contents\n  grep -R <text> [path] search file contents recursively\n  stat <path>       show file details\n  du [path]         show folder/file size\n  df                show virtual storage usage\n  head <file> [n]   show first lines\n  tail <file> [n]   show last lines\n  wc <file>         count lines, words and characters\n  file <path>       identify file or folder\n  realpath <path>   show absolute path\n  basename <path>   show final path component\n  dirname <path>    show parent folder\n  edit <file>       open a text/HTML file in Files\n  preview <file.html> preview an HTML file\n\nOTHER\n  calc <expr>       calculate an expression (e.g. calc sqrt(16)*3)\n  lite <expr>       calculator alias\n  wallpaper [name] list/change wallpaper\n  accent <color>    change accent colour\n  echo <text>       print text\n  history           show commands used this session\n  cls / clear       clear the terminal\n  battery           battery level and charging state\n  net               network status (also: ipconfig)\n  wifi [help]       real Wi-Fi: scan, on/off, connect (needs hros-backend)\n  ping [host]       time an HTTPS request to a host\n  tasklist          list open windows\n  taskkill <id|all> close a window by its id\n  clock <12|24>     set clock format\n  dark [on|off]     toggle dark mode\n  8ball [question]  ask the magic 8-ball\n  notes             list saved notes\n  calnotes          list calendar notes\n  rand [max]        random number\n  uuid              generate a random UUID\n\nTip: quote paths or filenames that contain spaces. Files are stored in HrOS browser storage and shared with the Files app. Use 'help files' for the focused file-command reference.")},
     cls:function(){out.innerHTML=""},
     clear:function(){out.innerHTML=""},
     echo:function(a){print(a)},
-    ver:function(){print("QNX Software - HrOS 17 [Version 17.15.0]")},
+    ver:function(){print("QNX Software - HrOS 17 [Version 17.15.1]")},
     date:function(){print(new Date().toLocaleDateString([],{weekday:"long",year:"numeric",month:"long",day:"numeric"}))},
     time:function(){print(new Date().toLocaleTimeString())},
     whoami:function(){print("qnx\\y72892678")},
@@ -2370,7 +2370,7 @@ function buildSettings(body,ctx){
       var t=el("div");
       t.appendChild(el("div","","QNX Software"));t.firstChild.style.cssText="font-size:22px;font-weight:600";
       t.appendChild(el("div","","HomeroomOS 17"));
-      t.appendChild(el("div","note","Version 17.15.0"));
+      t.appendChild(el("div","note","Version 17.15.1"));
       a.appendChild(t);main.appendChild(a);
       main.appendChild(el("h5","",""));
       main.appendChild(el());
@@ -6172,7 +6172,7 @@ document.addEventListener("keydown",function(e){
       add("/root/notes.txt","file","root",O("600"),"Only the administrator (root) can read this file.");
       add("/etc/shadow","file","root",O("600"),"root:$6$hros$locked:19700:0:99999:7:::\nuser:$6$hros$hidden:19700:0:99999:7:::");
       add("/etc/passwd","file","root",O("644"),"root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000:HrOS User:/home/user:/bin/bash");
-      add("/etc/hros.conf","file","root",O("644"),"# HrOS 17 system configuration\ntheme=auto\nfilesystem=virtual\nversion=17.15.0");
+      add("/etc/hros.conf","file","root",O("644"),"# HrOS 17 system configuration\ntheme=auto\nfilesystem=virtual\nversion=17.15.1");
       add("/bin","dir","root",O("755"));
       add("/bin/README","file","root",O("444"),"System programs live here. This file is read-only for everyone.");
       add("/home/user/Private","dir","user",O("700"));
@@ -10491,7 +10491,7 @@ REPO.forEach(function(p){p.versions.forEach(function(v){v.sha=hash(v.html);v.siz
 function repoPkg(id){for(var i=0;i<REPO.length;i++)if(REPO[i].id===id)return REPO[i];return null}
 
 /* ---------------- package manager core ---------------- */
-var SYS_VERSION="17.15.0";
+var SYS_VERSION="17.15.1";
 var OPT={htmleditor:1,draw:1},PROT={set:1,market:1,term:1,auto:1};
 var TAGS={term:"SYSTEM",set:"SYSTEM",market:"SYSTEM",mon:"SYSTEM",auto:"SYSTEM",calc:"TOOLS",files:"TOOLS",timer:"TOOLS",sheet:"OFFICE",notes:"OFFICE",tasks:"OFFICE",rust:"CODE",htmleditor:"CODE",draw:"CREATIVE",bud:"ASSISTANT",search:"INTERNET",ec:"GAMES"};
 function pstate(){var s=store.get("pkg.installed",{});return s&&typeof s==="object"?s:{}}
@@ -14477,7 +14477,7 @@ function p2(n){return n<10?"0"+n:""+n}
  
 var seen=false;
 if(!seen&&!REDUCE){
-  var boot=mk("div","","<div><div class='crb-logo'>HrOS</div><div class='crb-sub'>Version 17.15.0 &middot; QNX Software</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
+  var boot=mk("div","","<div><div class='crb-logo'>HrOS</div><div class='crb-sub'>Version 17.15.1 &middot; QNX Software</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
   boot.id="crBoot";desk.appendChild(boot);
   var fill=boot.querySelector(".crb-bar i"),msg=boot.querySelector(".crb-msg");
   var steps=["Waking the kernel...","Mounting desktop...","Tuning the glow...","Loading apps...","Ready."],i=0;
@@ -24634,7 +24634,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 #v10Osk .r{display:flex;gap:5px;justify-content:center}#v10Osk button{flex:1;min-width:0;height:44px;border-radius:8px;border:0;background:#2e3546;color:#fff;font:500 16px system-ui,sans-serif;cursor:pointer}
 #v10Osk button.fn{background:#454e63;flex:1.3}#v10Osk button.sp{flex:6}#v10Osk button:active{background:var(--accent,#3a6bff)}
 /* accounts on the lock screen */
-#v10Users{position:absolute;left:24px;bottom:24px;display:flex;flex-direction:column;gap:6px;z-index:5}
+#v10Users{position:absolute;left:24px;top:24px;display:flex;flex-direction:column;gap:6px;z-index:5}
 #v10Users button{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:14px;border:0;background:rgba(0,0,0,.35);color:#fff;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(10px)}
 #v10Users button:hover{background:rgba(0,0,0,.5)}#v10Users i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font-style:normal;font-weight:700}
 #v10Users .wait{color:#fff;opacity:.8;padding:8px}
@@ -24754,7 +24754,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 (function(){
 "use strict";
 if(window.__hrosV10)return;window.__hrosV10=1;
-window.HROS_VERSION="17.15.0";
+window.HROS_VERSION="17.15.1";
 var HD=window.HrData||{},C=window.HrOSCore,HUB=window.HrOS,NATIVE=window.hrosNative||null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function say(x){try{if(x)HUB.ui.toast(x)}catch(e){}}
@@ -25419,7 +25419,7 @@ backup:function(main){
 updates:function(main){
   main.innerHTML='<h3>Updates</h3>';
   var ver=(document.title.match(/17[.\d]*/)||[""])[0];
-  var c=card(main,"HrOS",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"17.15.0")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
+  var c=card(main,"HrOS",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"17.15.1")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
   if(!OSM){c.insertAdjacentHTML("beforeend",'<div class="v10note">On a Mac or in a browser, get new versions by downloading the newest HrOS zip and running setup again. When HrOS is the operating system, it updates itself from here.</div>');return}
   var st=c.querySelector("[data-st]"),log=c.querySelector("[data-log]");
   function poll(){api("GET","/api/os/job").then(function(j){if(!j)return;log.hidden=false;log.textContent=j.log;log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else st.textContent="System update finished."})}
@@ -26504,7 +26504,7 @@ function buildLinuxWin(body,ctx){
 /* register everything */
 function registerApps(){
   var R=window.HrOSApps;if(!R)return;
-  R.register("computer",{title:"This Computer",label:"This Computer",desc:"Your real files and USB drives",icon:AIC.computer,w:860,h:540,build:buildComputer,extra:true,desktop:true,aliases:["this computer","my computer","usb","drives","computer"]});
+  R.register("computer",{title:"This Computer",label:"This Computer",desc:"Your real files and USB drives",icon:AIC.computer,w:860,h:540,build:buildComputer,extra:true,hidden:true});
   R.register("media",{title:"Media Player",label:"Media Player",desc:"Play music and videos",icon:AIC.media,w:860,h:520,build:buildMedia,extra:true,aliases:["music","video","player","media player","videos"]});
   R.register("photos",{title:"Photos",label:"Photos",desc:"Look at your pictures",icon:AIC.photos,w:860,h:560,build:buildPhotos,extra:true,aliases:["photos","pictures","gallery","images"]});
   R.register("pdf",{title:"PDF Viewer",label:"PDF Viewer",desc:"Read and print PDFs",icon:AIC.pdf,w:820,h:620,build:buildPdf,extra:true,aliases:["pdf","pdf viewer","reader"]});
@@ -29440,7 +29440,7 @@ function bootE2(){
   window.addEventListener("hros-alarms",function(){setTimeout(wakeSync,500)});
 }
 
-/* =================== HrOS 17.15.0: Lite graphics (fast on slow / software-drawn screens) =================== */
+/* =================== HrOS 17.15.1: Lite graphics (fast on slow / software-drawn screens) =================== */
 var LITE_WHY="";
 function softwareGpu(){
   try{
@@ -29908,6 +29908,28 @@ function bootB15(){
   if(window.HrExp)window.HrExp.packFolder=expPackFolder;
 }
 
+/* ----- one Files app: on the real OS, Files opens on "This Computer" (your disk and USB sticks) ----- */
+function filesMerge(tabs){
+  if(tabs.__hrMerged)return;tabs.__hrMerged=true;
+  var host=tabs.parentNode,ws=tabs.querySelector('[data-hfs-tab="workspace"]'),lib=tabs.querySelector('[data-hfs-tab="library"]');
+  if(!OSM)return;
+  if(ws)ws.textContent="HrOS folders";if(lib)lib.textContent="Library";
+  var b=document.createElement("button");b.type="button";b.className="btn";b.setAttribute("data-hfs-tab","computer");b.textContent="This Computer";tabs.insertBefore(b,tabs.firstChild);
+  var sec=document.createElement("section");sec.className="hrcomp";sec.hidden=true;host.insertBefore(sec,tabs.nextSibling);
+  var api2=null,iv=setInterval(function(){if(!sec.isConnected){clearInterval(iv);if(api2&&api2.destroy)api2.destroy()}},5000);
+  function others(hide){[].forEach.call(host.children,function(x){if(x!==tabs&&x!==sec&&(x.classList.contains("fl")||x.classList.contains("hfs-workspace")))x.hidden=hide})}
+  tabs.addEventListener("click",function(e){var t=e.target.closest("[data-hfs-tab]");if(!t)return;
+    if(t===b){e.stopImmediatePropagation();tabs.querySelectorAll("[data-hfs-tab]").forEach(function(x){x.classList.toggle("on",x===b)});others(true);sec.hidden=false;if(!api2)api2=buildComputer(sec,{opt:{}})}
+    else sec.hidden=true;
+  },true);
+  b.click();
+}
+function bootFilesMerge(){
+  var st=document.createElement("style");st.textContent='.hrcomp{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}.hrcomp[hidden]{display:none}.hrcomp>.v10split{flex:1;min-height:0}';document.head.appendChild(st);
+  document.querySelectorAll(".hfs-tabs").forEach(filesMerge);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.classList&&n.classList.contains("hfs-tabs"))filesMerge(n);else if(n.querySelectorAll)n.querySelectorAll(".hfs-tabs").forEach(filesMerge)})})}).observe(document.body,{childList:true,subtree:true});
+}
+
 /* ---------- start ---------- */
 function v10boot(){
   try{applyAll()}catch(e){console.error(e)}
@@ -29930,6 +29952,7 @@ function v10boot(){
   try{bootLite()}catch(e){console.error(e)}
   try{bootExp()}catch(e){console.error(e)}
   try{bootB15()}catch(e){console.error(e)}
+  try{bootFilesMerge()}catch(e){console.error(e)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",v10boot);else v10boot();
 window.HrOSv10={IME:IME,imeSwitch:imeSwitch,xget:xget,xset:xset,switchAccount:switchAccount,addAccount:addAccount,removeAccount:removeAccount,accounts:accounts,makeBackup:makeBackup,restoreBackup:restoreBackup,runProgram:runProgram,printBlob:printBlob,askPermission:askPermission,speak:speak,readZip:readZip,makeZip:makeZip,vfsExtract:vfsExtract,vfsCompress:vfsCompress,parseMessage:parseMessage,parseFetchList:parseFetchList,parseFolders:parseFolders,buildMessage:buildMessage,occurrences:occurrences,importIcs:importIcs,exportIcs:exportIcs,vcardImport:vcardImport,syncNow:syncNow,mergeVfs:mergeVfs,makeRestorePoint:makeRestorePoint,recStart:recStart,recStop:recStop,voiceToggle:voiceToggle};
