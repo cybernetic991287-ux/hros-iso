@@ -1,15 +1,24 @@
 {
-  "AudioCaptureAllowedUrls": ["http://127.0.0.1:7171"],
-  "VideoCaptureAllowedUrls": ["http://127.0.0.1:7171"],
+  "AudioCaptureAllowedUrls": [
+    "http://127.0.0.1:7171"
+  ],
+  "VideoCaptureAllowedUrls": [
+    "http://127.0.0.1:7171"
+  ],
   "AutoplayAllowed": true,
   "DefaultNotificationsSetting": 1,
-  "NotificationsAllowedForUrls": ["http://127.0.0.1:7171"],
-  "ClipboardAllowedForUrls": ["http://127.0.0.1:7171"],
+  "NotificationsAllowedForUrls": [
+    "http://127.0.0.1:7171"
+  ],
+  "ClipboardAllowedForUrls": [
+    "http://127.0.0.1:7171"
+  ],
   "PasswordManagerEnabled": false,
   "TranslateEnabled": false,
   "BrowserSignin": 0,
   "SyncDisabled": true,
   "MetricsReportingEnabled": false,
   "DefaultBrowserSettingEnabled": false,
-  "BackgroundModeEnabled": false
+  "BackgroundModeEnabled": false,
+  "BlockThirdPartyCookies": false
 }

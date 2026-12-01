@@ -12,7 +12,8 @@ while true; do
     --password-store=basic --user-data-dir="$HOME/.config/hros-chromium" \
     --autoplay-policy=no-user-gesture-required --check-for-update-interval=31536000 \
     --ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy --num-raster-threads=4 \
-    --enable-features=VaapiVideoDecodeLinuxGL,OverlayScrollbar,CanvasOopRasterization --disk-cache-size=104857600 \
+    --enable-features=VaapiVideoDecodeLinuxGL,OverlayScrollbar,CanvasOopRasterization \
+    --disable-features=DisableLoadExtensionCommandLineSwitch --load-extension=/usr/share/hros/liveframe --disk-cache-size=104857600 \
     $PROXY
   sleep 1
 done

@@ -259,6 +259,34 @@ pub fn main(args: &[String]) -> i32 {
                 Err(_) => fail("no fan control"),
             }
         }
+        "install-backend" => {
+            // a new hros-backend from the update server: must be a program that runs and says its version
+            let src = a(1);
+            if !src.starts_with("/tmp/hros-backend-new-") || src.contains("..") {
+                return fail("bad file");
+            }
+            let ok = Command::new(src).arg("--version").stdout(Stdio::null()).stderr(Stdio::null()).status().map(|s| s.success()).unwrap_or(false);
+            if !ok {
+                // it may not be executable yet
+                let _ = Command::new("chmod").args(["0755", src]).status();
+                if !Command::new(src).arg("--version").stdout(Stdio::null()).stderr(Stdio::null()).status().map(|s| s.success()).unwrap_or(false) {
+                    return fail("the new backend doesn't run on this computer");
+                }
+            }
+            let dst = "/usr/lib/hros/hros-backend";
+            let _ = std::fs::copy(dst, "/usr/lib/hros/hros-backend.prev");
+            let tmp = "/usr/lib/hros/hros-backend.new";
+            if std::fs::copy(src, tmp).is_err() {
+                return fail("couldn't copy the new backend");
+            }
+            let _ = Command::new("chmod").args(["0755", tmp]).status();
+            if std::fs::rename(tmp, dst).is_err() {
+                return fail("couldn't put the new backend in place");
+            }
+            // restart a moment later, so this answer still gets back to HrOS
+            let _ = Command::new("systemd-run").args(["--on-active=2", "--unit=hros-backend-restart", "systemctl", "restart", "hros-backend.service"]).stdout(Stdio::null()).stderr(Stdio::null()).status();
+            0
+        }
         _ => fail("unknown action"),
     }
 }

@@ -26,7 +26,7 @@ pub fn wl_env() -> Vec<(String, String)> {
     }
     v
 }
-fn run_wl(cmd: &str, args: &[&str], secs: u64) -> Out {
+pub fn run_wl(cmd: &str, args: &[&str], secs: u64) -> Out {
     let env = wl_env();
     let e: Vec<(&str, &str)> = env.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
     run_env(cmd, args, None, secs, &e)
@@ -539,7 +539,7 @@ pub fn page_version() -> String {
     let t = read_s(p).unwrap_or_default();
     t.split("HROS_VERSION=\"").nth(1).and_then(|x| x.split('"').next()).map(|x| x.to_string()).unwrap_or_else(|| "17".into())
 }
-fn ver_newer(a: &str, b: &str) -> bool {
+pub fn ver_newer(a: &str, b: &str) -> bool {
     let p = |v: &str| v.split('.').map(|x| x.parse::<u64>().unwrap_or(0)).collect::<Vec<_>>();
     let (x, y) = (p(a), p(b));
     for i in 0..x.len().max(y.len()) {
@@ -553,7 +553,7 @@ fn ver_newer(a: &str, b: &str) -> bool {
 fn update_url() -> String {
     setting("updateUrl").and_then(|v| v.str().map(|x| x.to_string())).or_else(|| read_s(Path::new("/etc/hros/update-url")).map(|x| x.trim().to_string())).unwrap_or_default()
 }
-fn manifest() -> Result<J, String> {
+pub fn manifest() -> Result<J, String> {
     let u = update_url();
     if u.is_empty() {
         return Err("none".into());

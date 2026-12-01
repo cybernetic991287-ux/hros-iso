@@ -17,6 +17,10 @@ struct Acc {
     smtp: String,
     smtp_port: String,
     sec: String,
+    /// "" = password, "ms" = Microsoft sign-in (Outlook, Hotmail, Live)
+    auth: String,
+    refresh: String,
+    client: String,
 }
 
 fn acc_path() -> std::path::PathBuf {
@@ -24,7 +28,7 @@ fn acc_path() -> std::path::PathBuf {
 }
 fn load() -> Option<Acc> {
     let v = json::parse(&read_s(&acc_path())?).ok()?;
-    let a = Acc { email: v.s("email"), password: v.s("password"), name: v.s("name"), imap: v.s("imap"), imap_port: v.s("imapPort"), smtp: v.s("smtp"), smtp_port: v.s("smtpPort"), sec: v.s("sec") };
+    let a = Acc { email: v.s("email"), password: v.s("password"), name: v.s("name"), imap: v.s("imap"), imap_port: v.s("imapPort"), smtp: v.s("smtp"), smtp_port: v.s("smtpPort"), sec: v.s("sec"), auth: v.s("auth"), refresh: v.s("refresh"), client: v.s("client") };
     if a.email.is_empty() { None } else { Some(a) }
 }
 
@@ -70,7 +74,13 @@ impl Imap {
                 return Err(format!("Couldn't connect to {}", a.imap));
             }
         }
-        let r = im.cmd(&format!("LOGIN {} {}", q(&a.email), q(&a.password)))?;
+        let r = if a.auth == "ms" {
+            let tok = ms_access(a)?;
+            let sasl = crate::util::b64(format!("user={}\x01auth=Bearer {}\x01\x01", a.email, tok).as_bytes());
+            im.cmd(&format!("AUTHENTICATE XOAUTH2 {}", sasl))?
+        } else {
+            im.cmd(&format!("LOGIN {} {}", q(&a.email), q(&a.password)))?
+        };
         if !r.0 {
             return Err(if r.1.to_lowercase().contains("application-specific") || r.1.to_lowercase().contains("app password") { "Use an app password (see the tip on the sign-in screen)".into() } else { format!("Sign-in didn't work: {}", tail(&r.1)) });
         }
@@ -200,7 +210,12 @@ fn smtp_send(a: &Acc, rcpt: &[String], raw: &[u8]) -> Result<(), String> {
     let dir = std::env::temp_dir();
     let cf = dir.join(format!("hros-smtp-{}-{}", std::process::id(), now_ms()));
     let mf = dir.join(format!("hros-msg-{}-{}", std::process::id(), now_ms()));
-    let conf = format!("user = \"{}:{}\"\n", a.email.replace('"', "\\\""), a.password.replace('\\', "\\\\").replace('"', "\\\""));
+    let conf = if a.auth == "ms" {
+        let tok = ms_access(a)?;
+        format!("user = \"{}:\"\noauth2-bearer = \"{}\"\n", a.email.replace('"', "\\\""), tok.replace('"', ""))
+    } else {
+        format!("user = \"{}:{}\"\n", a.email.replace('"', "\\\""), a.password.replace('\\', "\\\\").replace('"', "\\\""))
+    };
     std::fs::write(&cf, conf).map_err(|e| e.to_string())?;
     crate::sys::set_private(&cf);
     std::fs::write(&mf, raw).map_err(|e| e.to_string())?;
@@ -242,7 +257,7 @@ pub fn route(req: &Req) -> Option<Res> {
                     }
                 }
             }
-            let a = Acc { email: g("email"), password: pw, name: g("name"), imap: g("imap"), imap_port: g("imapPort"), smtp: g("smtp"), smtp_port: g("smtpPort"), sec: if g("sec").is_empty() { "ssl".into() } else { g("sec") } };
+            let a = Acc { email: g("email"), password: pw, name: g("name"), imap: g("imap"), imap_port: g("imapPort"), smtp: g("smtp"), smtp_port: g("smtpPort"), sec: if g("sec").is_empty() { "ssl".into() } else { g("sec") }, auth: String::new(), refresh: String::new(), client: String::new() };
             // check that signing in works before saving
             match Imap::open(&a) {
                 Ok(im) => im.close(),
@@ -260,8 +275,11 @@ pub fn route(req: &Req) -> Option<Res> {
             Some(a) => j(obj(vec![("ok", b(true)), ("has", b(true)), ("email", s(a.email)), ("name", s(a.name)), ("imap", s(a.imap)), ("imapPort", s(a.imap_port)), ("smtp", s(a.smtp)), ("smtpPort", s(a.smtp_port)), ("sec", s(a.sec))])),
             None => j(obj(vec![("ok", b(true)), ("has", b(false))])),
         },
+        "/api/mail/ms/start" if post => ms_start(&req.form()),
+        "/api/mail/ms/poll" if post => ms_poll(),
         "/api/mail/signout" => {
             let _ = std::fs::remove_file(acc_path());
+            *MS_TOKEN.lock().unwrap() = (String::new(), 0);
             Res::ok()
         }
         "/api/mail/folders" => with_imap(|im| {
@@ -392,4 +410,123 @@ im.tagged(&format!("UID SEARCH CHARSET UTF-8 TEXT \"{}\"", qs)).or_else(|_| im.t
         }
         _ => return None,
     })
+}
+
+// ---------- Microsoft sign-in (Outlook.com, Hotmail, Live, Microsoft 365) ----------
+// Microsoft turned off passwords for IMAP, so HrOS signs in the way Microsoft wants: a code
+// you type at microsoft.com/link. It needs an "application (client) ID" you make once (free)
+// in the Microsoft Entra admin center, with "Allow public client flows" on.
+const MS_TENANT: &str = "common";
+const MS_SCOPE: &str = "offline_access https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send";
+struct MsPending {
+    client: String,
+    device: String,
+    email: String,
+    name: String,
+}
+static MS_PENDING: std::sync::Mutex<Option<MsPending>> = std::sync::Mutex::new(None);
+static MS_TOKEN: std::sync::Mutex<(String, u64)> = std::sync::Mutex::new((String::new(), 0));
+
+fn form_enc(kv: &[(&str, &str)]) -> Vec<u8> {
+    kv.iter().map(|(k, v)| format!("{}={}", crate::http::url_encode(k), crate::http::url_encode(v))).collect::<Vec<_>>().join("&").into_bytes()
+}
+fn ms_post(path: &str, kv: &[(&str, &str)]) -> Result<json::J, String> {
+    let url = format!("https://login.microsoftonline.com/{}/oauth2/v2.0/{}", MS_TENANT, path);
+    let body = form_enc(kv);
+    let r = crate::net::fetch(&url, "POST", true, "hros-backend", Some(("application/x-www-form-urlencoded", &body)), 30).map_err(|_| "Couldn't reach Microsoft".to_string())?;
+    json::parse(&String::from_utf8_lossy(&r.body)).map_err(|_| "Microsoft sent something HrOS didn't understand".to_string())
+}
+fn ms_save(a: &Acc) -> Result<(), String> {
+    let v = obj(vec![("email", s(a.email.clone())), ("password", s("")), ("name", s(a.name.clone())), ("imap", s(a.imap.clone())), ("imapPort", s(a.imap_port.clone())), ("smtp", s(a.smtp.clone())), ("smtpPort", s(a.smtp_port.clone())), ("sec", s(a.sec.clone())), ("auth", s("ms")), ("refresh", s(a.refresh.clone())), ("client", s(a.client.clone()))]);
+    let p = acc_path();
+    write_atomic(&p, v.to_string().as_bytes()).map_err(|e| e.to_string())?;
+    crate::sys::set_private(&p);
+    Ok(())
+}
+/// a fresh access token (Microsoft's last an hour); the refresh token is saved when it changes
+fn ms_access(a: &Acc) -> Result<String, String> {
+    {
+        let t = MS_TOKEN.lock().unwrap();
+        if !t.0.is_empty() && t.1 > now_s() + 60 {
+            return Ok(t.0.clone());
+        }
+    }
+    if a.refresh.is_empty() || a.client.is_empty() {
+        return Err("Sign in to Microsoft again".into());
+    }
+    let v = ms_post("token", &[("client_id", &a.client), ("grant_type", "refresh_token"), ("refresh_token", &a.refresh), ("scope", MS_SCOPE)])?;
+    let tok = v.s("access_token");
+    if tok.is_empty() {
+        let e = v.s("error_description");
+        return Err(format!("Microsoft sign-in has expired — sign in again ({})", e.lines().next().unwrap_or("").chars().take(120).collect::<String>()));
+    }
+    let nr = v.s("refresh_token");
+    if !nr.is_empty() && nr != a.refresh {
+        let b2 = Acc { email: a.email.clone(), password: String::new(), name: a.name.clone(), imap: a.imap.clone(), imap_port: a.imap_port.clone(), smtp: a.smtp.clone(), smtp_port: a.smtp_port.clone(), sec: a.sec.clone(), auth: "ms".into(), refresh: nr, client: a.client.clone() };
+        let _ = ms_save(&b2);
+    }
+    *MS_TOKEN.lock().unwrap() = (tok.clone(), now_s() + 3000);
+    Ok(tok)
+}
+fn ms_start(f: &std::collections::HashMap<String, String>) -> Res {
+    let g = |k: &str| f.get(k).cloned().unwrap_or_default().trim().to_string();
+    let (client, email) = (g("client"), g("email"));
+    if client.len() != 36 || !safe_id(&client, "-") {
+        return Res::err("The application ID looks like 00000000-0000-0000-0000-000000000000");
+    }
+    if !email.contains('@') {
+        return Res::err("Type your email address");
+    }
+    let v = match ms_post("devicecode", &[("client_id", &client), ("scope", MS_SCOPE)]) {
+        Ok(v) => v,
+        Err(e) => return Res::err(e),
+    };
+    let code = v.s("user_code");
+    if code.is_empty() {
+        let e = v.s("error_description");
+        return Res::err(if e.contains("AADSTS7000218") || e.contains("public client") { "Turn on “Allow public client flows” for your app in the Microsoft Entra admin center".to_string() } else { format!("Microsoft said: {}", e.lines().next().unwrap_or("no").chars().take(200).collect::<String>()) });
+    }
+    *MS_PENDING.lock().unwrap() = Some(MsPending { client, device: v.s("device_code"), email, name: g("name") });
+    let uri = { let u = v.s("verification_uri"); if u.is_empty() { "https://microsoft.com/link".to_string() } else { u } };
+    j(obj(vec![("ok", b(true)), ("code", s(code)), ("url", s(uri)), ("interval", s(v.s("interval")))]))
+}
+fn ms_poll() -> Res {
+    let (client, device, email, name) = {
+        let g = MS_PENDING.lock().unwrap();
+        match g.as_ref() {
+            Some(p) => (p.client.clone(), p.device.clone(), p.email.clone(), p.name.clone()),
+            None => return Res::err("Start the Microsoft sign-in first"),
+        }
+    };
+    let v = match ms_post("token", &[("client_id", &client), ("grant_type", "urn:ietf:params:oauth:grant-type:device_code"), ("device_code", &device)]) {
+        Ok(v) => v,
+        Err(e) => return Res::err(e),
+    };
+    let err = v.s("error");
+    if err == "authorization_pending" || err == "slow_down" {
+        return j(obj(vec![("ok", b(true)), ("pending", b(true))]));
+    }
+    let tok = v.s("access_token");
+    if tok.is_empty() {
+        *MS_PENDING.lock().unwrap() = None;
+        return Res::err(match err.as_str() {
+            "expired_token" => "The code expired. Try again.".to_string(),
+            "authorization_declined" => "The sign-in was cancelled".to_string(),
+            _ => format!("Microsoft said: {}", v.s("error_description").lines().next().unwrap_or("no").chars().take(200).collect::<String>()),
+        });
+    }
+    *MS_TOKEN.lock().unwrap() = (tok, now_s() + 3000);
+    let a = Acc { email, password: String::new(), name, imap: "outlook.office365.com".into(), imap_port: "993".into(), smtp: "smtp.office365.com".into(), smtp_port: "587".into(), sec: "ssl".into(), auth: "ms".into(), refresh: v.s("refresh_token"), client };
+    match Imap::open(&a) {
+        Ok(im) => im.close(),
+        Err(e) => {
+            *MS_TOKEN.lock().unwrap() = (String::new(), 0);
+            return Res::err(e);
+        }
+    }
+    if let Err(e) = ms_save(&a) {
+        return Res::err(e);
+    }
+    *MS_PENDING.lock().unwrap() = None;
+    j(obj(vec![("ok", b(true)), ("pending", b(false)), ("email", s(a.email))]))
 }

@@ -48,12 +48,25 @@ jobs:
               rm -rf /build/iso/out /build/backend/target
               WORK=/work/lb bash /build/iso/build.sh
               cp /build/iso/out/* /out/
+              cp /build/backend/target/release/hros-backend /out/hros-backend-$(dpkg --print-architecture)
             '
           ls -lh iso/out
 
       - name: Read the version
         id: v
-        run: echo "ver=$(grep -o 'HROS_VERSION="[0-9.]*"' hros17.html | head -1 | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "ver=$(grep -o 'HROS_VERSION="[0-9.]*"' hros17.html | head -1 | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+          echo "be=$(grep -m1 '^version' backend/Cargo.toml | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Make the update files (HrOS updates itself from these)
+        run: |
+          TAG="v${{ steps.v.outputs.ver }}-build${{ github.run_number }}"
+          BASE="https://github.com/${{ github.repository }}/releases/download/$TAG"
+          cp hros17.html iso/out/hros17.html
+          cat > iso/out/update.json <<EOF
+          {"version":"${{ steps.v.outputs.ver }}","url":"$BASE/hros17.html","backend":"${{ steps.v.outputs.be }}","backend_amd64":"$BASE/hros-backend-amd64","backend_arm64":"$BASE/hros-backend-arm64","build":${{ github.run_number }}}
+          EOF
+          python3 -c "import json;print(json.load(open('iso/out/update.json')))"
 
       - name: Put the ISO on the Releases page
         uses: softprops/action-gh-release@v2
@@ -68,4 +81,7 @@ jobs:
           files: |
             iso/out/*.iso
             iso/out/*.sha256
+            iso/out/hros17.html
+            iso/out/update.json
+            iso/out/hros-backend-*
           fail_on_unmatched_files: true

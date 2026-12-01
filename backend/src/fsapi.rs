@@ -176,7 +176,8 @@ fn op(req: &Req) -> Res {
                     std::fs::rename(&p, &t).or_else(|e| {
                         // across drives: copy then remove
                         if e.raw_os_error() == Some(18) {
-                            let o = run("cp", &["-a", &p.to_string_lossy(), &t.to_string_lossy()], 3600);
+                            // -R -P with times only: works onto USB sticks (FAT/exFAT can't keep owners or permissions)
+                let o = run("cp", &["-R", "-P", "--preserve=timestamps", &p.to_string_lossy(), &t.to_string_lossy()], 3600);
                             if o.ok() {
                                 remove_all(&p)
                             } else {
@@ -193,7 +194,8 @@ fn op(req: &Req) -> Res {
         "delete" => remove_all(&p),
         "copy" => match resolve(f.get("to").map(|x| x.as_str()).unwrap_or("")) {
             Ok(t) => {
-                let o = run("cp", &["-a", &p.to_string_lossy(), &t.to_string_lossy()], 3600);
+                // -R -P with times only: works onto USB sticks (FAT/exFAT can't keep owners or permissions)
+                let o = run("cp", &["-R", "-P", "--preserve=timestamps", &p.to_string_lossy(), &t.to_string_lossy()], 3600);
                 if o.ok() { Ok(()) } else { Err(o.msg()) }
             }
             Err(e) => Err(e),

@@ -1,0 +1,12 @@
+#!/bin/sh
+# HrOS start-up screen, and extras that are nice to have (the build carries on without them)
+set -e
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+  plymouth-set-default-theme hros || true
+fi
+mkdir -p /etc/plymouth
+printf '[Daemon]\nTheme=hros\nShowDelay=0\nDeviceTimeout=8\n' > /etc/plymouth/plymouthd.conf
+# mirroring a second screen
+apt-get update >/dev/null 2>&1 || true
+apt-get install -y --no-install-recommends wl-mirror || echo "wl-mirror isn't available; screen mirroring will be off"
+apt-get clean

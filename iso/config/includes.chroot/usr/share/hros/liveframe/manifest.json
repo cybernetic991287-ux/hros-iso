@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "HrOS Live page",
+  "version": "1.0",
+  "description": "Lets HrOS show real web pages inside its own windows.",
+  "permissions": ["declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {"rule_resources": [{"id": "frames", "enabled": true, "path": "rules.json"}]},
+  "content_scripts": [{"matches": ["http://*/*", "https://*/*"], "all_frames": true, "js": ["frame.js"], "run_at": "document_start"}]
+}

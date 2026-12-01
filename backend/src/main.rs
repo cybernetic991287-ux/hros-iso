@@ -9,6 +9,7 @@
 
 mod ai;
 mod data;
+mod extra;
 mod fsapi;
 mod http;
 mod json;
@@ -76,6 +77,10 @@ fn features() -> Vec<String> {
             f.push(x.into());
         }
     }
+    for x in extra::features() {
+        f.push(x.into());
+    }
+    f.push("msmail".into());
     f
 }
 
@@ -154,6 +159,7 @@ fn route(req: Req) -> Res {
         .or_else(|| fsapi::route(&req))
         .or_else(|| mail::route(&req))
         .or_else(|| ai::route(&req))
+        .or_else(|| extra::route(&req))
         .or_else(|| os::route(&req));
     r.unwrap_or_else(Res::not_found)
 }
@@ -228,6 +234,7 @@ fn main() {
     data::init();
     sync::start_if_enabled();
     thermal::start();
+    extra::restore_screens();
     if os_mode {
         // after a crash or restart: full speed, the saved charge limit, the last screen settings
         if Path::new("/sys/devices/system/cpu/cpufreq").is_dir() {

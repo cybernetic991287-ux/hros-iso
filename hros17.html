@@ -21,7 +21,7 @@
   }
   var ping=sx("GET","/api/ping");
   if(!ping||ping.name!=="hros-backend")return;
-  var HD=window.HrData={live:true,demo:!!ping.demo,osMode:!!ping.osMode,webPort:ping.webPort||0,sys:null,restored:false,firstRun:false,filesWiped:false};
+  var HD=window.HrData={live:true,demo:!!ping.demo,osMode:!!ping.osMode,webPort:ping.webPort||0,features:Array.isArray(ping.features)?ping.features:[],sys:null,restored:false,firstRun:false,filesWiped:false};
 
   /* ---------- 1. saved data ---------- */
   var LS;try{LS=window.localStorage}catch(e){LS=null}
@@ -1692,14 +1692,14 @@ function buildTerm(body,ctx){
     }
     box.scrollTop=box.scrollHeight;
   }
-  print("QNX Software - HrOS 17 [Version 17.14.0]","hi");
+  print("QNX Software - HrOS 17 [Version 17.15.0]","hi");
   print("(c) HrOS. Type 'help' for a list of commands.\n");
   var CMD={
     help:function(){print("HrOS 17 Terminal commands:\n\nSYSTEM & APPS\n  help              show this command list\n  help files        show Bash file and folder commands\n  open <app>        open an app (terminal, calc, sheet, rust, notes, hrbud, settings)\n  apps              list installed apps\n  ver               show HrOS version\n  neofetch          system summary\n  sysinfo           system and hardware summary\n  whoami            current user\n  hostname          computer name\n  date / time       current date or time\n  uptime            time since boot\n  restart           restart HrOS 17\n  lock              lock the screen\n  exit              close this terminal window\n\nFILES & FOLDERS\n  pwd               show current folder\n  cd <folder>       change folder\n  ls [-lah] [path]  list files (including .txt and .html)\n  dir [path]        list files (alias for ls)\n  tree [path]       show folder tree\n  mkdir [-p] <dir>  create a folder\n  touch <file>      create an empty file\n  cat <file>        display file contents\n  write <file> <text>  create/replace file contents\n  append <file> <text> add text to the end of a file\n  cp [-r] <src> <dest> copy a file or folder\n  mv <src> <dest>   move or rename a file/folder\n  rm [-r] <path>    delete a file/folder\n  rmdir <folder>    remove an empty folder\n  find [path] -name <pattern> find files by name\n  locate <name>     search filenames\n  whereis <name>    alias for locate\n  search <text> [path] search inside file contents\n  grep -R <text> [path] search file contents recursively\n  stat <path>       show file details\n  du [path]         show folder/file size\n  df                show virtual storage usage\n  head <file> [n]   show first lines\n  tail <file> [n]   show last lines\n  wc <file>         count lines, words and characters\n  file <path>       identify file or folder\n  realpath <path>   show absolute path\n  basename <path>   show final path component\n  dirname <path>    show parent folder\n  edit <file>       open a text/HTML file in Files\n  preview <file.html> preview an HTML file\n\nOTHER\n  calc <expr>       calculate an expression (e.g. calc sqrt(16)*3)\n  lite <expr>       calculator alias\n  wallpaper [name] list/change wallpaper\n  accent <color>    change accent colour\n  echo <text>       print text\n  history           show commands used this session\n  cls / clear       clear the terminal\n  battery           battery level and charging state\n  net               network status (also: ipconfig)\n  wifi [help]       real Wi-Fi: scan, on/off, connect (needs hros-backend)\n  ping [host]       time an HTTPS request to a host\n  tasklist          list open windows\n  taskkill <id|all> close a window by its id\n  clock <12|24>     set clock format\n  dark [on|off]     toggle dark mode\n  8ball [question]  ask the magic 8-ball\n  notes             list saved notes\n  calnotes          list calendar notes\n  rand [max]        random number\n  uuid              generate a random UUID\n\nTip: quote paths or filenames that contain spaces. Files are stored in HrOS browser storage and shared with the Files app. Use 'help files' for the focused file-command reference.")},
     cls:function(){out.innerHTML=""},
     clear:function(){out.innerHTML=""},
     echo:function(a){print(a)},
-    ver:function(){print("QNX Software - HrOS 17 [Version 17.14.0]")},
+    ver:function(){print("QNX Software - HrOS 17 [Version 17.15.0]")},
     date:function(){print(new Date().toLocaleDateString([],{weekday:"long",year:"numeric",month:"long",day:"numeric"}))},
     time:function(){print(new Date().toLocaleTimeString())},
     whoami:function(){print("qnx\\y72892678")},
@@ -2370,7 +2370,7 @@ function buildSettings(body,ctx){
       var t=el("div");
       t.appendChild(el("div","","QNX Software"));t.firstChild.style.cssText="font-size:22px;font-weight:600";
       t.appendChild(el("div","","HomeroomOS 17"));
-      t.appendChild(el("div","note","Version 17.14.0"));
+      t.appendChild(el("div","note","Version 17.15.0"));
       a.appendChild(t);main.appendChild(a);
       main.appendChild(el("h5","",""));
       main.appendChild(el());
@@ -3891,7 +3891,7 @@ document.addEventListener("keydown",function(e){
       ".hs-big:focus-within{border-color:var(--accent);box-shadow:0 10px 34px rgba(58,91,255,.22)}.hs-big svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;opacity:.5;flex:none}",
       ".hs-big input{flex:1;min-width:0;border:0;background:none;color:inherit;caret-color:currentColor;font:inherit;font-size:16px;outline:none}.hs-big input::placeholder,.hs-q::placeholder,.yt-f input::placeholder{color:inherit;opacity:.5}.hs-big button{height:38px;padding:0 18px;border-radius:19px;border:0;background:var(--accent);color:#fff;font:inherit;font-size:13px;cursor:pointer}",
       ".hs-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.hs-chip{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:18px;background:var(--hs-card);border:1px solid var(--hs-line);cursor:pointer;font-size:13px}.hs-chip:hover{border-color:var(--accent)}.hs-chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}",
-      ".hs-recent{width:min(600px,100%)}.hs-recent h4{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--hs-mut);display:flex;justify-content:space-between}.hs-recent h4 button{border:0;background:none;color:var(--accent);font:inherit;font-size:11px;cursor:pointer;text-transform:none;letter-spacing:0}",
+      ".hs-marks{display:flex;flex-wrap:wrap;gap:6px}.hs-marks .hs-chip img{width:14px;height:14px;margin-right:6px;vertical-align:-2px}.hs-star.on{color:#f5b301}.hs-r .ms{right:110px}.hs-recent{width:min(600px,100%)}.hs-recent h4{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--hs-mut);display:flex;justify-content:space-between}.hs-recent h4 button{border:0;background:none;color:var(--accent);font:inherit;font-size:11px;cursor:pointer;text-transform:none;letter-spacing:0}",
       ".hs-rc{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;cursor:pointer;font-size:13px}.hs-rc:hover{background:var(--hs-card)}.hs-rc svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;opacity:.5}.hs-rc span{flex:1}.hs-rc button{border:0;background:none;color:inherit;opacity:0;cursor:pointer;font-size:14px}.hs-rc:hover button{opacity:.5}",
       ".hs-note{font-size:12px;color:var(--hs-mut);text-align:center;max-width:520px;line-height:1.55}",
       /* all results */
@@ -4347,6 +4347,12 @@ document.addEventListener("keydown",function(e){
     return a;
   }
 
+  function hsList(k,v){if(v!==undefined)hsStore(k,v);var a;try{a=JSON.parse(hsStore(k)||"[]")}catch(e){a=[]}return Array.isArray(a)?a:[]}
+  function hsMarks(){return hsList("hros.search.bookmarks")}
+  function hsIsMarked(u){return hsMarks().some(function(b){return b.url===u})}
+  function hsToggleMark(u,t){var a=hsMarks(),had=a.some(function(b){return b.url===u});a=had?a.filter(function(b){return b.url!==u}):[{url:u,title:t||hsHost(u),t:Date.now()}].concat(a).slice(0,200);hsList("hros.search.bookmarks",a);return !had}
+  function hsVisit(u,t){if(!u||!/^https?:/.test(u))return;var a=hsList("hros.search.visits");if(a[0]&&a[0].url===u){if(t&&a[0].title!==t){a[0].title=t;hsList("hros.search.visits",a)}return}a=a.filter(function(x){return x.url!==u});a.unshift({url:u,title:t||"",t:Date.now()});hsList("hros.search.visits",a.slice(0,300))}
+  window.HrSearchHistory={visits:function(){return hsList("hros.search.visits")},clear:function(){hsList("hros.search.visits",[])},bookmarks:hsMarks};
   /* =============================== the app =============================== */
   function buildSearch(body,ctx){
     body.classList.add("hs");
@@ -4355,6 +4361,8 @@ document.addEventListener("keydown",function(e){
       '<button class="hs-ib" data-a="reload" title="Reload">'+SV.reload+'</button><button class="hs-ib" data-a="home" title="Home">'+SV.home+'</button>'+
       '<form class="hs-f"><span class="hs-fi">'+SV.search+'</span><input class="hs-q" placeholder="Search the web or type an address" spellcheck="false" autocomplete="off" aria-label="Search or address"></form>'+
       '<button class="hs-pill" data-a="mode" title="Switch between the real page and a clean reader view">Reader</button>'+
+      '<button class="hs-pill" data-a="ww" title="Open this page in its own browser window (for sign-ins and sites that won\'t show here)" hidden>↗ Window</button>'+
+      '<button class="hs-ib hs-star" data-a="star" title="Bookmark this page" hidden>☆</button><button class="hs-ib" data-a="hist" title="History and bookmarks">☰</button>'+
       '<button class="hs-ib" data-a="win" title="Open in a new HrOS Search window">'+SV.win+'</button></div>'+
       '<div class="hs-tabs" hidden><button class="hs-tab" data-tab="all">'+SV.all+'All</button><button class="hs-tab" data-tab="images">'+SV.img+'Images</button><button class="hs-tab" data-tab="videos">'+SV.vid+'Videos</button><span class="sp"></span>'+
       '<label style="font-size:12px;opacity:.7;margin-right:6px">Search site</label><select class="hs-eng" aria-label="Search site"><option value="auto">All (best match)</option>'+HS_ORDER.map(function(k){return '<option value="'+k+'">'+HS_ENGINES[k].name+'</option>'}).join("")+'</select></div>'+
@@ -4362,7 +4370,8 @@ document.addEventListener("keydown",function(e){
     var view=body.querySelector(".hs-view"),q=body.querySelector(".hs-q"),bar=body.querySelector(".hs-bar"),tabs=body.querySelector(".hs-tabs"),fi=body.querySelector(".hs-fi");
     var live=!!(window.HrData&&HrData.live),hist=[],pos=-1,seq=0,dead=false,frame=null,wv=null,quiet=false;
     var WEB=live&&HrData.webPort?"http://127.0.0.1:"+HrData.webPort:"";
-    var canLive=!!(NATIVE||WEB);
+    var LF=!NATIVE&&!WEB&&live&&HrData.features&&HrData.features.indexOf("liveframe")>=0,WW=live&&HrData.features&&HrData.features.indexOf("webwin")>=0;
+    var canLive=!!(NATIVE||WEB||LF);
     function mode(v){var m=hsStore("hros.search.mode",v);return canLive?(m||"live"):"reader"}
     function cur(){return hist[pos]||{t:"home"}}
     function title(t){try{ctx.setTitle(t?t+" \u2013 HrOS Search":"HrOS Search")}catch(e){}}
@@ -4376,6 +4385,9 @@ document.addEventListener("keydown",function(e){
       var mb=bar.querySelector('[data-a=mode]'),isYT=!NATIVE&&e.t==="page"&&hsYT(e.url);
       mb.hidden=e.t!=="page"||!canLive||!!isYT;
       mb.textContent=mode()==="live"?"Reader":"Live page";mb.classList.toggle("on",mode()!=="live");
+      var wwb=bar.querySelector('[data-a=ww]');if(wwb)wwb.hidden=!WW||e.t!=="page";
+      var stb=bar.querySelector('[data-a=star]');if(stb){stb.hidden=e.t!=="page";var mk=e.t==="page"&&hsIsMarked(e.url);stb.textContent=mk?"★":"☆";stb.classList.toggle("on",mk);stb.title=mk?"Remove bookmark":"Bookmark this page"}
+      if(e.t==="page")hsVisit(e.url,e.title);
       tabs.hidden=e.t!=="search";
       if(e.t==="search"){tabs.querySelectorAll(".hs-tab").forEach(function(t){t.classList.toggle("on",t.getAttribute("data-tab")===(e.tab||"all"))});tabs.querySelector(".hs-eng").value=hsPref();tabs.querySelector(".hs-eng").parentNode&&(tabs.querySelector(".hs-eng").style.display=e.tab&&e.tab!=="all"?"none":"");tabs.querySelector("label").style.display=e.tab&&e.tab!=="all"?"none":""}
       title(e.t==="search"?e.q:e.t==="page"?(e.title||hsHost(e.url)):"");
@@ -4400,6 +4412,7 @@ document.addEventListener("keydown",function(e){
       view.innerHTML='<div class="hs-home"><div class="hs-logo">'+HS_LOGO+'<span>HrOS <b>Search</b></span></div>'+
         '<form class="hs-big">'+SV.search+'<input placeholder="Search the web, images and videos" aria-label="Search the web" autocomplete="off" spellcheck="false"><button>Search</button></form>'+
         '<div class="hs-chips"><span class="hs-chip" data-go="images">'+SV.img+'Images</span><span class="hs-chip" data-go="videos">'+SV.vid+'Videos</span><span class="hs-chip" data-url="https://en.wikipedia.org/wiki/Main_Page">'+SV.book+'Wikipedia</span><span class="hs-chip" data-url="https://www.youtube.com/">'+SV.vid+'YouTube</span></div>'+
+        (hsMarks().length?'<div class="hs-recent"><h4>Bookmarks</h4><div class="hs-marks">'+hsMarks().slice(0,12).map(function(b){return '<span class="hs-chip" data-url="'+esc(b.url)+'" title="'+esc(b.url)+'"><img src="https://icons.duckduckgo.com/ip3/'+esc(encodeURIComponent(hsHost(b.url)))+'.ico" alt="" onerror="this.remove()">'+esc((b.title||hsHost(b.url)).slice(0,28))+'</span>'}).join("")+'</div></div>':'')+
         (rec.length?'<div class="hs-recent"><h4>Recent searches <button data-clear>Clear</button></h4>'+rec.map(function(r){return '<div class="hs-rc" data-q="'+esc(r)+'">'+SV.clock+'<span>'+esc(r)+'</span><button data-del="'+esc(r)+'" title="Remove">&times;</button></div>'}).join("")+'</div>':'')+
         '<div class="hs-note">'+(live?"Everything stays inside HrOS: pages open in HrOS windows and saved pictures go to your HrOS Files.":"HrOS Search needs hros-backend. Open HrOS from the HrOS app to use it.")+'</div></div>';
       var hi=view.querySelector(".hs-big input");attachSuggest(hi,function(v){input(v)});
@@ -4411,6 +4424,21 @@ document.addEventListener("keydown",function(e){
       view.querySelectorAll(".hs-rc").forEach(function(c){c.onclick=function(ev){if(ev.target.closest("[data-del]")){hsRecent(undefined,c.getAttribute("data-q"));renderHome();return}input(c.getAttribute("data-q"))}});
       var cl=view.querySelector("[data-clear]");if(cl)cl.onclick=function(){hsRecent(undefined,null);renderHome()};
       setTimeout(function(){if(!dead)hi.focus()},30);
+    }
+
+    /* ----- History and bookmarks ----- */
+    function renderHistory(f){
+      var vs=hsList("hros.search.visits"),bm=hsMarks(),fl=String(f||"").toLowerCase();
+      function hit(x){return !fl||(x.title||"").toLowerCase().indexOf(fl)>=0||x.url.toLowerCase().indexOf(fl)>=0}
+      function row(x,kind){return '<div class="hs-rc" data-url="'+esc(x.url)+'"><img src="https://icons.duckduckgo.com/ip3/'+esc(encodeURIComponent(hsHost(x.url)))+'.ico" alt="" style="width:16px;height:16px" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(x.title||hsHost(x.url))+'</b><br><small style="opacity:.6">'+esc(hsHost(x.url))+' · '+new Date(x.t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+'</small></span><button data-del="'+kind+'" title="Remove">&times;</button></div>'}
+      view.innerHTML='<div class="hs-home" style="justify-content:flex-start;padding-top:24px"><form class="hs-big"><input placeholder="Search history and bookmarks" value="'+esc(f||"")+'"></form>'+
+        '<div class="hs-recent"><h4>Bookmarks</h4>'+(bm.filter(hit).map(function(x){return row(x,"b")}).join("")||'<div class="hs-note">Press ☆ on a page to bookmark it.</div>')+'</div>'+
+        '<div class="hs-recent"><h4>History <button data-clearh>Clear history</button></h4>'+(vs.filter(hit).slice(0,150).map(function(x){return row(x,"h")}).join("")||'<div class="hs-note">No pages yet.</div>')+'</div></div>';
+      title("History");
+      var fi2=view.querySelector(".hs-big input");fi2.oninput=function(){var v=fi2.value,pos2=fi2.selectionStart;renderHistory(v);var n2=view.querySelector(".hs-big input");n2.focus();n2.setSelectionRange(pos2,pos2)};
+      view.querySelector(".hs-big").onsubmit=function(ev){ev.preventDefault()};
+      view.querySelector("[data-clearh]").onclick=function(){hsList("hros.search.visits",[]);renderHistory("")};
+      view.querySelectorAll(".hs-rc").forEach(function(c){c.onclick=function(ev){var u=c.getAttribute("data-url"),d=ev.target.closest("[data-del]");if(d){if(d.getAttribute("data-del")==="b")hsToggleMark(u);else hsList("hros.search.visits",hsList("hros.search.visits").filter(function(x){return x.url!==u}));renderHistory(fi2.value);return}go({t:"page",url:u})}});
     }
 
     /* ----- All ----- */
@@ -4435,12 +4463,12 @@ document.addEventListener("keydown",function(e){
         }
         var h='<div class="hs-meta">'+o.res.length+' results '+(o.engine==="mix"?'matched across '+esc(o.engines.join(", ")):'from '+esc(HS_ENGINES[o.engine].name))+(o.skipped.length&&pref==="auto"?' \u00b7 not answering: '+esc(o.skipped.join(", ")):'')+'</div><div class="hs-strip" hidden></div>';
         o.res.forEach(function(r,i){
-          h+='<div class="hs-r" data-i="'+i+'"><button class="nw" data-nw="'+i+'" title="Open in a new HrOS Search window">New window</button><div class="hs-site"><span class="hs-fav"><img src="https://icons.duckduckgo.com/ip3/'+esc(encodeURIComponent(hsHost(r.url)))+'.ico" alt="" onerror="this.style.visibility=\'hidden\'"></span><span><b>'+esc(hsSiteName(r.url))+'</b><i>'+esc(hsCrumbs(r.url))+'</i></span></div>'+
+          h+='<div class="hs-r" data-i="'+i+'"><button class="nw" data-nw="'+i+'" title="Open in a new HrOS Search window">New window</button><button class="nw ms" data-site="'+esc(hsHost(r.url))+'" title="Search only this site">More from this site</button><div class="hs-site"><span class="hs-fav"><img src="https://icons.duckduckgo.com/ip3/'+esc(encodeURIComponent(hsHost(r.url)))+'.ico" alt="" onerror="this.style.visibility=\'hidden\'"></span><span><b>'+esc(hsSiteName(r.url))+'</b><i>'+esc(hsCrumbs(r.url))+'</i></span></div>'+
             '<div class="t">'+esc(r.title)+'</div><div class="s">'+esc(r.snippet)+'</div>'+(r.by&&r.by.length>1?'<div class="hs-by">Found by '+esc(r.by.join(" \u00b7 "))+'</div>':'')+'</div>';
         });
         main.innerHTML=h;
         main.querySelectorAll(".hs-r").forEach(function(el){
-          el.onclick=function(ev){var r=o.res[+el.getAttribute("data-i")];if(ev.target.closest("[data-nw]")||ev.metaKey||ev.ctrlKey){newWin({t:"page",url:r.url});return}go({t:"page",url:r.url})};
+          el.onclick=function(ev){var ms=ev.target.closest("[data-site]");if(ms){input("site:"+ms.getAttribute("data-site")+" "+e.q.replace(/\bsite:\S+\s*/g,""));return}var r=o.res[+el.getAttribute("data-i")];if(ev.target.closest("[data-nw]")||ev.metaKey||ev.ctrlKey){newWin({t:"page",url:r.url});return}go({t:"page",url:r.url})};
         });
         // a few pictures above the results
         hsImages(e.q).then(function(im){
@@ -4560,11 +4588,11 @@ document.addEventListener("keydown",function(e){
         loadingBar(true);
         return;
       }
-      view.innerHTML='<div class="hs-live"><iframe sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-modals" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture" title="Web page"></iframe></div>';
+      view.innerHTML='<div class="hs-live"><iframe sandbox="allow-scripts allow-forms allow-same-origin allow-popups allow-modals allow-downloads allow-popups-to-escape-sandbox allow-presentation" allow="fullscreen; autoplay; clipboard-write; encrypted-media; picture-in-picture; geolocation" title="Web page"></iframe></div>';
       frame=view.querySelector("iframe");
       loadingBar(true);
       frame.onload=function(){loadingBar(false)};
-      frame.src=WEB+"/view?url="+encodeURIComponent(e.url);
+      frame.src=LF?e.url:WEB+"/view?url="+encodeURIComponent(e.url);
     }
     function renderReader(e,my){
       if(window.HrOSBlocked&&window.HrOSBlocked(e.url)){blockedMsg();return}
@@ -4612,8 +4640,10 @@ document.addEventListener("keydown",function(e){
     }
 
     function onMsg(ev){
-      if(!frame||ev.source!==frame.contentWindow||ev.origin!==WEB||!ev.data||!ev.data.hrosView)return;
+      if(!frame||ev.source!==frame.contentWindow||(!LF&&ev.origin!==WEB)||!ev.data||!ev.data.hrosView)return;
       var d=ev.data,e=cur();
+      if(LF&&d.open){if(/^https?:/.test(d.open))newWin({t:"page",url:d.open});return}
+      if(LF&&(d.saveImage||d.saveFile))return;
       if(d.saveImage||d.saveFile){hsSaveUrl(d.saveImage||d.saveFile,d.name);return}
       if(d.url&&e.t==="page"&&d.url!==e.url&&hsYT(d.url)){go({t:"page",url:d.url});return}
       if(d.url&&e.t==="page"&&d.url!==e.url)pushQuiet(d.url,d.title);
@@ -4646,7 +4676,10 @@ document.addEventListener("keydown",function(e){
       else if(a==="reload"){if(wv)wv.reload();else render()}
       else if(a==="home")go({t:"home"});
       else if(a==="win")newWin(cur());
+      else if(a==="star"){var se=cur();if(se.t==="page"){toast(hsToggleMark(se.url,se.title)?"Bookmarked ★":"Bookmark removed");sync()}}
+      else if(a==="hist")renderHistory("");
       else if(a==="mode"){mode(mode()==="live"?"reader":"live");render()}
+      else if(a==="ww"){var ce=cur();if(ce.t==="page")fetch("/api/os/web/open",{method:"POST",headers:{"X-HrOS":"1","Content-Type":"application/x-www-form-urlencoded"},body:"url="+encodeURIComponent(ce.url)}).then(function(r){return r.json()}).then(function(j){toast(j&&j.ok?"Opened in its own window (Alt+Tab switches)":(j&&j.error)||"Couldn't open it")})}
     });
     body.addEventListener("keydown",function(ev){
       if(ev.altKey&&ev.key==="ArrowLeft"){ev.preventDefault();step(-1)}
@@ -6139,7 +6172,7 @@ document.addEventListener("keydown",function(e){
       add("/root/notes.txt","file","root",O("600"),"Only the administrator (root) can read this file.");
       add("/etc/shadow","file","root",O("600"),"root:$6$hros$locked:19700:0:99999:7:::\nuser:$6$hros$hidden:19700:0:99999:7:::");
       add("/etc/passwd","file","root",O("644"),"root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000:HrOS User:/home/user:/bin/bash");
-      add("/etc/hros.conf","file","root",O("644"),"# HrOS 17 system configuration\ntheme=auto\nfilesystem=virtual\nversion=17.14.0");
+      add("/etc/hros.conf","file","root",O("644"),"# HrOS 17 system configuration\ntheme=auto\nfilesystem=virtual\nversion=17.15.0");
       add("/bin","dir","root",O("755"));
       add("/bin/README","file","root",O("444"),"System programs live here. This file is read-only for everyone.");
       add("/home/user/Private","dir","user",O("700"));
@@ -10458,7 +10491,7 @@ REPO.forEach(function(p){p.versions.forEach(function(v){v.sha=hash(v.html);v.siz
 function repoPkg(id){for(var i=0;i<REPO.length;i++)if(REPO[i].id===id)return REPO[i];return null}
 
 /* ---------------- package manager core ---------------- */
-var SYS_VERSION="17.14.0";
+var SYS_VERSION="17.15.0";
 var OPT={htmleditor:1,draw:1},PROT={set:1,market:1,term:1,auto:1};
 var TAGS={term:"SYSTEM",set:"SYSTEM",market:"SYSTEM",mon:"SYSTEM",auto:"SYSTEM",calc:"TOOLS",files:"TOOLS",timer:"TOOLS",sheet:"OFFICE",notes:"OFFICE",tasks:"OFFICE",rust:"CODE",htmleditor:"CODE",draw:"CREATIVE",bud:"ASSISTANT",search:"INTERNET",ec:"GAMES"};
 function pstate(){var s=store.get("pkg.installed",{});return s&&typeof s==="object"?s:{}}
@@ -14444,7 +14477,7 @@ function p2(n){return n<10?"0"+n:""+n}
  
 var seen=false;
 if(!seen&&!REDUCE){
-  var boot=mk("div","","<div><div class='crb-logo'>HrOS</div><div class='crb-sub'>Version 17.14.0 &middot; QNX Software</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
+  var boot=mk("div","","<div><div class='crb-logo'>HrOS</div><div class='crb-sub'>Version 17.15.0 &middot; QNX Software</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
   boot.id="crBoot";desk.appendChild(boot);
   var fill=boot.querySelector(".crb-bar i"),msg=boot.querySelector(".crb-msg");
   var steps=["Waking the kernel...","Mounting desktop...","Tuning the glow...","Loading apps...","Ready."],i=0;
@@ -23653,7 +23686,7 @@ window.HrOSIcons={paths:P,svg:function(id,cls){return P[id]?'<svg class="hl-ic'+
 .v9b.ghost{background:transparent;border-color:transparent;opacity:.75}
 .v9b:disabled{opacity:.45;cursor:default}
 #v9Setup .v9list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto;margin:6px 0}
-#v9Setup .v9list.langs{display:grid;grid-template-columns:1fr 1fr;max-height:none}
+#v9Setup .v9list.langs{display:grid;grid-template-columns:repeat(3,1fr);max-height:min(52vh,430px);overflow-y:auto}
 #v9Setup .opt{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 13px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid transparent;color:inherit;font:inherit;cursor:pointer}
 #v9Setup .langs .opt{flex-direction:column;align-items:flex-start;gap:2px}
 #v9Setup .opt:hover{background:rgba(255,255,255,.1)}#v9Setup .opt.sel{border-color:var(--v9acc);background:color-mix(in srgb,var(--v9acc) 20%,transparent)}
@@ -23675,7 +23708,7 @@ window.HrOSIcons={paths:P,svg:function(id,cls){return P[id]?'<svg class="hl-ic'+
 #v9Setup .wps{display:flex;gap:6px;flex-wrap:wrap}#v9Setup .wps button{padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;font:inherit;font-size:12px;cursor:pointer}#v9Setup .wps button.on{border-color:var(--v9acc);background:color-mix(in srgb,var(--v9acc) 22%,transparent)}
 #v9Setup .code{font:600 20px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-align:center;padding:12px;border-radius:12px;background:rgba(255,255,255,.08);margin:10px 0}
 #v9Setup .warn{padding:12px 14px;border-radius:12px;background:rgba(255,196,0,.12);border:1px solid rgba(255,196,0,.3);font-size:13px;line-height:1.5;margin-top:14px}
-@media (max-width:520px){#v9Setup .card{padding:20px 18px}#v9Setup .v9list.langs{grid-template-columns:1fr}}
+@media (max-width:520px){#v9Setup .card{padding:20px 18px}#v9Setup .v9list.langs{grid-template-columns:1fr 1fr}}
 /* on-screen volume / brightness */
 #v9Osd{position:fixed;left:50%;bottom:70px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:2147483100;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(18,22,32,.9);color:#fff;font:13px system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.45);backdrop-filter:blur(14px);transition:opacity .18s,transform .18s}
 #v9Osd.on{opacity:1;transform:translate(-50%,0)}#v9Osd .ic{font-size:18px}#v9Osd .lb{opacity:.7}
@@ -23734,8 +23767,10 @@ function api(method,path,form){
     .then(function(r){return r.json()}).catch(function(){return null});
 }
 /* ---------- languages: the HrOS interface in 6 languages ---------- */
-var LANGS=[["en","English","English"],["zh","简体中文","Chinese (Simplified)"],["ms","Bahasa Melayu","Malay"],["ta","தமிழ்","Tamil"],["es","Español","Spanish"],["fr","Français","French"]];
-var LI={zh:0,ms:1,ta:2,es:3,fr:4};
+var LANGS=[["en","English","English"],["zh","简体中文","Chinese (Simplified)"],["ms","Bahasa Melayu","Malay"],["ta","தமிழ்","Tamil"],["es","Español","Spanish"],["fr","Français","French"],
+  ["ja","日本語","Japanese"],["ko","한국어","Korean"],["hi","हिन्दी","Hindi"],["id","Bahasa Indonesia","Indonesian"],["vi","Tiếng Việt","Vietnamese"],["th","ไทย","Thai"],["tl","Filipino","Filipino"],
+  ["de","Deutsch","German"],["pt","Português","Portuguese"],["it","Italiano","Italian"],["ru","Русский","Russian"]];
+var LI={zh:0,ms:1,ta:2,es:3,fr:4,ja:5,ko:6,hi:7,id:8,vi:9,th:10,tl:11,de:12,pt:13,it:14,ru:15};
 /* English text -> [Chinese, Malay, Tamil, Spanish, French] */
 var D={
 /* setup */
@@ -23919,7 +23954,7 @@ function trText(n){
   var p=n.parentElement;if(!p||(p.closest&&p.closest(SKIP)))return;
   var v=n.nodeValue,prev=TR.get(n);if(prev===v)return;
   var core=v.trim();if(!core||core.length>90)return;
-  var e=D[core];if(!e)return;var o=e[LI[lang()]];if(!o||o===core)return;
+  var e=D[core],o=e&&e[LI[lang()]];if(!o){autoTr({n:n},core);return}if(o===core)return;
   var nv=v.replace(core,o);TR.set(n,nv);n.nodeValue=nv;
   if(p.textContent.trim()===o)p.dataset.en=core;
 }
@@ -23927,7 +23962,7 @@ function trAttr(el){
   if(el.closest&&el.closest(SKIP))return;
   ["placeholder","title","aria-label"].forEach(function(a){
     var v=el.getAttribute(a);if(!v)return;var m=TRA.get(el)||{};if(m[a]===v)return;
-    var e=D[v.trim()];if(!e)return;var o=e[LI[lang()]];if(!o)return;
+    var e=D[v.trim()],o=e&&e[LI[lang()]];if(!o){autoTr({el:el,a:a},v.trim());return}
     m[a]=o;TRA.set(el,m);el.setAttribute(a,o);
   });
 }
@@ -23937,6 +23972,53 @@ function trTree(root){
   if(root.hasAttribute&&(root.hasAttribute("placeholder")||root.hasAttribute("title")||root.hasAttribute("aria-label")))trAttr(root);
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n;
   while((n=w.nextNode())){if(n.nodeType===3)trText(n);else if(n.hasAttribute("placeholder")||n.hasAttribute("title")||n.hasAttribute("aria-label"))trAttr(n)}
+}
+/* ---------- automatic translation for everything that isn't in the list above ----------
+   Only text that is written in HrOS itself is translated (never your files, mail, notes or web pages).
+   Each phrase is translated once and kept on this computer, so it works offline afterwards. */
+var GT={zh:"zh-CN",tl:"tl"},AUTO={cache:null,src:null,q:new Map(),busy:false,fail:{},back:0};
+function autoCache(){if(!AUTO.cache){try{AUTO.cache=JSON.parse(localStorage.getItem("hros.tr."+lang())||"{}")}catch(e){AUTO.cache={}}}return AUTO.cache}
+var autoSaveT=0;function autoSave(){clearTimeout(autoSaveT);autoSaveT=setTimeout(function(){try{localStorage.setItem("hros.tr."+lang(),JSON.stringify(AUTO.cache))}catch(e){}},800)}
+function autoApply(tg,core,tr){
+  if(tg.n){var n=tg.n;if(!n.isConnected)return;var v=n.nodeValue;if(v.trim()!==core)return;var nv=v.replace(core,tr);TR.set(n,nv);n.nodeValue=nv;var p=n.parentElement;if(p&&p.textContent.trim()===tr)p.dataset.en=core}
+  else{var el=tg.el;if(!el.isConnected||(el.getAttribute(tg.a)||"").trim()!==core)return;var m=TRA.get(el)||{};m[tg.a]=tr;TRA.set(el,m);el.setAttribute(tg.a,tr)}
+}
+function autoTr(tg,core){
+  if(lang()==="en"||core.length<2||core.length>160||!/[A-Za-z]{2}/.test(core)||AUTO.fail[core])return;
+  var c=autoCache();if(c[core]){if(c[core]!==core)autoApply(tg,core,c[core]);return}
+  var l=AUTO.q.get(core);if(!l){l=[];AUTO.q.set(core,l)}if(l.length<40)l.push(tg);
+  autoKick();
+}
+var autoT=0;function autoKick(){if(!autoT)autoT=setTimeout(autoFlush,700)}
+function autoSrc(){if(!AUTO.src)AUTO.src=fetch(location.href.split("#")[0],{cache:"force-cache"}).then(function(r){return r.text()}).catch(function(){return ""});return AUTO.src}
+function inSource(src,core){
+  if(src.indexOf(core)>=0)return true;
+  var esc2=core.replace(/[\u0080-\uffff]/g,function(ch){return "\\u"+("000"+ch.charCodeAt(0).toString(16)).slice(-4)});
+  if(esc2!==core&&src.indexOf(esc2)>=0)return true;
+  return src.indexOf(core.replace(/&/g,"&amp;").replace(/'/g,"\\'"))>=0;
+}
+function autoFlush(){
+  autoT=0;if(AUTO.busy||!AUTO.q.size)return;
+  if(Date.now()<AUTO.back){autoT=setTimeout(autoFlush,AUTO.back-Date.now()+50);return}
+  AUTO.busy=true;
+  autoSrc().then(function(src){
+    var pick=[],len=0;
+    AUTO.q.forEach(function(tgs,core){if(len>1600)return;if(src&&!inSource(src,core)){AUTO.q.delete(core);AUTO.fail[core]=1;return}pick.push(core);len+=encodeURIComponent(core).length+3});
+    if(!pick.length){AUTO.busy=false;if(AUTO.q.size)autoKick();return}
+    var tl=GT[lang()]||lang();
+    return api("POST","/api/net/curl",{url:"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+tl+"&dt=t&q="+encodeURIComponent(pick.join("\n")),method:"GET",follow:"1",ua:"browser"}).then(function(j){
+      if(!j||!j.ok||j.status!==200)throw Error("offline");
+      var bin=atob(j.body),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      var r=JSON.parse(new TextDecoder().decode(u)),txt=(r[0]||[]).map(function(x){return x[0]||""}).join(""),parts=txt.split("\n");
+      if(parts.length!==pick.length){
+        // the translator merged lines: do them one at a time next round
+        if(pick.length===1){parts=[txt]}else{pick.slice(1).forEach(function(k){var t=AUTO.q.get(k);AUTO.q.delete(k);AUTO.q.set(k,t)});pick=[pick[0]];parts=[parts[0]||""]}
+      }
+      var c=autoCache();
+      pick.forEach(function(core,i){var tr=(parts[i]||"").trim();var tgs=AUTO.q.get(core)||[];AUTO.q.delete(core);if(!tr){AUTO.fail[core]=1;return}c[core]=tr;tgs.forEach(function(tg){autoApply(tg,core,tr)})});
+      autoSave();
+    }).catch(function(){AUTO.back=Date.now()+60000});
+  }).then(function(){AUTO.busy=false;if(AUTO.q.size)autoKick()},function(){AUTO.busy=false});
 }
 function startTranslating(){
   document.documentElement.lang=lang()==="zh"?"zh-CN":lang();
@@ -24493,7 +24575,7 @@ applyTz();
 function boot(){startTranslating();setTimeout(maybeSetup,HD.osMode?600:200)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 HD.runSetup=runSetup;
-window.HrOSv9={runSetup:runSetup,setLang:setLang,lang:lang,t:t,screenshot:screenshot,clipboard:clipPicker,switcher:switcher};
+window.HrOSv9={langs:LANGS,runSetup:runSetup,setLang:setLang,lang:lang,t:t,screenshot:screenshot,clipboard:clipPicker,switcher:switcher};
 })();
 </script>
 
@@ -24621,7 +24703,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 .v11mail .rd .hd{padding:12px 16px;border-bottom:1px solid var(--win-line,rgba(127,127,127,.15))}.v11mail .rd .hd h3{margin:0 0 6px;font-size:17px}
 .v11mail .atts{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px}.v11mail .atts button{border:1px solid var(--win-line);border-radius:8px;background:transparent;color:inherit;padding:5px 10px;cursor:pointer;font:inherit;font-size:12px}
 .v11mail .bd{padding:8px 16px 20px}.v11mail .bd iframe{width:100%;min-height:300px;border:0;background:#fff;border-radius:8px}.v11mail .bd pre{white-space:pre-wrap;font:14px/1.55 var(--font,system-ui);margin:0}
-.v11setup{flex:1;overflow:auto;display:grid;place-items:center;padding:20px}.v11setup .card{width:min(460px,100%);display:flex;flex-direction:column;gap:8px}.v11setup svg{width:56px;height:56px}.v11setup h3{margin:0}
+.mspanel{display:flex;flex-direction:column;gap:8px}.mspanel ol{margin:6px 0;padding-left:18px;line-height:1.5}.mscode{padding:12px;border-radius:12px;background:rgba(127,127,127,.12)}.mscode>b{display:block;font-size:30px;letter-spacing:4px;margin:6px 0;font-family:var(--mono,monospace)}.mscode .row{display:flex;gap:6px}.v11setup{flex:1;overflow:auto;display:grid;place-items:center;padding:20px}.v11setup .card{width:min(460px,100%);display:flex;flex-direction:column;gap:8px}.v11setup svg{width:56px;height:56px}.v11setup h3{margin:0}
 .v11setup .presets{display:flex;flex-wrap:wrap;gap:6px}.v11setup .presets button{padding:7px 12px;border-radius:9px;border:1px solid var(--win-line);background:transparent;color:inherit;cursor:pointer;font:inherit}.v11setup .presets button.on{background:var(--accent,#2b8cff);color:#fff;border-color:transparent}
 .v11setup label{display:flex;flex-direction:column;gap:3px;font-size:12px;opacity:.9}.v11setup input,.v11setup select{padding:8px 10px;border-radius:9px;border:1px solid var(--win-line);background:var(--win,#fff);color:inherit;font:inherit;font-size:14px}
 .v11setup .srv{display:grid;grid-template-columns:1fr 90px;gap:6px;margin-top:6px}.v11setup .row{display:flex;justify-content:flex-end;gap:8px}.v11setup .row button{padding:8px 16px;border-radius:9px;border:1px solid var(--win-line);background:transparent;color:inherit;cursor:pointer;font:inherit}.v11setup .row .pri{background:var(--accent,#2b8cff);color:#fff;border-color:transparent}
@@ -24672,7 +24754,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 (function(){
 "use strict";
 if(window.__hrosV10)return;window.__hrosV10=1;
-window.HROS_VERSION="17.14.0";
+window.HROS_VERSION="17.15.0";
 var HD=window.HrData||{},C=window.HrOSCore,HUB=window.HrOS,NATIVE=window.hrosNative||null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function say(x){try{if(x)HUB.ui.toast(x)}catch(e){}}
@@ -25269,7 +25351,7 @@ power:function(main){
 },
 lang:function(main){
   main.innerHTML='<h3>Language & typing</h3>';
-  var l=card(main,"Language",'<div class="v10langs">'+[["en","English"],["zh","简体中文"],["ms","Bahasa Melayu"],["ta","தமிழ்"],["es","Español"],["fr","Français"]].map(function(x){return '<button data-l="'+x[0]+'" class="'+(lang()===x[0]?"on":"")+'">'+esc(x[1])+'</button>'}).join("")+'</div>',"HrOS restarts its screen to switch");
+  var l=card(main,"Language",'<div class="v10langs">'+((window.HrOSv9&&HrOSv9.langs)||[["en","English"],["zh","简体中文"],["ms","Bahasa Melayu"],["ta","தமிழ்"],["es","Español"],["fr","Français"]]).map(function(x){return '<button data-l="'+x[0]+'" class="'+(lang()===x[0]?"on":"")+'">'+esc(x[1])+'</button>'}).join("")+'</div>',"HrOS restarts its screen to switch. Languages after French are translated automatically the first time each screen appears (needs the internet once).");
   l.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){if(b.classList.contains("on"))return;try{HrOSv9.setLang(b.getAttribute("data-l"))}catch(e){}}});
   var cur=imeList(),k=card(main,"Typing languages",
     '<label class="v10row"><span>English</span><input type="checkbox" checked disabled></label>'+
@@ -25324,7 +25406,7 @@ privacy:function(main){
   l.querySelectorAll("[data-w]").forEach(function(b){b.onclick=function(){var pp=perms();delete pp[b.getAttribute("data-w")];localStorage.setItem("hros.perms",JSON.stringify(pp));PAGES.privacy(main)}});
   var h=card(main,"History",btn("Clear clipboard history",'data-cc')+' '+btn("Clear search history",'data-cs'));
   h.querySelector("[data-cc]").onclick=function(){try{HUB.clipboard.clear();say("Clipboard history cleared")}catch(e){}};
-  h.querySelector("[data-cs]").onclick=function(){localStorage.removeItem("hros.search.recent");say("Search history cleared")};
+  h.querySelector("[data-cs]").onclick=function(){localStorage.removeItem("hros.search.recent");localStorage.removeItem("hros.search.visits");say("Search history cleared")};
 },
 backup:function(main){
   main.innerHTML='<h3>Backup</h3>';
@@ -25337,17 +25419,26 @@ backup:function(main){
 updates:function(main){
   main.innerHTML='<h3>Updates</h3>';
   var ver=(document.title.match(/17[.\d]*/)||[""])[0];
-  var c=card(main,"HrOS",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"17.14.0")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
+  var c=card(main,"HrOS",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"17.15.0")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
   if(!OSM){c.insertAdjacentHTML("beforeend",'<div class="v10note">On a Mac or in a browser, get new versions by downloading the newest HrOS zip and running setup again. When HrOS is the operating system, it updates itself from here.</div>');return}
   var st=c.querySelector("[data-st]"),log=c.querySelector("[data-log]");
   function poll(){api("GET","/api/os/job").then(function(j){if(!j)return;log.hidden=false;log.textContent=j.log;log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else st.textContent="System update finished."})}
-  c.querySelector("[data-chk]").onclick=function(){var b=this;busyBtn(b,api("GET","/api/os/update/check").then(okOr)).then(function(j){
-    var h='HrOS '+esc(j.current)+(j.newer?' → <b>'+esc(j.latest)+' is ready</b> '+btn("Update HrOS",'data-uh',true):j.source==="offline"?" · couldn't reach the update server (offline?)":j.source==="none"?" · this copy has no update address":" · up to date ✓")+
+  function waitBack(){return new Promise(function(res){var n=0;(function try1(){fetch("/api/ping",{cache:"no-store"}).then(function(r){if(r.ok)res();else throw 0}).catch(function(){if(++n<60)setTimeout(try1,1000);else res()})})()})}
+  c.querySelector("[data-chk]").onclick=function(){var b=this;busyBtn(b,Promise.all([api("GET","/api/os/update/check").then(okOr),feats().then(function(fs){return fs.indexOf("selfupdate")>=0?api("GET","/api/os/update/backend"):null})])).then(function(x){
+    var j=x[0],be=x[1]&&x[1].ok?x[1]:null,any=j.newer||(be&&be.newer);
+    var h='HrOS '+esc(j.current)+(be?' · backend '+esc(be.current):'')+(any?' → <b>'+(j.newer?esc(j.latest):'backend '+esc(be.latest))+' is ready</b> '+btn("Update HrOS",'data-uh',true):j.source==="offline"?" · couldn't reach GitHub (offline?)":j.source==="none"?" · this copy has no update address":" · up to date ✓")+
       '<br>'+(j.system==null?"System updates: couldn't check":j.system?j.system+" system update"+(j.system>1?"s":"")+" (security fixes, drivers) "+btn("Install",'data-us',true):"System: up to date ✓");
     st.innerHTML=h;
-    var uh=st.querySelector("[data-uh]");if(uh)uh.onclick=function(){busyBtn(uh,makeRestorePoint("Before updating HrOS").catch(function(){}).then(function(){return api("POST","/api/os/update/hros")}).then(okOr)).then(function(r){say("Updated to "+r.version+". Restarting HrOS…");saveNow();setTimeout(function(){location.reload()},1500)})};
+    var uh=st.querySelector("[data-uh]");if(uh)uh.onclick=function(){busyBtn(uh,makeRestorePoint("Before updating HrOS").catch(function(){}).then(function(){
+        return (j.newer?api("POST","/api/os/update/hros").then(okOr):Promise.resolve({version:j.current}));
+      }).then(function(r){
+        if(!(be&&be.newer))return r;
+        say("Updating the backend…");
+        return api("POST","/api/os/update/backend").then(function(k){if(k&&k.ok&&k.updated)return waitBack().then(function(){return r});if(k&&!k.ok)say("Backend: "+k.error);return r});
+      })).then(function(r){say("Updated to "+r.version+". Restarting HrOS…");saveNow();setTimeout(function(){location.reload()},1500)})};
     var us=st.querySelector("[data-us]");if(us)us.onclick=function(){busyBtn(us,api("POST","/api/os/update/system").then(okOr)).then(poll)};
   })};
+  c.insertAdjacentHTML("beforeend",'<div class="v10muted small">New versions come from GitHub: cybernetic991287-ux/hros-iso → Releases. Your files and settings stay, and Settings › Recovery can go back.</div>');
   card(main,"Automatic",'<div class="v10muted">Security fixes for the system install by themselves each day. HrOS checks for new versions when you press the button above.</div>');
 }
 };
@@ -26022,7 +26113,7 @@ function openItem(it){
   if(ext(it.name)==="exp"){expOpen(it);return}
   var k=kindOf(it.name,it.type);
   var app=k==="image"?"photos":k==="audio"||k==="video"?"media":k==="pdf"?"pdf":k==="code"||k==="text"?"code":null;
-  if(!app){say("HrOS can't open "+it.name+" yet");return}
+  if(!app){if(it.path&&OSM){openWithMenu(it,innerWidth/2-120,innerHeight/2-80);return}say("HrOS can't open "+it.name+" yet");return}
   C.open(app,{item:it});
 }
 /* where files can come from: the Files library, this computer's real folders (as the OS), or an upload */
@@ -26118,8 +26209,12 @@ function buildComputer(body,ctx){
     busyBtn(b,go.then(function(){return makeZip(files)}).then(function(blob){return fetch("/api/fs/write?path="+encodeURIComponent(p.replace(/\.[^.\/]+$/,"")+".zip"),{method:"POST",headers:{"X-HrOS":"1"},body:blob}).then(function(r){return r.json()}).then(okOr)})).then(function(){say("Made "+x.name.replace(/\.[^.]+$/,"")+".zip");load()}).catch(function(e){say(e.message)});
   };
   body.querySelector("[data-xp]").onclick=function(){
-    var x=selected();if(!x||x.dir){say(x?"Pick a file (zip a folder first)":"Pick a file first");return}
+    var x=selected();if(!x){say("Pick a file or folder first");return}
     var p=cwd+"/"+x.name,b=this;
+    if(x.dir){var files=[{name:x.name+"/",dir:true,data:new Uint8Array(0)}];busyBtn(b,collectReal(p,x.name,files).then(function(){return expPackFolder(x.name,files)}).then(function(pk){
+      return fsWrite(p+".exp",pk.blob).then(function(){say(expSaid(x.name,pk));load();
+        return HUB_UI().confirm("Remove the original folder?","“"+x.name+".exp” has everything in it. Move the folder “"+x.name+"” to the Recycle Bin to free the space?","Move to Recycle Bin").then(function(ok){if(ok)return trashReal(p).then(function(){load()})})});
+    })).catch(function(e){say(e.message)});return}
     if(/\.exp$/i.test(x.name)){busyBtn(b,expItemBytes({path:p,name:x.name}).then(expUnpack).then(function(u){return expExpandCopy({path:p,name:x.name},u)})).then(load).catch(function(e){say(e.message)});return}
     busyBtn(b,expMake({path:p,name:x.name}).then(function(pk){
       return fetch("/api/fs/write?path="+encodeURIComponent(p+".exp"),{method:"POST",headers:{"X-HrOS":"1"},body:pk.blob}).then(function(r){return r.json()}).then(okOr).then(function(){
@@ -26806,7 +26901,7 @@ var MAIL_PRESETS=[
   ["gmail","Gmail","imap.gmail.com",993,"smtp.gmail.com",465,"ssl","Turn on 2-Step Verification, then make an app password at myaccount.google.com › Security › App passwords."],
   ["icloud","iCloud","imap.mail.me.com",993,"smtp.mail.me.com",587,"starttls","Make an app-specific password at account.apple.com › Sign-In and Security."],
   ["yahoo","Yahoo","imap.mail.yahoo.com",993,"smtp.mail.yahoo.com",465,"ssl","Make an app password at login.yahoo.com › Account security."],
-  ["outlook","Outlook / Hotmail","outlook.office365.com",993,"smtp.office365.com",587,"starttls","Microsoft is switching personal Outlook accounts to its own sign-in only, so this may not work."],
+  ["outlook","Outlook / Hotmail","outlook.office365.com",993,"smtp.office365.com",587,"ssl","Outlook, Hotmail and Live use Microsoft sign-in instead of a password."],
   ["other","Other","",993,"",465,"ssl","Your email provider's help pages list the IMAP and SMTP server names."]];
 /* ----- reading email formats ----- */
 function binStr(u8){var s="";for(var i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return s}
@@ -26897,6 +26992,31 @@ function buildMessage(o){
   return H.join("\r\n")+"\r\nContent-Type: multipart/mixed; boundary=\""+bd+"\"\r\n\r\nThis is a message in MIME format.\r\n"+parts.join("\r\n")+"\r\n--"+bd+"--\r\n";
 }
 function mailApi(method,path,form){return api(method,path,form).then(function(j){if(!j)throw Error("Mail needs the HrOS app (the backend isn't running)");if(!j.ok)throw Error(j.error||"Mail didn't work");return j})}
+/* ----- Outlook / Hotmail: Microsoft sign-in with a code (Microsoft turned off passwords for this) ----- */
+function msPanel(body,f,on,done){
+  var card0=body.querySelector(".v11setup .card"),p=card0.querySelector(".mspanel"),go=card0.querySelector("[data-go]");
+  if(!on){if(p)p.remove();if(go)go.hidden=false;card0.querySelectorAll("label,details").forEach(function(x){x.hidden=false});return}
+  if(go)go.hidden=true;
+  card0.querySelectorAll("label,details").forEach(function(x){if(!x.querySelector('[data-k="name"],[data-k="email"]'))x.hidden=true});
+  if(p)return;
+  p=document.createElement("div");p.className="mspanel";
+  p.innerHTML='<label>Microsoft application ID<input data-msid placeholder="00000000-0000-0000-0000-000000000000" value="'+esc(xget("msClientId",""))+'"></label>'+
+    '<details><summary>How do I get one? (once, free, 3 minutes)</summary><ol class="v10muted small"><li>Open <b>entra.microsoft.com</b> and sign in with your Outlook account.</li><li>App registrations › New registration. Name: HrOS. Who can use it: <b>Personal Microsoft accounts only</b> (or any). Register.</li><li>Authentication › Allow public client flows: <b>Yes</b> › Save.</li><li>Copy the <b>Application (client) ID</b> into the box above.</li></ol></details>'+
+    '<div class="row"><button class="pri" data-ms>Sign in with Microsoft</button></div><div data-msout></div>';
+  card0.querySelector(".row").before(p);
+  var out=p.querySelector("[data-msout]"),stop=false;
+  p.querySelector("[data-ms]").onclick=function(){
+    var b=this,id=p.querySelector("[data-msid]").value.trim();xset("msClientId",id);
+    busyBtn(b,mailApi("POST","/api/mail/ms/start",{client:id,email:f.email.value.trim(),name:f.name.value.trim()})).then(function(j){
+      out.innerHTML='<div class="mscode"><div class="v10muted">Go to <b>'+esc(j.url)+'</b> and type this code:</div><b>'+esc(j.code)+'</b><div class="row">'+btn("Open the page",'data-open',true)+btn("Copy code",'data-cp')+'</div><div class="v10muted small" data-st>Waiting for you to sign in…</div></div>';
+      out.querySelector("[data-open]").onclick=function(){fetch("/api/os/web/open",{method:"POST",headers:{"X-HrOS":"1","Content-Type":"application/x-www-form-urlencoded"},body:"url="+encodeURIComponent(j.url)}).then(function(r){return r.json()}).then(function(k){if(!k||!k.ok)C.open("search",{url:j.url})}).catch(function(){C.open("search",{url:j.url})})};
+      out.querySelector("[data-cp]").onclick=function(){try{navigator.clipboard.writeText(j.code);say("Code copied")}catch(e){}};
+      var every=Math.max(3,+j.interval||5)*1000,tries=0;
+      (function poll(){if(stop||!p.isConnected)return;if(++tries>180){out.querySelector("[data-st]").textContent="The code expired. Press Sign in with Microsoft again.";return}
+        api("POST","/api/mail/ms/poll",{}).then(function(r){if(!p.isConnected)return;if(r&&r.ok&&r.pending){setTimeout(poll,every);return}if(r&&r.ok){stop=true;done();return}out.querySelector("[data-st]").textContent=(r&&r.error)||"That didn't work"})})();
+    });
+  };
+}
 /* ----- the Mail app ----- */
 var mailNew=0;
 function buildMail(body,ctx){
@@ -26912,8 +27032,8 @@ function buildMail(body,ctx){
     var f={};body.querySelectorAll("[data-k]").forEach(function(i){f[i.getAttribute("data-k")]=i});
     if(pre.sec)f.sec.value=pre.sec;
     function preset(id){var p=MAIL_PRESETS.filter(function(x){return x[0]===id})[0];if(!p)return;body.querySelectorAll("[data-p]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===id)});if(p[2]){f.imap.value=p[2];f.imapPort.value=p[3];f.smtp.value=p[4];f.smtpPort.value=p[5];f.sec.value=p[6]}else body.querySelector("details").open=true;body.querySelector(".tip").textContent=p[7]}
-    body.querySelector(".presets").onclick=function(e){var b=e.target.closest("[data-p]");if(b)preset(b.getAttribute("data-p"))};
-    f.email.onchange=function(){var d=(f.email.value.split("@")[1]||"").toLowerCase();if(!f.imap.value){if(/gmail|googlemail/.test(d))preset("gmail");else if(/icloud|me\.com|mac\.com/.test(d))preset("icloud");else if(/yahoo/.test(d))preset("yahoo");else if(/outlook|hotmail|live\.com|msn/.test(d))preset("outlook")}};
+    body.querySelector(".presets").onclick=function(e){var b=e.target.closest("[data-p]");if(!b)return;preset(b.getAttribute("data-p"));msPanel(body,f,b.getAttribute("data-p")==="outlook",function(){xset("myName",f.name.value);say("Signed in ✓");start()})};
+    f.email.onchange=function(){var d=(f.email.value.split("@")[1]||"").toLowerCase();if(!f.imap.value){if(/gmail|googlemail/.test(d))preset("gmail");else if(/icloud|me\.com|mac\.com/.test(d))preset("icloud");else if(/yahoo/.test(d))preset("yahoo");else if(/outlook|hotmail|live\.com|msn/.test(d)){preset("outlook");msPanel(body,f,true,function(){xset("myName",f.name.value);say("Signed in ✓");start()})}}};
     var cb=body.querySelector("[data-cancel]");if(cb)cb.onclick=function(){main()};
     body.querySelector("[data-go]").onclick=function(){
       var b=this,form={};Object.keys(f).forEach(function(k){form[k]=f[k].value});
@@ -27808,10 +27928,12 @@ function openDefault(it){
   return true;
 }
 function openWithMenu(it,x,y){
+  if(it.path&&OSM&&!it._lx){feats().then(function(fs){if(fs.indexOf("appopen")<0)return {};return api("GET","/api/os/apps/handlers?path="+encodeURIComponent(it.path))}).then(function(j){it._lx=(j&&j.ok&&j.apps)||[];openWithMenu(it,x,y)});return}
   var e=ext(it.name),hs=handlersForExt(e,!!MIMES[e]&&e!=="svg"),cur=defMap()[e];
   var items=[{header:"Open "+it.name+" with"}];
   hs.forEach(function(h){items.push({label:h.name,hint:cur===h.app+"/"+h.id?"default":"",run:function(){openWithHandler(it,h).catch(function(z){say(z.message)})}})});
-  if(!hs.length)items.push({label:"No HrOS app opens ."+e+" files",disabled:true,run:function(){}});
+  if(it._lx&&it._lx.length){if(hs.length)items.push("-");items.push({header:"Linux apps"});it._lx.forEach(function(a){items.push({label:a.name,hint:a.exact?"":"may work",run:function(){api("POST","/api/os/apps/open",{id:a.id,path:it.path}).then(okOr).then(function(){say("Opening in "+a.name+"…")}).catch(function(z){say(z.message)})}})})}
+  else if(!hs.length)items.push({label:"No HrOS app opens ."+e+" files"+(OSM?" — install one from the App Store":""),disabled:true,run:function(){}});
   if(hs.length>1&&e){items.push("-");items.push({header:"Always open ."+e+" files with"});hs.forEach(function(h){items.push({label:h.name,hint:cur===h.app+"/"+h.id?"✓":"",run:function(){var m=defMap();m[e]=h.app+"/"+h.id;defSave(m);say("."+e+" files now open in "+h.name)}})})}
   HUB.ui.menu(x,y,items);
 }
@@ -29318,7 +29440,7 @@ function bootE2(){
   window.addEventListener("hros-alarms",function(){setTimeout(wakeSync,500)});
 }
 
-/* =================== HrOS 17.14.0: Lite graphics (fast on slow / software-drawn screens) =================== */
+/* =================== HrOS 17.15.0: Lite graphics (fast on slow / software-drawn screens) =================== */
 var LITE_WHY="";
 function softwareGpu(){
   try{
@@ -29371,7 +29493,7 @@ function expSmallerPicture(u8,type){
 function expPack(name,type,u8,opt){
   opt=opt||{};type=type||mimeOf(name);
   return (opt.pictures===false?Promise.resolve(null):expSmallerPicture(u8,type)).then(function(w){
-    var body=w||u8,hd={v:1,name:name,type:w?"image/webp":type,size:body.length,orig:u8.length,alg:"store",webp:!!w};
+    var body=w||u8,hd={v:1,name:name,type:w?"image/webp":type,size:body.length,orig:u8.length,alg:"store",webp:!!w,folder:!!opt.folder};
     return (body.length>64?deflateRaw(body):Promise.resolve(null)).then(function(z){
       if(z&&z.length<body.length*0.98){hd.alg="deflate-raw";body=z}
       var hj=new TextEncoder().encode(JSON.stringify(hd)),len=new Uint8Array(4);new DataView(len.buffer).setUint32(0,hj.length,true);
@@ -29398,6 +29520,7 @@ function expFmt(n){return fmtSize(n)}
 /* open an .exp from anywhere: expand in memory, show it in the right app */
 function expOpen(it){
   return expItemBytes(it).then(expUnpack).then(function(x){
+    if(x.header.folder){C.open("expview",{zip:x.bytes,name:x.header.name,src:{path:it.path,vfs:it.vfs}});return}
     var rec={name:x.name,type:x.type,blob:x.blob,fromExp:it.name};
     var _k=kindOf(x.name,x.type);
     if(_k==="other"&&!/^text\//.test(x.type)){
@@ -29451,6 +29574,7 @@ function expWrapVfs(){
   var H=window.HrOS&&window.HrOS.files;
   if(H&&H.register)H.register({app:"files",id:"exp",name:"Expand and open",exts:["exp"],binaryOK:true,priority:100,open:function(path){
     expUnpack(vfsBytes(EXP_ORIG.read.call(V,path))).then(function(x){
+      if(x.header.folder){C.open("expview",{zip:x.bytes,name:x.header.name,src:{vfs:path}});return}
       var vp=path.replace(/\.exp$/i,"");if(EXP_ORIG.exists.call(V,vp))vp=vp.replace(/(\.[^.\/]+)?$/," (opened)$1");
       EXPV[vp]={src:path,content:bytesToVfs(x.name,x.bytes)};
       try{H.open(vp)}catch(e){delete EXPV[vp];return expOpen({name:x.name,vfs:path})}
@@ -29463,7 +29587,9 @@ function expVfsMenu(){
     var row=e.target.closest&&e.target.closest(".hfx .hfx-row[data-path]");if(!row)return;
     var p=row.dataset.path,V=window.HrOSVirtualFS;
     setTimeout(function(){
-      var m=document.querySelector(".hfx .hfx-menu");if(!m||m.querySelector("[data-exp]")||!V.isFile(p))return;
+      var m=document.querySelector(".hfx .hfx-menu");if(!m||m.querySelector("[data-exp]"))return;
+      if(V.isDir(p)){var b0=document.createElement("button");b0.type="button";b0.textContent="Save folder as .exp";b0.setAttribute("data-exp","");b0.onclick=function(ev){ev.stopPropagation();m.remove();var nm0=p.split("/").pop();collectVfs(p).then(function(fl){return expPackFolder(nm0,fl)}).then(function(pk){return pk.blob.arrayBuffer().then(function(a){V.write(p+".exp",bytesToVfs(p+".exp",new Uint8Array(a)));say(expSaid(nm0,pk)+" — the folder is still there; delete it to free the space")})}).catch(function(x){say(x.message)})};m.insertBefore(b0,m.querySelector(".hfx-minfo"));return}
+      if(!V.isFile(p))return;
       function add(label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("data-exp","");b.onclick=function(ev){ev.stopPropagation();m.remove();fn()};m.insertBefore(b,m.querySelector(".hfx-minfo"))}
       var nm=p.split("/").pop();
       if(/\.exp$/i.test(p))add("Expand a normal copy",function(){expUnpack(vfsBytes(V.read(p))).then(function(x){return expExpandCopy({vfs:p,name:nm},x)}).catch(function(x){say(x.message)})});
@@ -29484,6 +29610,302 @@ function bootExp(){
   window.HrExp={pack:expPack,unpack:expUnpack,open:expOpen,make:expMake,libToggle:expLibToggle,said:expSaid,
     markSave:function(p){EXP_SAVE[p]=1},
     packBlob:function(name,blob){return blob.arrayBuffer().then(function(a){var u=new Uint8Array(a);return expPack(name,blob.type,u).then(function(p){p.before=u.length;return p})})}};
+}
+
+/* =================== HrOS 17.15: USB backup, snipping tool, folder .exp, several screens, App Store =================== */
+function fsApi(op,f){f=Object.assign({op:op},f);return api("POST","/api/fs/op",f).then(okOr)}
+function fsList(p,hidden){return api("GET","/api/fs/list?path="+encodeURIComponent(p)+(hidden?"&hidden=1":"")).then(function(j){if(!j||!j.ok)throw Error((j&&j.error)||"Can't open "+p);return j})}
+function fsWrite(p,blob,over){return fetch("/api/fs/write?path="+encodeURIComponent(p)+(over?"&overwrite=1":""),{method:"POST",headers:{"X-HrOS":"1"},body:blob}).then(function(r){return r.json()}).then(okOr)}
+function stamp15(){var d=new Date(),p=function(n){return (n<10?"0":"")+n};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+"."+p(d.getMinutes())}
+
+/* ----- backup to a USB stick (settings + Files app + your home folders) ----- */
+var HOME_DIRS=["Desktop","Documents","Downloads","Music","Pictures","Videos"];
+function usbMount(d){if(d.mount)return Promise.resolve(d.mount);return api("POST","/api/os/drive",{action:"mount",dev:d.path}).then(function(j){if(!j||!j.ok)throw Error((j&&j.error)||"Couldn't open the USB stick");return j.mountpoint})}
+function usbBackup(d,out){
+  var root,dest;
+  function line(t){out.textContent+=t+"\n";out.scrollTop=out.scrollHeight}
+  out.hidden=false;out.textContent="";
+  return usbMount(d).then(function(m){root=m;dest=m+"/HrOS Backup/"+stamp15();line("Saving to "+d.label+" › HrOS Backup › "+stamp15());
+    return fsApi("mkdir",{path:m+"/HrOS Backup"}).catch(function(){}).then(function(){return fsApi("mkdir",{path:dest})});
+  }).then(function(){line("• Settings, notes and the Files app…");return makeBackup()}).then(function(blob){return fsWrite(dest+"/"+backupName(),blob)}).then(function(){
+    return HOME_DIRS.reduce(function(p,dn){return p.then(function(){
+      return fsList("~/"+dn).then(function(j){if(!j.items.length){line("• "+dn+": empty");return}line("• "+dn+" ("+j.items.length+" items)…");return fsApi("copy",{path:"~/"+dn,to:dest+"/"+dn})}).catch(function(e){line("  "+dn+": "+e.message)});
+    })},Promise.resolve());
+  }).then(function(){line("✓ Done. You can unplug it after pressing ⏏ in This Computer.");return dest});
+}
+function usbBackups(d){return usbMount(d).then(function(m){return fsList(m+"/HrOS Backup").then(function(j){return j.items.filter(function(x){return x.dir}).map(function(x){return {name:x.name,path:m+"/HrOS Backup/"+x.name}}).sort(function(a,b){return b.name.localeCompare(a.name)})},function(){return []})})}
+function usbRestore(b,out){
+  function line(t){out.textContent+=t+"\n";out.scrollTop=out.scrollHeight}
+  out.hidden=false;out.textContent="";
+  return fsList(b.path).then(function(j){
+    var bk=j.items.filter(function(x){return !x.dir&&/\.hrosbackup$/i.test(x.name)})[0],dirs=j.items.filter(function(x){return x.dir&&HOME_DIRS.indexOf(x.name)>=0});
+    return dirs.reduce(function(p,dd){return p.then(function(){
+      line("• "+dd.name+"…");
+      return fsApi("mkdir",{path:"~/"+dd.name}).catch(function(){}).then(function(){return fsList(b.path+"/"+dd.name,true)}).then(function(k){
+        return k.items.reduce(function(q,it){return q.then(function(){return fsApi("copy",{path:b.path+"/"+dd.name+"/"+it.name,to:"~/"+dd.name+"/"+it.name}).catch(function(e){line("  "+it.name+": "+e.message)})})},Promise.resolve());
+      });
+    })},Promise.resolve()).then(function(){
+      if(!bk){line("✓ Files are back.");return 0}
+      line("• Settings, notes and the Files app…");
+      return fetch(realUrl(b.path+"/"+bk.name)).then(function(r){return r.text()}).then(restoreBackup).then(function(n){line("✓ Done ("+n+" files in the Files app). Restarting…");setTimeout(function(){location.reload()},1800);return n});
+    });
+  });
+}
+var _backupPage=PAGES.backup;
+PAGES.backup=function(main){
+  _backupPage(main);
+  if(!OSM)return;
+  var c=card(main,"USB stick",'<div class="v10muted">Saves your settings, notes, the Files app and your Desktop, Documents, Downloads, Music, Pictures and Videos onto a USB stick. After reinstalling HrOS, plug it in and restore.</div><div data-usb class="v10muted">Looking for USB sticks…</div><pre class="v10log" data-ulog hidden></pre>');
+  var box=c.querySelector("[data-usb]"),out=c.querySelector("[data-ulog]");
+  function draw(){driveList().then(function(ds){
+    if(!c.isConnected)return;
+    if(!ds.length){box.innerHTML='Plug in a USB stick. '+btn("Look again",'data-ua');box.querySelector("[data-ua]").onclick=draw;return}
+    box.innerHTML=ds.map(function(d,i){return '<div class="v10row"><span>💾 '+esc(d.label)+'<small>'+esc(d.size)+'</small></span>'+btn("Back up now",'data-ub="'+i+'"',true)+' '+btn("Restore…",'data-ur="'+i+'"')+'</div>'}).join("");
+    box.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+      if(b.hasAttribute("data-ub")){busyBtn(b,usbBackup(ds[+b.getAttribute("data-ub")],out)).then(function(){say("Backup saved on the USB stick ✓")}).catch(function(x){say(x.message);out.textContent+="✗ "+x.message+"\n"})}
+      if(b.hasAttribute("data-ur")){var d=ds[+b.getAttribute("data-ur")];busyBtn(b,usbBackups(d)).then(function(list){
+        if(!list.length){say("No HrOS backups on this stick");return}
+        HUB.ui.menu(b.getBoundingClientRect().left,b.getBoundingClientRect().bottom+4,[{header:"Restore which backup?"}].concat(list.slice(0,12).map(function(x){return {label:x.name,run:function(){HUB.ui.confirm("Restore the backup from "+x.name+"?","Your files from the stick are copied back into your home folder (files with the same name are replaced), and HrOS's settings and Files app are replaced by the backup.","Restore").then(function(ok){if(ok)usbRestore(x,out).catch(function(z){say(z.message)})})}}})));
+      }).catch(function(x){say(x.message)})}
+    };
+  })}
+  draw();
+};
+
+/* ----- Snipping tool: pick an area (or the whole screen), then mark it up ----- */
+var SNIP_BUSY=false;
+function snipCaptureFull(){
+  // the real screen through the backend (Linux apps too); otherwise the browser's screen share
+  return feats().then(function(fs){
+    if(fs.indexOf("snip")>=0)return fetch("/api/os/screenshot?t="+Date.now()).then(function(r){if(!r.ok||!/image\/png/.test(r.headers.get("content-type")||""))return r.json().then(function(j){throw Error(j.error||"Couldn't take the screenshot")});return r.blob()});
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)throw Error("Screenshots work when HrOS is the operating system or in the HrOS app");
+    return navigator.mediaDevices.getDisplayMedia({video:true,audio:false,preferCurrentTab:true,selfBrowserSurface:"include"}).then(function(stream){
+      var v=document.createElement("video");v.srcObject=stream;v.muted=true;
+      return v.play().then(function(){return new Promise(function(r){setTimeout(r,250)})}).then(function(){
+        var c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);stream.getTracks().forEach(function(t){t.stop()});
+        return new Promise(function(r){c.toBlob(r,"image/png")});
+      });
+    });
+  });
+}
+function cropBlob(blob,r){
+  return createImageBitmap(blob).then(function(bm){
+    var sx=bm.width/innerWidth,c=document.createElement("canvas");
+    if(!r){c.width=bm.width;c.height=bm.height;c.getContext("2d").drawImage(bm,0,0)}
+    else{c.width=Math.max(1,Math.round(r.w*sx));c.height=Math.max(1,Math.round(r.h*sx));c.getContext("2d").drawImage(bm,Math.round(r.x*sx),Math.round(r.y*sx),c.width,c.height,0,0,c.width,c.height)}
+    return c;
+  });
+}
+function snipStart(mode){
+  if(SNIP_BUSY)return;SNIP_BUSY=true;
+  // take the whole screen first (so menus and the overlay aren't in it), then let the person pick the area on a frozen copy
+  var hide=document.createElement("style");hide.textContent="#hrSnip{display:none}";
+  snipCaptureFull().then(function(blob){
+    if(mode==="full")return cropBlob(blob,null);
+    return new Promise(function(res){
+      var url=URL.createObjectURL(blob),o=document.createElement("div");o.id="hrSnip";o.className="no-tr";
+      o.innerHTML='<img src="'+url+'" alt=""><div class="dim"></div><div class="sel" hidden></div><div class="bar"><b>Drag to pick an area</b><button data-full>Whole screen</button><button data-x>Cancel</button></div>';
+      document.body.appendChild(o);
+      var sel=o.querySelector(".sel"),st=null,rect=null;
+      function done(r){o.remove();URL.revokeObjectURL(url);document.removeEventListener("keydown",key,true);res(r===false?null:cropBlob(blob,r))}
+      function key(e){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();done(false)}else if(e.key==="Enter"){e.preventDefault();done(rect)}}
+      document.addEventListener("keydown",key,true);
+      o.querySelector("[data-full]").onclick=function(){done(null)};o.querySelector("[data-x]").onclick=function(){done(false)};
+      o.addEventListener("pointerdown",function(e){if(e.target.closest(".bar"))return;st={x:e.clientX,y:e.clientY};sel.hidden=false;o.setPointerCapture(e.pointerId)});
+      o.addEventListener("pointermove",function(e){if(!st)return;var x=Math.min(st.x,e.clientX),y=Math.min(st.y,e.clientY),w=Math.abs(e.clientX-st.x),h=Math.abs(e.clientY-st.y);rect={x:x,y:y,w:w,h:h};sel.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px"});
+      o.addEventListener("pointerup",function(){if(!st)return;st=null;if(rect&&rect.w>4&&rect.h>4)done(rect)});
+    });
+  }).then(function(canvas){SNIP_BUSY=false;if(canvas)C.open("snip",{canvas:canvas})}).catch(function(e){SNIP_BUSY=false;say(e.message||"Screenshot cancelled")});
+}
+function buildSnip(body,ctx){
+  body.classList.add("v10app","hrsnip");
+  var src=ctx.opt&&ctx.opt.canvas;
+  body.innerHTML='<div class="v10tb"><button data-new class="pri">✂ New snip</button><span class="sp"></span>'+
+    '<span class="tools"><button data-t="pen" class="on" title="Pen">✎</button><button data-t="hi" title="Highlighter">▬</button><button data-t="box" title="Box">▢</button><button data-t="arrow" title="Arrow">➜</button><button data-t="text" title="Text">T</button><button data-t="blur" title="Hide (pixelate)">▦</button></span>'+
+    '<span class="cols">'+["#e03131","#f59f00","#2f9e44","#1c7ed6","#000000","#ffffff"].map(function(c,i){return '<button data-c="'+c+'" style="background:'+c+'"'+(i===0?' class="on"':'')+'></button>'}).join("")+'</span>'+
+    '<button data-undo title="Undo (Ctrl+Z)">↶</button><span class="sp"></span><button data-copy>Copy</button><button data-save class="pri">Save</button><button data-exp>Save .exp</button></div><div class="stage"><canvas></canvas></div>';
+  var cv=body.querySelector("canvas"),g=cv.getContext("2d"),tool="pen",col="#e03131",hist=[],drawing=null;
+  if(!src){body.querySelector(".stage").innerHTML='<div class="v10empty"><h3>Snipping tool</h3><p>Press ✂ New snip, or Print Screen anywhere. Shift+Print Screen takes the whole screen.</p></div>'}
+  else{cv.width=src.width;cv.height=src.height;g.drawImage(src,0,0)}
+  function snap(){hist.push(g.getImageData(0,0,cv.width,cv.height));if(hist.length>30)hist.shift()}
+  function pt(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+  function lw(){return Math.max(2,cv.width/400)}
+  function arrow(a,b){var an=Math.atan2(b.y-a.y,b.x-a.x),h=lw()*5;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();g.beginPath();g.moveTo(b.x,b.y);g.lineTo(b.x-h*Math.cos(an-.45),b.y-h*Math.sin(an-.45));g.lineTo(b.x-h*Math.cos(an+.45),b.y-h*Math.sin(an+.45));g.closePath();g.fill()}
+  function pixelate(a,b){var x=Math.round(Math.min(a.x,b.x)),y=Math.round(Math.min(a.y,b.y)),w=Math.round(Math.abs(b.x-a.x)),h=Math.round(Math.abs(b.y-a.y));if(w<2||h<2)return;var s=Math.max(6,Math.round(cv.width/120)),t=document.createElement("canvas");t.width=Math.max(1,Math.ceil(w/s));t.height=Math.max(1,Math.ceil(h/s));var tg=t.getContext("2d");tg.drawImage(cv,x,y,w,h,0,0,t.width,t.height);g.imageSmoothingEnabled=false;g.drawImage(t,0,0,t.width,t.height,x,y,w,h);g.imageSmoothingEnabled=true}
+  body.querySelector(".tools").onclick=function(e){var b=e.target.closest("[data-t]");if(!b)return;tool=b.getAttribute("data-t");body.querySelectorAll("[data-t]").forEach(function(x){x.classList.toggle("on",x===b)})};
+  body.querySelector(".cols").onclick=function(e){var b=e.target.closest("[data-c]");if(!b)return;col=b.getAttribute("data-c");body.querySelectorAll("[data-c]").forEach(function(x){x.classList.toggle("on",x===b)})};
+  cv.addEventListener("pointerdown",function(e){
+    if(!src)return;var p=pt(e);snap();
+    if(tool==="text"){prompt2("Text").then(function(v){if(!v){hist.pop();return}g.fillStyle=col;g.font="600 "+Math.round(lw()*9)+"px system-ui,sans-serif";g.fillText(v,p.x,p.y)});return}
+    drawing={a:p,last:p,base:g.getImageData(0,0,cv.width,cv.height)};cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!drawing)return;var p=pt(e);g.strokeStyle=col;g.fillStyle=col;g.lineCap="round";g.lineJoin="round";
+    if(tool==="pen"||tool==="hi"){g.globalAlpha=tool==="hi"?.35:1;g.lineWidth=tool==="hi"?lw()*6:lw();g.beginPath();g.moveTo(drawing.last.x,drawing.last.y);g.lineTo(p.x,p.y);g.stroke();g.globalAlpha=1;drawing.last=p;return}
+    g.putImageData(drawing.base,0,0);g.lineWidth=lw();
+    if(tool==="box")g.strokeRect(drawing.a.x,drawing.a.y,p.x-drawing.a.x,p.y-drawing.a.y);
+    else if(tool==="arrow")arrow(drawing.a,p);
+    else if(tool==="blur"){g.setLineDash([6,4]);g.strokeStyle="#888";g.strokeRect(drawing.a.x,drawing.a.y,p.x-drawing.a.x,p.y-drawing.a.y);g.setLineDash([])}
+    drawing.last=p;
+  });
+  cv.addEventListener("pointerup",function(){if(!drawing)return;if(tool==="blur"){g.putImageData(drawing.base,0,0);pixelate(drawing.a,drawing.last)}drawing=null});
+  function undo(){if(hist.length)g.putImageData(hist.pop(),0,0)}
+  body.querySelector("[data-undo]").onclick=undo;
+  body.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();undo()}});
+  function blob(){return new Promise(function(r){cv.toBlob(r,"image/png")})}
+  var nm="Screenshot "+stamp15()+".png";
+  function saveTo(b,name){
+    var both=[window.HrFiles.save(name,b,"Snipping tool")];
+    if(OSM)both.push(fsApi("mkdir",{path:"~/Pictures/Screenshots"}).catch(function(){}).then(function(){return fsWrite("~/Pictures/Screenshots/"+name,b)}).catch(function(){}));
+    return Promise.all(both);
+  }
+  body.querySelector("[data-save]").onclick=function(){if(!src)return;var x=this;busyBtn(x,blob().then(function(b){return saveTo(b,nm)})).then(function(){say("Saved "+nm+(OSM?" (Files and Pictures › Screenshots)":" in Files"))})};
+  body.querySelector("[data-exp]").onclick=function(){if(!src)return;var x=this;busyBtn(x,blob().then(function(b){return HrExp.packBlob(nm,b)}).then(function(pk){return saveTo(pk.blob,nm+".exp").then(function(){say("Saved "+HrExp.said(nm,pk))})}))};
+  body.querySelector("[data-copy]").onclick=function(){if(!src)return;blob().then(function(b){return navigator.clipboard.write([new ClipboardItem({"image/png":b})])}).then(function(){say("Copied — paste it anywhere")}).catch(function(){say("Couldn't copy the picture")})};
+  body.querySelector("[data-new]").onclick=function(){try{ctx.close&&ctx.close()}catch(e){}setTimeout(function(){snipStart("area")},150)};
+  return {};
+}
+
+/* ----- folders as .exp (one small file; opening it lists what's inside, and only what you open expands) ----- */
+function collectReal(path,rel,out){return fsList(path,true).then(function(j){return j.items.reduce(function(pr,it){return pr.then(function(){var cp=path+"/"+it.name,cr=rel+"/"+it.name;if(it.dir){out.push({name:cr+"/",dir:true,data:new Uint8Array(0)});return collectReal(cp,cr,out)}return fetch(realUrl(cp)).then(function(r){return r.arrayBuffer()}).then(function(b){out.push({name:cr,data:new Uint8Array(b)})})})},Promise.resolve())})}
+function collectVfs(path){var V=window.HrOSVirtualFS,base=path.replace(/\/[^\/]+\/?$/,""),files=[];V.list(path).forEach(function(x){var rel=x.path.slice(base.length+1);if(x.type==="dir")files.push({name:rel+"/",dir:true,data:new Uint8Array(0)});else files.push({name:rel,data:vfsBytes(V.read(x.path))})});return Promise.resolve(files)}
+function expPackFolder(name,files){
+  return makeZip(files).then(function(z){return z.arrayBuffer()}).then(function(a){var u=new Uint8Array(a),before=files.reduce(function(s,f){return s+(f.data?f.data.length:0)},0);return expPack(name,"application/zip",u,{pictures:false,folder:true}).then(function(p){p.before=before;return p})});
+}
+function buildExpView(body,ctx){
+  body.classList.add("v10app");
+  var o=ctx.opt||{},entries=[];
+  body.innerHTML='<div class="v10tb"><b data-t></b><span class="sp"></span><button data-all class="pri">Expand all here</button></div><div class="v10files" data-l><div class="v10muted">Opening…</div></div>';
+  var L=body.querySelector("[data-l]");body.querySelector("[data-t]").textContent="📦 "+(o.name||"Folder")+" — only what you open expands";
+  readZip(o.zip).forEach(function(e){if(!e.dir)entries.push(e)});
+  L.innerHTML='<div class="hdr"><span>Name</span><span>Size</span><span></span></div>'+entries.map(function(e,i){return '<button class="it" data-i="'+i+'"><span>📄 '+esc(e.name)+'</span><span>'+fmtSize(e.size)+'</span><span></span></button>'}).join("");
+  L.ondblclick=L.onclick=function(ev){var b=ev.target.closest("[data-i]");if(!b||(ev.type==="click"&&ev.detail<2&&!ev.ctrlKey))return;var e=entries[+b.getAttribute("data-i")];var n=e.name.split("/").pop();e.data().then(function(u){openItem({name:n,type:mimeOf(n),blob:new Blob([u],{type:mimeOf(n)})})}).catch(function(x){say(x.message)})};
+  body.querySelector("[data-all]").onclick=function(){var b=this,src=o.src||{};
+    var job;
+    if(src.path){var dest=src.path.replace(/\.exp$/i,"");job=fsApi("mkdir",{path:dest}).catch(function(){}).then(function(){return entries.reduce(function(p,e){return p.then(function(){var t=dest+"/"+e.name.replace(/^[^\/]+\//,"").replace(/\.\.(\/|$)/g,""),par=t.replace(/\/[^\/]+$/,""),segs=par.slice(dest.length+1).split("/").filter(Boolean),acc=dest;return segs.reduce(function(q,sg){return q.then(function(){acc+="/"+sg;return fsApi("mkdir",{path:acc}).catch(function(){})})},Promise.resolve()).then(function(){return e.data()}).then(function(u){return fsWrite(t,new Blob([u]),true)})})},Promise.resolve())}).then(function(){return dest})}
+    else if(src.vfs){var V=window.HrOSVirtualFS,d2=src.vfs.replace(/\.exp$/i,"");if(V.exists(d2))d2+=" (expanded)";job=entries.reduce(function(p,e){return p.then(function(){var t=d2+"/"+e.name.replace(/^[^\/]+\//,""),dir=t.replace(/\/[^\/]+$/,"");if(!V.exists(dir))V.mkdir(dir);return e.data().then(function(u){V.write(t,bytesToVfs(e.name,u))})})},Promise.resolve()).then(function(){return d2})}
+    else job=entries.reduce(function(p,e){return p.then(function(){return e.data().then(function(u){var n=e.name.split("/").pop();return window.HrFiles.save(n,new Blob([u],{type:mimeOf(n)}),"From "+o.name)})})},Promise.resolve()).then(function(){return "Files"});
+    busyBtn(b,job).then(function(d){say("Expanded into "+String(d).split("/").pop())}).catch(function(x){say(x.message)});
+  };
+  return {};
+}
+
+/* ----- several screens ----- */
+var _displayPage2=PAGES.display;
+PAGES.display=function(main){
+  _displayPage2(main);
+  if(!OSM)return;
+  var c=card(main,"Several screens",'<div data-scr class="v10muted">Looking for screens…</div>');
+  feats().then(function(fs){
+    var el=c.querySelector("[data-scr]");
+    if(fs.indexOf("screens2")<0){el.outerHTML=soonNote("Several screens");return}
+    Promise.all([api("GET","/api/os/display"),api("GET","/api/os/screens/mirror")]).then(function(x){
+      var j=x[0],mi=x[1]||{};
+      if(!j||!j.ok){el.textContent=(j&&j.error)||"Couldn't read the screens";return}
+      var outs=(Array.isArray(j.outputs)?j.outputs:[]);
+      if(outs.length<2){el.innerHTML='Only one screen is plugged in. Plug in a second screen (HDMI, USB-C) and come back here.';return}
+      function size(o){var m=(o.modes||[]).filter(function(x){return x.current})[0]||{width:1920,height:1080};var sc=o.scale||1;return {w:Math.round(m.width/sc),h:Math.round(m.height/sc)}}
+      var mainO=outs.filter(function(o){return o.enabled!==false})[0]||outs[0];
+      var mir=mi.mirror&&mi.mirror.to;
+      el.innerHTML='<div class="v10muted">HrOS and its windows stay on the main screen. Linux apps (and ⚡ Full speed apps) can be dragged onto the others.</div>'+outs.filter(function(o){return o!==mainO}).map(function(o){
+        var now=o.enabled===false?"off":mir===o.name?"mirror":(o.position&&o.position.x<0)||(o.position&&mainO.position&&o.position.x+size(o).w<=mainO.position.x&&mainO.position.x>0)?"left":(o.position&&mainO.position&&o.position.y+size(o).h<=mainO.position.y&&mainO.position.y>0)?"above":(o.position&&o.position.y>=size(mainO).h)?"below":"right";
+        return '<div class="v10row"><span>🖥 '+esc(o.description||o.name)+'<small>'+esc(o.name)+'</small></span><select data-o="'+esc(o.name)+'">'+[["right","Extend to the right"],["left","Extend to the left"],["above","Extend above"],["below","Extend below"],["mirror","Show the same as the main screen"+(mi.hasTool===false?" (not available)":"")],["off","Don't use"]].map(function(p){return '<option value="'+p[0]+'"'+(p[0]===now?" selected":"")+'>'+p[1]+'</option>'}).join("")+'</select></div>'}).join("");
+      el.querySelectorAll("[data-o]").forEach(function(s){s.onchange=function(){
+        var o=outs.filter(function(x){return x.name===s.getAttribute("data-o")})[0],v=s.value,a=size(mainO),b=size(o),steps=[];
+        if(mir&&v!=="mirror")steps.push(function(){return api("POST","/api/os/screens/mirror",{})});
+        if(v==="off")steps.push(function(){return api("POST","/api/os/screens/layout",{output:o.name,on:"0"})});
+        else{
+          var pm={x:0,y:0},po={x:a.w,y:0};
+          if(v==="left"){po={x:0,y:0};pm={x:b.w,y:0}}else if(v==="above"){po={x:0,y:0};pm={x:0,y:b.h}}else if(v==="below"){po={x:0,y:a.h}}else if(v==="mirror"){po={x:a.w,y:0}}
+          steps.push(function(){return api("POST","/api/os/screens/layout",{output:o.name,on:"1",x:po.x,y:po.y})});
+          steps.push(function(){return api("POST","/api/os/screens/layout",{output:mainO.name,on:"1",x:pm.x,y:pm.y})});
+          if(v==="mirror")steps.push(function(){return api("POST","/api/os/screens/mirror",{from:mainO.name,to:o.name})});
+        }
+        steps.reduce(function(p,f){return p.then(function(r){if(r&&r.ok===false)throw Error(r.error);return f()})},Promise.resolve()).then(function(r){if(r&&r.ok===false)throw Error(r.error);say("Screens arranged");mir=v==="mirror"?o.name:null}).catch(function(e){say(e.message)});
+      }});
+    });
+  });
+};
+
+/* ----- App Store: Linux apps from Flathub with pictures, categories and one-click install ----- */
+var FH="https://flathub.org/api/v2";
+var STORE_CATS=[["popular","⭐ Popular"],["Game","🎮 Games"],["Office","📄 Office"],["Graphics","🎨 Graphics"],["AudioVideo","🎵 Music & video"],["Education","🎓 Education"],["Development","💻 Coding"],["Network","🌐 Internet"],["Utility","🧰 Tools"],["Science","🔬 Science"]];
+function webJson(url,post){
+  var f={url:url,method:post?"POST":"GET",follow:"1",ua:"browser"};if(post){f.body=JSON.stringify(post);f.ctype="application/json"}
+  return api("POST","/api/net/curl",f).then(function(j){if(!j||!j.ok)throw Error((j&&j.error)||"Couldn't reach Flathub");if(j.status>=400)throw Error("Flathub answered "+j.status);var b=unb64(j.body);return JSON.parse(new TextDecoder().decode(b))});
+}
+function fhHits(j){var a=(j&&(j.hits||j.results||j.apps))||(Array.isArray(j)?j:[]);return a.map(function(x){return {id:x.app_id||x.id||x.flatpakAppId||"",name:x.name||x.app_id||"",sum:x.summary||x.description||"",icon:x.icon||x.iconDesktopUrl||""}}).filter(function(x){return /\./.test(x.id)})}
+function buildStore(body,ctx){
+  body.classList.add("v10app","hrstore");
+  if(!OSM){body.innerHTML='<div class="v10empty">'+AIC.linux+'<h3>App Store</h3><p>When HrOS is the operating system (from the ISO), the App Store installs real Linux apps from Flathub: games, office, photo editors and more.</p></div>';return {}}
+  body.innerHTML='<div class="v10tb"><input data-q placeholder="Search apps" style="flex:1;max-width:340px"><button data-s class="pri">Search</button><span class="sp"></span><button data-mine>My apps</button></div><div class="v10split"><nav class="side">'+STORE_CATS.map(function(c,i){return '<button data-cat="'+c[0]+'"'+(i===0?' class="on"':'')+'>'+c[1]+'</button>'}).join("")+'</nav><div class="main" data-m></div></div><pre class="v10log" data-log hidden></pre>';
+  var M=body.querySelector("[data-m]"),log=body.querySelector("[data-log]"),mine={},dead=false;
+  function refreshMine(){return api("GET","/api/os/apps").then(function(j){mine={};((j&&j.apps)||[]).forEach(function(a){mine[a.id]=a})})}
+  function act(id,name){return mine[id]?btn("Open",'data-open="'+esc(id)+'" data-name="'+esc(name)+'"',true):btn("Install",'data-in="'+esc(id)+'"',true)}
+  function grid(list,title){
+    if(!list.length){M.innerHTML='<div class="v10muted">Nothing found.</div>';return}
+    M.innerHTML=(title?'<h3>'+esc(title)+'</h3>':'')+'<div class="sgrid">'+list.map(function(a){return '<div class="sa" data-app="'+esc(a.id)+'">'+(a.icon?'<img src="'+esc(a.icon)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">':'<i>📦</i>')+'<b>'+esc(a.name)+'</b><small>'+esc(a.sum)+'</small><span>'+act(a.id,a.name)+'</span></div>'}).join("")+'</div>';
+  }
+  function fallback(q){return api("GET","/api/os/apps/search?q="+encodeURIComponent(q||"game")).then(function(j){return ((j&&j.results)||[]).map(function(r){return {id:r.id,name:r.name,sum:r.desc,icon:"https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/"+r.id+".png"}})})}
+  function cat(c){
+    M.innerHTML='<div class="v10muted">Loading…</div>';
+    var u=c==="popular"?FH+"/collection/popular?page=1&per_page=40":FH+"/collection/category/"+encodeURIComponent(c)+"?page=1&per_page=40";
+    webJson(u).then(fhHits).then(function(l){if(!l.length)throw 0;return l}).catch(function(){return c==="popular"?POPULAR.map(function(p){return {id:p[0],name:p[1],sum:p[2],icon:"https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/"+p[0]+".png"}}):fallback(c)}).then(function(l){if(!dead)grid(l,(STORE_CATS.filter(function(x){return x[0]===c})[0]||[0,c])[1])});
+  }
+  function search(q){M.innerHTML='<div class="v10muted">Searching…</div>';webJson(FH+"/search",{query:q}).then(fhHits).then(function(l){if(!l.length)throw 0;return l}).catch(function(){return fallback(q)}).then(function(l){if(!dead)grid(l,"Results for “"+q+"”")})}
+  function detail(id){
+    M.innerHTML='<div class="v10muted">Loading…</div>';
+    webJson(FH+"/appstream/"+encodeURIComponent(id)).then(function(a){
+      if(dead)return;
+      var shots=(a.screenshots||[]).map(function(s){var z=s.sizes||{},k=Object.keys(z).sort(function(x,y){return parseInt(y)-parseInt(x)});return z["752x423"]||z["624x351"]||z[k[Math.min(1,k.length-1)]]||s.src||""}).filter(Boolean).slice(0,6);
+      var desc=document.createElement("div");desc.innerHTML=String(a.description||"").replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi,"");desc.querySelectorAll("*").forEach(function(n){[].slice.call(n.attributes).forEach(function(at){if(!/^(href)$/.test(at.name))n.removeAttribute(at.name)})});
+      M.innerHTML='<button data-back>‹ Back</button><div class="sd"><div class="hd">'+(a.icon?'<img src="'+esc(a.icon)+'" alt="">':'')+'<div><h2>'+esc(a.name||id)+'</h2><div class="v10muted">'+esc(a.summary||"")+(a.developer_name?' · '+esc(a.developer_name):'')+'</div></div><span>'+act(id,a.name||id)+'</span></div>'+
+        (shots.length?'<div class="shots">'+shots.map(function(u){return '<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">'}).join("")+'</div>':'')+'<div class="desc"></div><div class="v10muted small">'+esc(id)+(a.project_license?' · '+esc(a.project_license):'')+'</div></div>';
+      M.querySelector(".desc").appendChild(desc);
+    }).catch(function(){M.innerHTML='<button data-back>‹ Back</button><h2>'+esc(id)+'</h2><div class="v10muted">Couldn\'t load the details.</div><span>'+act(id,id)+'</span>'});
+  }
+  var last=function(){cat("popular")};
+  function poll(){api("GET","/api/os/job").then(function(j){if(!j||dead)return;log.hidden=false;log.textContent=j.log.slice(-3000);log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else{say(/✓ Done/.test(j.log)?"Installed ✓":"The install didn't finish");refreshMine().then(last)}})}
+  body.querySelector(".side").onclick=function(e){var b=e.target.closest("[data-cat]");if(!b)return;body.querySelectorAll("[data-cat]").forEach(function(x){x.classList.toggle("on",x===b)});var c=b.getAttribute("data-cat");last=function(){cat(c)};last()};
+  var qi=body.querySelector("[data-q]");function doS(){var v=qi.value.trim();if(!v)return;last=function(){search(v)};last()}
+  body.querySelector("[data-s]").onclick=doS;qi.onkeydown=function(e){if(e.key==="Enter")doS()};
+  body.querySelector("[data-mine]").onclick=function(){refreshMine().then(function(){last=function(){grid(Object.keys(mine).map(function(k){return {id:k,name:mine[k].name,sum:mine[k].version||"",icon:"https://dl.flathub.org/repo/appstream/x86_64/icons/128x128/"+k+".png"}}),"My apps")};last()})};
+  M.addEventListener("click",function(e){
+    var b=e.target.closest("button");
+    if(b&&b.hasAttribute("data-in")){busyBtn(b,api("POST","/api/os/apps/install",{id:b.getAttribute("data-in")}).then(okOr)).then(poll).catch(function(x){say(x.message)});return}
+    if(b&&b.hasAttribute("data-open")){C.open("linuxwin",{id:b.getAttribute("data-open"),name:b.getAttribute("data-name")});return}
+    if(b&&b.hasAttribute("data-back")){last();return}
+    var c=e.target.closest("[data-app]");if(c)detail(c.getAttribute("data-app"));
+  });
+  refreshMine().then(last);
+  return {destroy:function(){dead=true}};
+}
+AIC.snip=aico("#0b7285",'<path d="M13 13l14 14M27 13L13 27" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="28" r="3.4" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="28" cy="28" r="3.4" fill="none" stroke="#fff" stroke-width="2.2"/>');
+AIC.store=aico("#7048e8",'<path d="M12 16h16l-1.6 12.5a2 2 0 0 1-2 1.5h-8.8a2 2 0 0 1-2-1.5z" fill="#fff"/><path d="M16 16v-1.5a4 4 0 0 1 8 0V16" fill="none" stroke="#fff" stroke-width="2.4"/>');
+function bootB15(){
+  var st=document.createElement("style");
+  st.textContent='#hrSnip{position:fixed;inset:0;z-index:2147483600;cursor:crosshair}#hrSnip>img{position:absolute;inset:0;width:100%;height:100%}#hrSnip .dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}'+
+    '#hrSnip .sel{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.35);background:transparent}#hrSnip .sel:not([hidden])~.dim,#hrSnip .dim:has(~.sel:not([hidden])){background:none}'+
+    '#hrSnip .bar{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(20,24,34,.92);color:#fff;font:13px system-ui,sans-serif;cursor:default}#hrSnip .bar button{border:0;border-radius:8px;padding:6px 10px;background:rgba(255,255,255,.14);color:#fff;font:inherit;cursor:pointer}'+
+    '.hrsnip{display:flex;flex-direction:column;height:100%}.hrsnip .stage{flex:1;overflow:auto;display:grid;place-items:center;background:repeating-conic-gradient(#0002 0 25%,#0000 0 50%) 0 0/16px 16px;padding:12px}.hrsnip canvas{max-width:100%;max-height:100%;box-shadow:0 4px 20px rgba(0,0,0,.3);cursor:crosshair;touch-action:none}'+
+    '.hrsnip .tools,.hrsnip .cols{display:inline-flex;gap:3px;margin:0 6px}.hrsnip .tools button.on{outline:2px solid var(--accent,#3a6bff)}.hrsnip .cols button{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.4);padding:0}.hrsnip .cols button.on{border-color:var(--accent,#3a6bff);transform:scale(1.15)}'+
+    '.hrstore .main{overflow:auto;padding:12px}.hrstore .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}.hrstore .sa{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:rgba(127,127,127,.1);cursor:pointer}.hrstore .sa:hover{background:rgba(127,127,127,.18)}'+
+    '.hrstore .sa img,.hrstore .sa i{width:56px;height:56px;font-style:normal;font-size:40px}.hrstore .sa small{opacity:.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}.hrstore .sd .hd{display:flex;gap:14px;align-items:center;margin:10px 0}.hrstore .sd .hd img{width:80px;height:80px}.hrstore .sd .hd span{margin-left:auto}'+
+    '.hrstore .shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}.hrstore .shots img{height:260px;border-radius:10px;flex:none}.hrstore .desc{line-height:1.55;max-width:760px}';
+  document.head.appendChild(st);
+  var R=window.HrOSApps;
+  if(R){
+    R.register("snip",{title:"Snipping Tool",label:"Snipping Tool",desc:"Screenshots of an area, with pen, arrows and hiding",icon:AIC.snip,w:900,h:620,build:buildSnip,extra:true,aliases:["snipping tool","snip","screenshot","screen shot","capture","print screen"]});
+    R.register("expview",{title:"Expandable folder",label:"Expandable folder",desc:"What's inside a folder .exp",icon:AIC.computer,w:720,h:480,build:buildExpView,extra:true,hidden:true});
+    R.register("store",{title:"App Store",label:"App Store",desc:"Install Linux apps and games from Flathub",icon:AIC.store,w:1000,h:660,build:buildStore,extra:true,aliases:["app store","store","apps","install apps","flathub","games","software"]});
+  }
+  // Print Screen: pick an area · Shift+Print Screen: whole screen · Ctrl+Shift+S also picks an area
+  window.addEventListener("keydown",function(e){
+    var ps=e.key==="PrintScreen"||e.code==="PrintScreen",cs=(e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==="s";
+    if(!ps&&!cs)return;e.preventDefault();e.stopImmediatePropagation();snipStart(e.shiftKey&&ps?"full":"area");
+  },true);
+  window.HrSnip={start:snipStart};
+  if(window.HrExp)window.HrExp.packFolder=expPackFolder;
 }
 
 /* ---------- start ---------- */
@@ -29507,6 +29929,7 @@ function v10boot(){
   try{bootE2()}catch(e){console.error(e)}
   try{bootLite()}catch(e){console.error(e)}
   try{bootExp()}catch(e){console.error(e)}
+  try{bootB15()}catch(e){console.error(e)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",v10boot);else v10boot();
 window.HrOSv10={IME:IME,imeSwitch:imeSwitch,xget:xget,xset:xset,switchAccount:switchAccount,addAccount:addAccount,removeAccount:removeAccount,accounts:accounts,makeBackup:makeBackup,restoreBackup:restoreBackup,runProgram:runProgram,printBlob:printBlob,askPermission:askPermission,speak:speak,readZip:readZip,makeZip:makeZip,vfsExtract:vfsExtract,vfsCompress:vfsCompress,parseMessage:parseMessage,parseFetchList:parseFetchList,parseFolders:parseFolders,buildMessage:buildMessage,occurrences:occurrences,importIcs:importIcs,exportIcs:exportIcs,vcardImport:vcardImport,syncNow:syncNow,mergeVfs:mergeVfs,makeRestorePoint:makeRestorePoint,recStart:recStart,recStop:recStop,voiceToggle:voiceToggle};

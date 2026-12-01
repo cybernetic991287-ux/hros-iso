@@ -1,0 +1,66 @@
+# HrOS start-up screen: logo, five breathing dots, and the disk password box when the disk is encrypted
+Window.SetBackgroundTopColor(0.05, 0.07, 0.14);
+Window.SetBackgroundBottomColor(0.09, 0.06, 0.20);
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.x = Window.GetX() + Window.GetWidth() / 2 - logo.image.GetWidth() / 2;
+logo.y = Window.GetY() + Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 40;
+logo.sprite.SetPosition(logo.x, logo.y, 10);
+
+dot_image = Image("dot.png");
+for (i = 0; i < 5; i++) {
+  dots[i] = Sprite(dot_image);
+  dots[i].SetPosition(Window.GetX() + Window.GetWidth() / 2 - 60 + i * 26, logo.y + logo.image.GetHeight() + 40, 10);
+  dots[i].SetOpacity(0.25);
+}
+t = 0;
+fun refresh_cb() {
+  t++;
+  for (i = 0; i < 5; i++) {
+    p = (t / 6 - i * 1.2);
+    o = 0.25 + 0.75 * Math.Abs(Math.Sin(p / 3));
+    dots[i].SetOpacity(o);
+  }
+}
+Plymouth.SetRefreshFunction(refresh_cb);
+
+# ----- disk password (when HrOS was installed with "Encrypt") -----
+entry.image = Image("entry.png");
+bullet.image = Image.Text("•", 1, 1, 1);
+fun show_box(on) {
+  if (on) op = 1; else op = 0;
+  entry.sprite.SetOpacity(op);
+  prompt.sprite.SetOpacity(op);
+  for (i = 0; i < 40; i++) if (bullets[i]) bullets[i].SetOpacity(0);
+  for (i = 0; i < 5; i++) dots[i].SetOpacity(1 - op);
+}
+entry.sprite = Sprite(entry.image);
+entry.x = Window.GetX() + Window.GetWidth() / 2 - entry.image.GetWidth() / 2;
+entry.y = logo.y + logo.image.GetHeight() + 60;
+entry.sprite.SetPosition(entry.x, entry.y, 20);
+prompt.sprite = Sprite();
+show_box(0);
+fun password_cb(text, count) {
+  prompt.image = Image.Text(text, 1, 1, 1);
+  prompt.sprite.SetImage(prompt.image);
+  prompt.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - prompt.image.GetWidth() / 2, entry.y - 30, 20);
+  show_box(1);
+  for (i = 0; i < 40; i++) {
+    if (!bullets[i]) bullets[i] = Sprite(bullet.image);
+    bullets[i].SetPosition(entry.x + 14 + i * 12, entry.y + 10, 25);
+    if (i < count) bullets[i].SetOpacity(1); else bullets[i].SetOpacity(0);
+  }
+}
+Plymouth.SetDisplayPasswordFunction(password_cb);
+fun normal_cb() { show_box(0); }
+Plymouth.SetDisplayNormalFunction(normal_cb);
+
+# ----- messages (like "Checking the disk") -----
+msg.sprite = Sprite();
+fun message_cb(text) {
+  msg.image = Image.Text(text, 0.8, 0.85, 0.95);
+  msg.sprite.SetImage(msg.image);
+  msg.sprite.SetPosition(Window.GetX() + Window.GetWidth() / 2 - msg.image.GetWidth() / 2, Window.GetY() + Window.GetHeight() - 60, 30);
+}
+Plymouth.SetMessageFunction(message_cb);

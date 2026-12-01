@@ -1,6 +1,6 @@
 [package]
 name = "hros-backend"
-version = "11.1.0"
+version = "11.2.0"
 edition = "2021"
 description = "Local Rust backend for HrOS 17: data, Wi-Fi, files, mail, AI, sync, heat control, and the whole OS when HrOS is the operating system"
 

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=HrOS
+Description=HrOS start-up screen
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/hros
+ScriptFile=/usr/share/plymouth/themes/hros/hros.script

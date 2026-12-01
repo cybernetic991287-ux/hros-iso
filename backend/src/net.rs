@@ -103,10 +103,13 @@ fn curl_route(req: &Req) -> Res {
     let f = req.form();
     let url = f.get("url").cloned().unwrap_or_default();
     let method = f.get("method").cloned().unwrap_or_else(|| "GET".into()).to_uppercase();
-    let method = if method == "HEAD" { "HEAD" } else { "GET" };
+    let method = if method == "HEAD" { "HEAD" } else if method == "POST" { "POST" } else { "GET" };
     let follow = f.get("follow").map(|v| v != "0").unwrap_or(true);
     let ua = f.get("ua").cloned().unwrap_or_default();
-    match fetch(&url, method, follow, &ua, None, 30) {
+    let body = f.get("body").cloned().unwrap_or_default();
+    let ct = f.get("ctype").cloned().filter(|c| ["application/json", "application/x-www-form-urlencoded", "text/plain"].contains(&c.as_str())).unwrap_or_else(|| "application/json".into());
+    let send = if method == "POST" { Some((ct.as_str(), body.as_bytes())) } else { None };
+    match fetch(&url, method, follow, &ua, send, 30) {
         Ok(r) => j(obj(vec![("ok", b(true)), ("status", n(r.status as f64)), ("url", s(r.url)), ("headers", s(r.headers)), ("body", s(b64(&r.body)))])),
         Err(e) => Res::err(e),
     }

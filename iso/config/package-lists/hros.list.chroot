@@ -48,6 +48,10 @@ labwc
 xwayland
 wlr-randr
 wf-recorder
+grim
+file
+plymouth
+plymouth-label
 chromium
 xdg-desktop-portal
 xdg-desktop-portal-wlr
