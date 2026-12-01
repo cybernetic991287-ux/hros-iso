@@ -1,0 +1,16 @@
+# hros-backend: HrOS's local server (data, Wi-Fi, files, sound, apps, heat control …)
+[Unit]
+Description=HrOS backend
+After=network.target
+Before=hros-session.service
+
+[Service]
+User=hros
+Environment=HOME=/home/hros
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStart=/usr/lib/hros/hros-backend --os --page /usr/share/hros/hros17.html
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=multi-user.target

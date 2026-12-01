@@ -1,0 +1,17 @@
+# HrOS backend, when HrOS is the operating system.
+# Runs as the HrOS user (not root) inside the graphical session, so it can reach
+# the screen (Wayland), sound (PipeWire) and the user's files.
+[Unit]
+Description=HrOS backend
+After=network.target
+
+[Service]
+User=hros
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=HOME=/home/hros
+ExecStart=/usr/lib/hros/hros-backend --os --page /usr/share/hros/hros17.html
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

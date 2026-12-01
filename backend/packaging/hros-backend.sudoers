@@ -1,0 +1,4 @@
+# Lets hros-backend do its few administrator actions (time zone, updates, battery limit,
+# hibernate, proxy, firewall, CPU speed for heat control). Every action is checked by the
+# backend itself (see src/root.rs). Install to /etc/sudoers.d/hros-backend (mode 0440).
+hros ALL=(root) NOPASSWD: /usr/lib/hros/hros-backend --root *

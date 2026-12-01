@@ -1,0 +1,41 @@
+#!/bin/sh
+# Turns on HrOS's services, makes start-up fast, and sets up the installer.
+set -e
+chmod 0440 /etc/sudoers.d/hros-backend
+visudo -cf /etc/sudoers.d/hros-backend
+chmod 0755 /usr/lib/hros/hros-backend /usr/lib/hros/kiosk.sh
+
+systemctl enable hros-backend.service hros-session.service
+for s in NetworkManager.service bluetooth.service ufw.service upower.service power-profiles-daemon.service; do
+  systemctl enable "$s" 2>/dev/null || echo "note: couldn't enable $s"
+done
+systemctl set-default graphical.target
+
+# faster start-up: nothing waits for the network, printing starts only when it's used
+systemctl mask NetworkManager-wait-online.service systemd-networkd-wait-online.service 2>/dev/null || true
+systemctl disable cups.service cups-browsed.service 2>/dev/null || true
+systemctl enable cups.socket cups.path 2>/dev/null || true
+systemctl disable ModemManager.service 2>/dev/null || true
+
+# firewall on
+if [ -f /etc/ufw/ufw.conf ]; then sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf; fi
+
+# language
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+
+# Linux apps come from Flathub
+flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || echo "note: Flathub will be added on first use"
+
+# Installer: keep the HrOS user (no "create a user" step, no login screen step)
+if [ -f /etc/calamares/settings.conf ]; then
+  sed -i -e '/^[[:space:]]*-[[:space:]]*users[[:space:]]*$/d' \
+         -e '/^[[:space:]]*-[[:space:]]*displaymanager[[:space:]]*$/d' \
+         -e '/^[[:space:]]*-[[:space:]]*removeuser[[:space:]]*$/d' /etc/calamares/settings.conf
+fi
+rm -f /etc/xdg/autostart/*calamares*.desktop /usr/share/applications/*install-debian*.desktop 2>/dev/null || true
+
+# keep the image small
+apt-get clean
+rm -rf /var/lib/apt/lists/* /usr/share/doc/*/changelog* 2>/dev/null || true

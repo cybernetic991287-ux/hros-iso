@@ -1,0 +1,33 @@
+#!/bin/sh
+# Voice typing works offline from the first use: the speech library and the Whisper model
+# (whisper-tiny, about 40 MB) go into /usr/share/hros/vendor, where the HrOS page looks first.
+# If the download fails, the build carries on and HrOS downloads the model on first use instead.
+V=/usr/share/hros/vendor
+mkdir -p "$V/transformers" "$V/models/Xenova/whisper-tiny/onnx"
+T=$(mktemp -d)
+ok=1
+if curl -fsSL --retry 3 https://registry.npmjs.org/@huggingface/transformers/-/transformers-3.1.2.tgz -o "$T/tf.tgz"; then
+  tar -xzf "$T/tf.tgz" -C "$T" && cp -a "$T/package/dist/." "$V/transformers/" || ok=0
+else ok=0; fi
+if curl -fsSL --retry 3 https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.20.1.tgz -o "$T/ort.tgz"; then
+  mkdir -p "$T/ort" && tar -xzf "$T/ort.tgz" -C "$T/ort" && \
+  for f in ort-wasm-simd-threaded.jsep.wasm ort-wasm-simd-threaded.jsep.mjs ort-wasm-simd-threaded.wasm ort-wasm-simd-threaded.mjs; do
+    [ -f "$V/transformers/$f" ] || cp "$T/ort/package/dist/$f" "$V/transformers/" 2>/dev/null || true
+  done
+fi
+HF=https://huggingface.co/Xenova/whisper-tiny/resolve/main
+for f in config.json generation_config.json preprocessor_config.json tokenizer.json tokenizer_config.json \
+         onnx/encoder_model_quantized.onnx onnx/decoder_model_merged_quantized.onnx; do
+  curl -fsSL --retry 3 "$HF/$f" -o "$V/models/Xenova/whisper-tiny/$f" || ok=0
+done
+for f in vocab.json merges.txt special_tokens_map.json added_tokens.json normalizer.json; do
+  curl -fsSL --retry 2 "$HF/$f" -o "$V/models/Xenova/whisper-tiny/$f" 2>/dev/null || rm -f "$V/models/Xenova/whisper-tiny/$f"
+done
+rm -rf "$T"
+if [ "$ok" = 1 ]; then
+  echo "voice model included: $(du -sh $V | cut -f1)"
+else
+  echo "WARNING: couldn't download the voice model; HrOS will download it on first use"
+  rm -rf "$V"
+fi
+exit 0

@@ -1,0 +1,71 @@
+# Builds the HrOS 17 ISO on GitHub's computers and puts it on the Releases page.
+# Runs by itself when something changes, or press "Run workflow" on the Actions tab.
+name: Build HrOS ISO
+
+on:
+  push:
+    branches: [main]
+    paths: ["hros17.html", "backend/**", "iso/**", ".github/workflows/build-iso.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-iso
+  cancel-in-progress: true
+
+jobs:
+  iso:
+    name: ISO (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make room on the disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          if sudo mkdir -p /mnt/hros-work 2>/dev/null; then echo "WORKDIR=/mnt/hros-work" >> "$GITHUB_ENV"; else mkdir -p "$RUNNER_TEMP/hros-work"; echo "WORKDIR=$RUNNER_TEMP/hros-work" >> "$GITHUB_ENV"; fi
+          df -h / /mnt 2>/dev/null || df -h /
+
+      - name: Build the ISO (Debian 13 + live-build)
+        run: |
+          mkdir -p iso/out
+          docker run --rm --privileged \
+            -v "$PWD":/src:ro -v "$WORKDIR":/work -v "$PWD/iso/out":/out \
+            debian:trixie bash -c '
+              set -e
+              cp -a /src /build
+              rm -rf /build/iso/out /build/backend/target
+              WORK=/work/lb bash /build/iso/build.sh
+              cp /build/iso/out/* /out/
+            '
+          ls -lh iso/out
+
+      - name: Read the version
+        id: v
+        run: echo "ver=$(grep -o 'HROS_VERSION="[0-9.]*"' hros17.html | head -1 | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Put the ISO on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.ver }}-build${{ github.run_number }}
+          name: HrOS ${{ steps.v.outputs.ver }} (build ${{ github.run_number }})
+          body: |
+            HrOS ${{ steps.v.outputs.ver }} — download the ISO for your computer:
+            - **arm64**: Macs with Apple chips (M1, M2, M3, M4) in UTM, and ARM laptops
+            - **amd64**: Intel Macs in UTM, and normal Windows/Linux PCs (USB stick)
+            See README.md for how to start it in UTM.
+          files: |
+            iso/out/*.iso
+            iso/out/*.sha256
+          fail_on_unmatched_files: true

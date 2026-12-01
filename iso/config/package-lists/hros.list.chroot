@@ -1,0 +1,99 @@
+# ---- base ----
+systemd-sysv
+sudo
+dbus
+dbus-user-session
+polkitd
+pkexec
+locales
+tzdata
+console-setup
+keyboard-configuration
+ca-certificates
+curl
+openssl
+iproute2
+iputils-ping
+procps
+util-linux
+kmod
+pciutils
+usbutils
+lsof
+less
+nano
+zstd
+xz-utils
+file
+initramfs-tools
+# ---- network: Wi-Fi, Ethernet, VPN, proxy ----
+network-manager
+network-manager-openvpn
+wireguard-tools
+openvpn
+wpasupplicant
+iw
+rfkill
+# ---- drivers ----
+firmware-linux-free
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-sof-signed
+# ---- the screen: labwc (Wayland) + Chromium showing HrOS ----
+labwc
+xwayland
+wlr-randr
+wf-recorder
+chromium
+xdg-desktop-portal
+xdg-desktop-portal-wlr
+adwaita-icon-theme
+fonts-noto-core
+fonts-noto-cjk
+fonts-noto-color-emoji
+fonts-dejavu-core
+# ---- graphics (Mesa: Intel, AMD, virtual machines) ----
+libgl1-mesa-dri
+libglx-mesa0
+libegl1
+mesa-vulkan-drivers
+mesa-va-drivers
+# ---- sound ----
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pulseaudio-utils
+alsa-utils
+# ---- hardware the backend controls ----
+brightnessctl
+bluez
+udisks2
+cups
+cups-client
+cups-browsed
+ipp-usb
+ufw
+upower
+power-profiles-daemon
+systemd-zram-generator
+# ---- Linux apps in HrOS windows ----
+flatpak
+tigervnc-standalone-server
+novnc
+python3-websockify
+xclip
+openbox
+xterm
+# ---- installing HrOS onto the disk ----
+calamares
+calamares-settings-debian
+efibootmgr
+dosfstools
+e2fsprogs
+cryptsetup
+parted

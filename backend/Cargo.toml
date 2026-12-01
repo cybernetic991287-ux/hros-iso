@@ -1,0 +1,15 @@
+[package]
+name = "hros-backend"
+version = "11.1.0"
+edition = "2021"
+description = "Local Rust backend for HrOS 17: data, Wi-Fi, files, mail, AI, sync, heat control, and the whole OS when HrOS is the operating system"
+
+# No dependencies on purpose: only the Rust standard library,
+# so it builds even when crates.io is blocked.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = true
+codegen-units = 1

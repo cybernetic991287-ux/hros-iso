@@ -1,0 +1,12 @@
+// HrOS's user may manage network, drives, power, time, language, Bluetooth, apps and printers
+// without a password box (the HrOS page asks for its own password).
+polkit.addRule(function (action, subject) {
+  if (subject.user !== "hros") return polkit.Result.NOT_HANDLED;
+  var ok = ["org.freedesktop.NetworkManager.", "org.freedesktop.udisks2.", "org.freedesktop.login1.",
+    "org.freedesktop.timedate1.", "org.freedesktop.locale1.", "org.freedesktop.UPower",
+    "net.hadess.PowerProfiles", "org.freedesktop.Flatpak.", "org.bluez", "org.opensuse.cupspkhelper"];
+  for (var i = 0; i < ok.length; i++) {
+    if (action.id.indexOf(ok[i]) === 0) return polkit.Result.YES;
+  }
+  return polkit.Result.NOT_HANDLED;
+});

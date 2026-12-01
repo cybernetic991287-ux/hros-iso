@@ -1,0 +1,16 @@
+#!/bin/sh
+# The HrOS user (the screen, the backend and Linux apps run as this user, not as root).
+set -e
+if ! id hros >/dev/null 2>&1; then
+  useradd -m -u 1000 -s /bin/bash -c "HrOS" hros
+fi
+for g in audio video render input netdev bluetooth lpadmin plugdev users; do
+  if getent group "$g" >/dev/null; then usermod -aG "$g" hros; fi
+done
+for d in Desktop Documents Downloads Music Pictures Videos .config/labwc; do
+  mkdir -p "/home/hros/$d"
+done
+# default screen settings: tap to click on, natural scrolling off
+sed -e 's/{{TAP}}/yes/' -e 's/{{NATURAL}}/no/' -e 's/{{DWT}}/yes/' -e 's/{{SPEED}}/0.00/' \
+  /usr/share/hros/labwc-rc.xml.in > /etc/xdg/labwc/rc.xml
+chown -R hros:hros /home/hros

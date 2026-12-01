@@ -1,0 +1,27 @@
+# The HrOS screen: labwc (Wayland) on the first screen, showing HrOS in Chromium.
+[Unit]
+Description=HrOS screen
+After=systemd-user-sessions.service hros-backend.service plymouth-quit-wait.service
+Wants=hros-backend.service
+Conflicts=getty@tty1.service
+
+[Service]
+User=hros
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty
+StandardOutput=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+Environment=XDG_SESSION_TYPE=wayland
+Environment=XDG_CURRENT_DESKTOP=labwc:wlroots
+Environment=MOZ_ENABLE_WAYLAND=1
+ExecStart=/usr/bin/labwc
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=graphical.target

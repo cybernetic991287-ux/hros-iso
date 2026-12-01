@@ -1,0 +1,2 @@
+# hros-backend's few administrator actions; every one is checked again by the backend (src/root.rs).
+hros ALL=(root) NOPASSWD: /usr/lib/hros/hros-backend --root *
