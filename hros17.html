@@ -8259,7 +8259,7 @@ document.addEventListener("keydown",function(e){
     function homeOf(u){return u==="root"?"/root":"/home/user"}
     function shortPath(pth){var h=homeOf(sess);return pth===h?"~":pth.indexOf(h+"/")===0?"~"+pth.slice(h.length):pth}
     function promptUser(){if(sess==="root")return "root";var n="";try{n=String(localStorage.getItem("xl10.displayName")||"").trim().split(/\s+/)[0].replace(/[^A-Za-z0-9._-]/g,"")}catch(e){}return n||sess}
-    function promptStr(){return promptUser()+"@HROS:"+shortPath(cwd)+(sess==="root"?"#":"$")}
+    function promptStr(){return promptUser()+"@GO18:"+shortPath(cwd)+(sess==="root"?"#":"$")}
     function setPrompt(t,root){if(prSpan){prSpan.textContent=t;prSpan.classList.toggle("root",!!root)}}
     function prompt(){if(reading)return;if(pendingSrc)setPrompt(">",sess==="root");else setPrompt(promptStr(),sess==="root")}
     function onName(){if(!prSpan||!prSpan.isConnected){window.removeEventListener("hros:displayname",onName);return}if(prSpan.textContent.indexOf("@HROS:")>=0)prompt()}
@@ -8268,7 +8268,7 @@ document.addEventListener("keydown",function(e){
     /* ---------- variables ---------- */
     function curParams(){return frames[frames.length-1].params}
     function env(){
-      return Object.assign({USER:actor,LOGNAME:actor,HOME:homeOf(actor),PWD:cwd,OLDPWD:oldpwd,HOSTNAME:"HROS-17",SHELL:"/bin/bash",PATH:"/bin:/usr/bin",TERM:"hros-term",UID:actor==="root"?"0":"1000",HISTSIZE:String(HIST_MAX)},vars);
+      return Object.assign({USER:actor,LOGNAME:actor,HOME:homeOf(actor),PWD:cwd,OLDPWD:oldpwd,HOSTNAME:"GO-18",SHELL:"/bin/bash",PATH:"/bin:/usr/bin",TERM:"hros-term",UID:actor==="root"?"0":"1000",HISTSIZE:String(HIST_MAX)},vars);
     }
     var arrs={},attrs={},opts={e:false,u:false,x:false,pipefail:false,f:false},shopts={},traps={},aliases=loadAliases(),aliasing={};
     var dirStack=[],jobs=[],lastBg="",condDepth=0,inTrap=false,arrStash=[],subCode=null,psubN=0,goPos=0,goLastInd=null;
