@@ -1,7 +1,7 @@
 //! Heat control. Every few seconds: read the CPU temperature, and when it gets too hot for the chosen
 //! mode, lower the CPU's top speed a little (and run the fan harder where the laptop allows it).
 //! When it cools down, the speed comes back slowly ("compensation"), so it doesn't jump between
-//! fast and slow. On a Mac, macOS controls this itself: HrOS only reads how hot macOS says it is.
+//! fast and slow. On a Mac, macOS controls this itself: Go only reads how hot macOS says it is.
 
 use crate::http::{j, Req, Res};
 use crate::json::{b, n, obj, opt_n, s, J};

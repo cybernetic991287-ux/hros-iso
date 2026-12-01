@@ -89,7 +89,7 @@ pub fn main(args: &[String]) -> i32 {
             let src = a(1);
             let t = std::fs::read_to_string(src).unwrap_or_default();
             if !t.contains("HROS_VERSION") || !t.contains("<html") {
-                return fail("not an HrOS page");
+                return fail("not an Go page");
             }
             let dest = "/usr/share/hros/hros17.html";
             let _ = std::fs::copy(dest, "/usr/share/hros/hros17.prev.html");
@@ -204,7 +204,7 @@ pub fn main(args: &[String]) -> i32 {
                 _ => return fail("bad mode"),
             };
             let r = replace_lines("/etc/environment", &keys, &add);
-            // the HrOS screen (Chromium) reads this when it starts
+            // the Go screen (Chromium) reads this when it starts
             let flag = match mode {
                 "manual" => format!("--proxy-server=http://{}:{} --proxy-bypass-list={}", host, port, bypass.replace(' ', "").replace(',', ";")),
                 "auto" if (pac.starts_with("http://") || pac.starts_with("https://")) && !pac.contains(char::is_whitespace) => format!("--proxy-pac-url={}", pac),
@@ -283,7 +283,7 @@ pub fn main(args: &[String]) -> i32 {
             if std::fs::rename(tmp, dst).is_err() {
                 return fail("couldn't put the new backend in place");
             }
-            // restart a moment later, so this answer still gets back to HrOS
+            // restart a moment later, so this answer still gets back to Go
             let _ = Command::new("systemd-run").args(["--on-active=2", "--unit=hros-backend-restart", "systemctl", "restart", "hros-backend.service"]).stdout(Stdio::null()).stderr(Stdio::null()).status();
             0
         }

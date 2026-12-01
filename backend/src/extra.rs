@@ -1,4 +1,4 @@
-//! HrOS 17.15: open files in Linux apps, real web windows, screenshots of an area,
+//! Go 17.15: open files in Linux apps, real web windows, screenshots of an area,
 //! two screens (arrange / mirror), and updating the backend itself from GitHub.
 
 use crate::http::{j, Req, Res};
@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 fn os_only() -> Res {
-    Res::err("This works when HrOS is the operating system")
+    Res::err("This works when Go is the operating system")
 }
 fn env_pairs(extra: &[(&str, &str)]) -> Vec<(String, String)> {
     let mut e = wl_env();
@@ -109,7 +109,7 @@ fn open_in_app(id: &str, path: &str) -> Res {
     }
 }
 
-// ---------- a real web window (for sites that won't show inside HrOS, like sign-ins) ----------
+// ---------- a real web window (for sites that won't show inside Go, like sign-ins) ----------
 fn web_open(url: &str) -> Res {
     if !(url.starts_with("https://") || url.starts_with("http://")) || url.len() > 4000 || url.contains(char::is_whitespace) {
         return Res::err("That isn't a web address");

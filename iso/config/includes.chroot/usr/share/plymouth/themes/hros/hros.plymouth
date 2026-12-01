@@ -1,6 +1,6 @@
 [Plymouth Theme]
-Name=HrOS
-Description=HrOS start-up screen
+Name=Go
+Description=Go start-up screen
 ModuleName=script
 
 [script]

@@ -1,5 +1,5 @@
 #!/bin/sh
-# HrOS start-up screen, and extras that are nice to have (the build carries on without them)
+# Go start-up screen, and extras that are nice to have (the build carries on without them)
 set -e
 if command -v plymouth-set-default-theme >/dev/null 2>&1; then
   plymouth-set-default-theme hros || true

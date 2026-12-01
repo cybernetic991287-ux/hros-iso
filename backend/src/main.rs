@@ -1,8 +1,8 @@
-//! hros-backend: the local server behind HrOS 17.
+//! hros-backend: the local server behind Go 17.
 //!
-//! On a Mac it keeps HrOS's data in the hros-data folder and gives HrOS real Wi-Fi, battery,
-//! internet (weather, search, maps), mail, the AI brain and sync, while HrOS never touches the
-//! Mac's own files. When HrOS is the operating system (from the ISO) it also runs the computer:
+//! On a Mac it keeps Go's data in the hros-data folder and gives Go real Wi-Fi, battery,
+//! internet (weather, search, maps), mail, the AI brain and sync, while Go never touches the
+//! Mac's own files. When Go is the operating system (from the ISO) it also runs the computer:
 //! power, sound, screens, Bluetooth, drives, printers, Linux apps, updates, network and heat.
 //!
 //! Standard library only, so it builds even when crates.io is blocked.
@@ -32,15 +32,15 @@ const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 fn usage() {
     println!(
-        "hros-backend {VERSION} — the local server for HrOS 17
+        "hros-backend {VERSION} — the local server for Go 17
 
 USAGE:  hros-backend [options]
 
   --port N       port to listen on (default 7171, only on this computer)
-  --data DIR     where HrOS keeps its data (default: hros-data next to this program)
-  --page FILE    the HrOS page to serve (default: hros17.html next to this program)
+  --data DIR     where Go keeps its data (default: hros-data next to this program)
+  --page FILE    the Go page to serve (default: hros17.html next to this program)
   --os           run as the operating system (normally found by itself)
-  --no-open      don't open HrOS in the browser (Mac)
+  --no-open      don't open Go in the browser (Mac)
   --version      show the version
 
 Then open http://127.0.0.1:7171 (the Mac opens it by itself)."
@@ -95,7 +95,7 @@ fn host_ok(req: &Req) -> bool {
 
 fn serve_file(rel: &str) -> Res {
     let Some(page) = cfg().page.as_ref() else {
-        return Res::bytes(200, "text/html; charset=utf-8", b"<!doctype html><meta charset=utf-8><title>HrOS</title><body style=\"font:16px system-ui;padding:40px\"><h1>HrOS page not found</h1><p>Put <b>hros17.html</b> next to hros-backend and start it again.</p>".to_vec());
+        return Res::bytes(200, "text/html; charset=utf-8", b"<!doctype html><meta charset=utf-8><title>Go</title><body style=\"font:16px system-ui;padding:40px\"><h1>Go page not found</h1><p>Put <b>hros17.html</b> next to hros-backend and start it again.</p>".to_vec());
     };
     if rel.is_empty() || rel == "index.html" || rel == "hros17.html" {
         return match std::fs::read(page) {
@@ -141,7 +141,7 @@ fn route(req: Req) -> Res {
             ("osMode", b(c.os_mode)),
             ("live", b(c.live)),
             ("demo", b(false)),
-            // no live-page viewer yet: HrOS Search uses Reader view (the HrOS app uses its own browser view)
+            // no live-page viewer yet: Go Search uses Reader view (the Go app uses its own browser view)
             ("webPort", n(0.0)),
             ("platform", s(if c.mac { "mac" } else if c.linux { "linux" } else { "other" })),
             ("hrosVersion", s(os::page_version())),
@@ -150,7 +150,7 @@ fn route(req: Req) -> Res {
         ]));
     }
     if p.starts_with("/api/fs/") && !cfg().os_mode {
-        return Res::err("This Computer works when HrOS is the operating system. On a Mac, HrOS keeps its own files in the Files app.");
+        return Res::err("This Computer works when Go is the operating system. On a Mac, Go keeps its own files in the Files app.");
     }
     let r = data::route(&req)
         .or_else(|| sync::route(&req))
@@ -250,7 +250,7 @@ fn main() {
         }
         os::restore_display();
     }
-    println!("HrOS backend {} · http://127.0.0.1:{}", VERSION, port);
+    println!("Go backend {} · http://127.0.0.1:{}", VERSION, port);
     println!("  data: {}", data.display());
     println!("  page: {}", page.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "(not found: put hros17.html next to hros-backend)".into()));
     println!("  mode: {}", if os_mode { if live { "operating system (live USB)" } else { "operating system" } } else if mac { "Mac app" } else { "app" });

@@ -1,6 +1,6 @@
-//! Sync between two HrOS computers on the same network.
-//! The computer running HrOS as the OS "hosts" (listens on the local network, port 7172, only with the code).
-//! The other one (for example HrOS on a Mac) calls /api/sync/remote, which this backend forwards.
+//! Sync between two Go computers on the same network.
+//! The computer running Go as the OS "hosts" (listens on the local network, port 7172, only with the code).
+//! The other one (for example Go on a Mac) calls /api/sync/remote, which this backend forwards.
 
 use crate::data;
 use crate::http::{self, j, Req, Res};
@@ -155,7 +155,7 @@ pub fn route(req: &Req) -> Option<Res> {
         }
         "/api/sync/setup" if post => {
             if !can_host() {
-                return Some(Res::err("Only HrOS running as the operating system can be synced to"));
+                return Some(Res::err("Only Go running as the operating system can be synced to"));
             }
             let f = req.form();
             let en = f.get("enable").map(|v| v == "1").unwrap_or(false);
@@ -206,7 +206,7 @@ fn remote(req: &Req) -> Res {
                 return Res::err(msg);
             }
             if status == 404 {
-                return Res::err("The other computer doesn't know that sync step (update HrOS on both)");
+                return Res::err("The other computer doesn't know that sync step (update Go on both)");
             }
             Res::bytes(200, &ct, body)
         }

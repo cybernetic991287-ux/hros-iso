@@ -59,7 +59,7 @@ pub fn resolve(p: &str) -> Result<PathBuf, String> {
         real.starts_with(&rr) || real.starts_with(r)
     });
     if !ok {
-        return Err("HrOS can only open your home folder and plugged-in drives".into());
+        return Err("Go can only open your home folder and plugged-in drives".into());
     }
     Ok(real)
 }

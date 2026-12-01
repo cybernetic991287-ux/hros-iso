@@ -1,4 +1,4 @@
-//! A small JSON value type: enough to read what HrOS sends and to write replies.
+//! A small JSON value type: enough to read what Go sends and to write replies.
 
 use std::fmt::Write as _;
 

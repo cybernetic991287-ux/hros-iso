@@ -1,5 +1,5 @@
 #!/bin/sh
-# Shows HrOS full screen. Waits for the backend first, and opens HrOS again if Chromium closes.
+# Shows Go full screen. Waits for the backend first, and opens Go again if Chromium closes.
 for i in $(seq 1 80); do
   curl -fs -o /dev/null http://127.0.0.1:7171/api/ping && break
   sleep 0.25

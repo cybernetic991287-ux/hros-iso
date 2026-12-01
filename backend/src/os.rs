@@ -1,5 +1,5 @@
-//! HrOS as the operating system: power, sound, screen, Bluetooth, drives, printers, Linux apps,
-//! updates, battery, hibernate, network, proxy, VPN. Only used when HrOS runs from the ISO.
+//! Go as the operating system: power, sound, screen, Bluetooth, drives, printers, Linux apps,
+//! updates, battery, hibernate, network, proxy, VPN. Only used when Go runs from the ISO.
 
 use crate::http::{j, Req, Res};
 use crate::json::{self, arr_s, b, n, obj, opt_n, s, J};
@@ -345,7 +345,7 @@ fn self_root_step(op: &str, args: &[&str]) -> Vec<String> {
     v
 }
 
-// ---------- Linux apps (Flatpak), each shown in an HrOS window through noVNC ----------
+// ---------- Linux apps (Flatpak), each shown in an Go window through noVNC ----------
 struct Disp {
     procs: Vec<Child>,
 }
@@ -593,7 +593,7 @@ fn update_hros() -> Res {
     };
     let t = String::from_utf8_lossy(&r.body);
     if !t.contains("HROS_VERSION") || !t.contains("<html") {
-        return Res::err("The download isn't an HrOS page");
+        return Res::err("The download isn't an Go page");
     }
     let tmp = std::env::temp_dir().join("hros-update.html");
     if std::fs::write(&tmp, &r.body).is_err() {
@@ -605,7 +605,7 @@ fn update_hros() -> Res {
 }
 /// puts a new page in place, keeping the old one for "undo"
 pub fn install_page(new: &Path) -> Out {
-    let Some(page) = cfg().page.clone() else { return Out { code: 1, out: String::new(), err: "No HrOS page found".into(), raw: vec![] } };
+    let Some(page) = cfg().page.clone() else { return Out { code: 1, out: String::new(), err: "No Go page found".into(), raw: vec![] } };
     let prev = page.with_file_name("hros17.prev.html");
     if std::fs::copy(&page, &prev).is_ok() && std::fs::copy(new, &page).is_ok() {
         return Out { code: 0, out: String::new(), err: String::new(), raw: vec![] };
@@ -613,7 +613,7 @@ pub fn install_page(new: &Path) -> Out {
     as_root("install-page", &[&new.to_string_lossy()])
 }
 fn update_undo() -> Res {
-    let Some(page) = cfg().page.clone() else { return Res::err("No HrOS page found") };
+    let Some(page) = cfg().page.clone() else { return Res::err("No Go page found") };
     let prev = page.with_file_name("hros17.prev.html");
     if !prev.exists() {
         return Res::err("There's no earlier version to go back to");
@@ -676,7 +676,7 @@ fn hibernate_info() -> Res {
     let need = mem.ceil() + 1.0;
     let free = crate::sys::system().get("disk").and_then(|d| d.get("free")).and_then(|x| x.num()).unwrap_or(0.0) / 1e9;
     let reason = if cfg().live {
-        "Hibernate works after HrOS is installed (not from the USB stick).".to_string()
+        "Hibernate works after Go is installed (not from the USB stick).".to_string()
     } else if !states.contains("disk") {
         "This computer doesn't support hibernate (Secure Boot can block it).".to_string()
     } else if swap + 0.2 < mem {
@@ -900,7 +900,7 @@ fn touchpad_get() -> J {
     obj(vec![("ok", b(true)), ("tap", b(tap)), ("natural", b(nat)), ("dwt", b(dwt)), ("speed", n(sp))])
 }
 fn touchpad_apply(t: &J) -> Result<(), String> {
-    let tpl = ["/usr/share/hros/labwc-rc.xml.in", "/etc/hros/labwc-rc.xml.in"].iter().find_map(|p| read_s(Path::new(p))).ok_or("The screen settings template is missing (HrOS ISO only)")?;
+    let tpl = ["/usr/share/hros/labwc-rc.xml.in", "/etc/hros/labwc-rc.xml.in"].iter().find_map(|p| read_s(Path::new(p))).ok_or("The screen settings template is missing (Go ISO only)")?;
     let yn = |k: &str, d: bool| if t.get(k).map(|v| *v == J::Bool(true)).unwrap_or(d) { "yes" } else { "no" };
     let sp = t.get("speed").and_then(|x| x.num()).unwrap_or(0.0).clamp(-1.0, 1.0);
     let x = tpl.replace("{{TAP}}", yn("tap", true)).replace("{{NATURAL}}", yn("natural", false)).replace("{{DWT}}", yn("dwt", true)).replace("{{SPEED}}", &format!("{:.2}", sp));
@@ -930,7 +930,7 @@ fn touchpad_set(f: &HashMap<String, String>) -> Res {
     }
 }
 
-/// a Linux app straight on the screen (full graphics speed), instead of inside an HrOS window
+/// a Linux app straight on the screen (full graphics speed), instead of inside an Go window
 fn launch_native(id: &str) -> Res {
     if !safe_id(id, "._-") || !id.contains('.') {
         return Res::err("Unknown app");
@@ -948,7 +948,7 @@ fn launch_native(id: &str) -> Res {
 }
 
 fn os_only() -> Res {
-    Res::err("This works when HrOS is the operating system")
+    Res::err("This works when Go is the operating system")
 }
 
 pub fn route(req: &Req) -> Option<Res> {

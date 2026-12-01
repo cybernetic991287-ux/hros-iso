@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<!-- HrOS screen settings. The backend writes ~/.config/labwc/rc.xml from this when the touchpad settings change. -->
+<!-- Go screen settings. The backend writes ~/.config/labwc/rc.xml from this when the touchpad settings change. -->
 <labwc_config>
   <core>
     <decoration>server</decoration>
@@ -9,9 +9,11 @@
     <cornerRadius>8</cornerRadius>
   </theme>
   <keyboard>
-    <!-- Alt+Tab: switch between HrOS and Linux apps opened at full speed -->
+    <!-- Alt+Tab: switch between Go and Linux apps opened at full speed -->
     <keybind key="A-Tab"><action name="NextWindow"/></keybind>
     <keybind key="W-Tab"><action name="NextWindow"/></keybind>
+    <keybind key="W-f"><action name="ToggleFullscreen"/></keybind>
+    <keybind key="W-Escape"><action name="ToggleFullscreen"/></keybind>
     <keybind key="XF86AudioRaiseVolume"><action name="Execute" command="wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"/></keybind>
     <keybind key="XF86AudioLowerVolume"><action name="Execute" command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"/></keybind>
     <keybind key="XF86AudioMute"><action name="Execute" command="wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"/></keybind>

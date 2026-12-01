@@ -1,5 +1,5 @@
-// Runs inside web pages that HrOS shows in its windows: tells HrOS the address and title,
-// and opens "new tab" links as new HrOS Search windows.
+// Runs inside web pages that Go shows in its windows: tells Go the address and title,
+// and opens "new tab" links as new Go Search windows.
 (function () {
   if (window.top === window || window.parent !== window.top) return;
   var HROS = "http://127.0.0.1:7171";

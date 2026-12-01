@@ -1,8 +1,8 @@
 #!/bin/sh
-# The HrOS user (the screen, the backend and Linux apps run as this user, not as root).
+# The Go user (the screen, the backend and Linux apps run as this user, not as root).
 set -e
 if ! id hros >/dev/null 2>&1; then
-  useradd -m -u 1000 -s /bin/bash -c "HrOS" hros
+  useradd -m -u 1000 -s /bin/bash -c "Go" hros
 fi
 for g in audio video render input netdev bluetooth lpadmin plugdev users; do
   if getent group "$g" >/dev/null; then usermod -aG "$g" hros; fi

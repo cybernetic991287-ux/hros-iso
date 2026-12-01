@@ -1,6 +1,6 @@
-# Builds the HrOS 17 ISO on GitHub's computers and puts it on the Releases page.
+# Builds the Go 18 ISO on GitHub's computers and puts it on the Releases page.
 # Runs by itself when something changes, or press "Run workflow" on the Actions tab.
-name: Build HrOS ISO
+name: Build Go 18 ISO
 
 on:
   push:
@@ -58,7 +58,7 @@ jobs:
           echo "ver=$(grep -o 'HROS_VERSION="[0-9.]*"' hros17.html | head -1 | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
           echo "be=$(grep -m1 '^version' backend/Cargo.toml | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
 
-      - name: Make the update files (HrOS updates itself from these)
+      - name: Make the update files (Go updates itself from these)
         run: |
           TAG="v${{ steps.v.outputs.ver }}-build${{ github.run_number }}"
           BASE="https://github.com/${{ github.repository }}/releases/download/$TAG"
@@ -72,9 +72,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.v.outputs.ver }}-build${{ github.run_number }}
-          name: HrOS ${{ steps.v.outputs.ver }} (build ${{ github.run_number }})
+          name: Go ${{ steps.v.outputs.ver }} (build ${{ github.run_number }})
           body: |
-            HrOS ${{ steps.v.outputs.ver }} — download the ISO for your computer:
+            Go ${{ steps.v.outputs.ver }} — download the ISO for your computer:
             - **arm64**: Macs with Apple chips (M1, M2, M3, M4) in UTM, and ARM laptops
             - **amd64**: Intel Macs in UTM, and normal Windows/Linux PCs (USB stick)
             See README.md for how to start it in UTM.

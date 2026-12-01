@@ -1,5 +1,5 @@
-// HrOS's user may manage network, drives, power, time, language, Bluetooth, apps and printers
-// without a password box (the HrOS page asks for its own password).
+// Go's user may manage network, drives, power, time, language, Bluetooth, apps and printers
+// without a password box (the Go page asks for its own password).
 polkit.addRule(function (action, subject) {
   if (subject.user !== "hros") return polkit.Result.NOT_HANDLED;
   var ok = ["org.freedesktop.NetworkManager.", "org.freedesktop.udisks2.", "org.freedesktop.login1.",

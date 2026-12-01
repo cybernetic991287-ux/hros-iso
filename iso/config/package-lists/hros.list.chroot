@@ -43,7 +43,7 @@ firmware-realtek
 firmware-atheros
 firmware-brcm80211
 firmware-sof-signed
-# ---- the screen: labwc (Wayland) + Chromium showing HrOS ----
+# ---- the screen: labwc (Wayland) + Chromium showing Go ----
 labwc
 xwayland
 wlr-randr
@@ -88,7 +88,7 @@ ufw
 upower
 power-profiles-daemon
 systemd-zram-generator
-# ---- Linux apps in HrOS windows ----
+# ---- Linux apps in Go windows ----
 flatpak
 tigervnc-standalone-server
 novnc
@@ -96,7 +96,7 @@ python3-websockify
 xclip
 openbox
 xterm
-# ---- installing HrOS onto the disk ----
+# ---- installing Go onto the disk ----
 calamares
 calamares-settings-debian
 efibootmgr

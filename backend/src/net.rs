@@ -1,4 +1,4 @@
-//! Internet for HrOS: fetching pages (weather, search, maps), ping, and Wi-Fi location.
+//! Internet for Go: fetching pages (weather, search, maps), ping, and Wi-Fi location.
 //! HTTPS goes through the system's curl (the standard library has no TLS).
 
 use crate::http::{j, Req, Res};
@@ -158,7 +158,7 @@ fn location() -> Res {
         return Res::err("Not enough Wi-Fi networks nearby to find the location");
     }
     let body = obj(vec![("considerIp", b(false)), ("wifiAccessPoints", J::Arr(aps))]).to_string();
-    match fetch("https://api.beacondb.net/v1/geolocate", "POST", false, "HrOS/17 (hros-backend)", Some(("application/json", body.as_bytes())), 15) {
+    match fetch("https://api.beacondb.net/v1/geolocate", "POST", false, "Go/17 (hros-backend)", Some(("application/json", body.as_bytes())), 15) {
         Ok(r) if r.status == 200 => {
             let v = json::parse(&String::from_utf8_lossy(&r.body)).unwrap_or(J::Null);
             let lat = v.get("location").and_then(|l| l.get("lat")).and_then(|x| x.num());

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Turns on HrOS's services, makes start-up fast, and sets up the installer.
+# Turns on Go's services, makes start-up fast, and sets up the installer.
 set -e
 chmod 0440 /etc/sudoers.d/hros-backend
 visudo -cf /etc/sudoers.d/hros-backend
@@ -28,7 +28,7 @@ update-locale LANG=en_US.UTF-8
 # Linux apps come from Flathub
 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || echo "note: Flathub will be added on first use"
 
-# Installer: keep the HrOS user (no "create a user" step, no login screen step)
+# Installer: keep the Go user (no "create a user" step, no login screen step)
 if [ -f /etc/calamares/settings.conf ]; then
   sed -i -e '/^[[:space:]]*-[[:space:]]*users[[:space:]]*$/d' \
          -e '/^[[:space:]]*-[[:space:]]*displaymanager[[:space:]]*$/d' \

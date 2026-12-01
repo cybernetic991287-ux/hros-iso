@@ -1,4 +1,4 @@
-//! HrOS's saved data: settings (localStorage), accounts, the Files library, restore points.
+//! Go's saved data: settings (localStorage), accounts, the Files library, restore points.
 //! Everything lives in the hros-data folder, one sub-folder per account ("profile").
 
 use crate::http::{j, Req, Res};
@@ -50,10 +50,10 @@ pub fn storage_write(body: &[u8]) -> Result<(), String> {
     let t = String::from_utf8_lossy(body);
     let tt = t.trim();
     if !(tt.starts_with('{') && tt.ends_with('}')) {
-        return Err("That isn't HrOS data".into());
+        return Err("That isn't Go data".into());
     }
     if tt.len() < 64 * 1024 * 1024 && json::parse(tt).is_err() {
-        return Err("That HrOS data is damaged".into());
+        return Err("That Go data is damaged".into());
     }
     let _g = LOCK.lock().map_err(|_| "busy")?;
     write_atomic(&profile_dir().join("storage.json"), tt.as_bytes()).map_err(|e| e.to_string())

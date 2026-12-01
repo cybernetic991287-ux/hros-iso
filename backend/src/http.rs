@@ -300,7 +300,7 @@ pub fn serve_one<F: Fn(Req) -> Res>(mut stream: TcpStream, handler: F) {
     }
 }
 
-// ---- a tiny HTTP client (for Ollama and HrOS sync on the local network) ----
+// ---- a tiny HTTP client (for Ollama and Go sync on the local network) ----
 pub struct ClientRes {
     pub status: u16,
     pub headers: HashMap<String, String>,

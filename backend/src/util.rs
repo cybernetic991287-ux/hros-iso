@@ -162,7 +162,7 @@ pub fn as_root(op: &str, args: &[&str]) -> Out {
     full.extend_from_slice(&a);
     let o = run("sudo", &full, 600);
     if o.code != 0 && (o.err.contains("password is required") || o.err.contains("a terminal is required") || o.err.contains("not allowed")) {
-        return Out { code: 1, out: String::new(), err: "HrOS isn't allowed to change system settings (the sudo rule for hros-backend is missing)".into(), raw: vec![] };
+        return Out { code: 1, out: String::new(), err: "Go isn't allowed to change system settings (the sudo rule for hros-backend is missing)".into(), raw: vec![] };
     }
     o
 }
@@ -282,7 +282,7 @@ pub fn safe_id(s: &str, extra: &str) -> bool {
 
 pub fn hostname() -> String {
     let h = run("hostname", &[], 5).out.trim().to_string();
-    if h.is_empty() { "HrOS".into() } else { h }
+    if h.is_empty() { "Go".into() } else { h }
 }
 
 /// the IPv4 addresses of this computer (for sync)

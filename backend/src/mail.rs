@@ -1,5 +1,5 @@
 //! Mail: reads with IMAP (through `openssl s_client` for the encryption) and sends with SMTP (through curl).
-//! HrOS's Mail app reads the raw IMAP answers itself, so the backend mostly passes them on.
+//! Go's Mail app reads the raw IMAP answers itself, so the backend mostly passes them on.
 
 use crate::http::{j, Req, Res};
 use crate::json::{self, b, n, obj, s};
@@ -413,7 +413,7 @@ im.tagged(&format!("UID SEARCH CHARSET UTF-8 TEXT \"{}\"", qs)).or_else(|_| im.t
 }
 
 // ---------- Microsoft sign-in (Outlook.com, Hotmail, Live, Microsoft 365) ----------
-// Microsoft turned off passwords for IMAP, so HrOS signs in the way Microsoft wants: a code
+// Microsoft turned off passwords for IMAP, so Go signs in the way Microsoft wants: a code
 // you type at microsoft.com/link. It needs an "application (client) ID" you make once (free)
 // in the Microsoft Entra admin center, with "Allow public client flows" on.
 const MS_TENANT: &str = "common";
@@ -434,7 +434,7 @@ fn ms_post(path: &str, kv: &[(&str, &str)]) -> Result<json::J, String> {
     let url = format!("https://login.microsoftonline.com/{}/oauth2/v2.0/{}", MS_TENANT, path);
     let body = form_enc(kv);
     let r = crate::net::fetch(&url, "POST", true, "hros-backend", Some(("application/x-www-form-urlencoded", &body)), 30).map_err(|_| "Couldn't reach Microsoft".to_string())?;
-    json::parse(&String::from_utf8_lossy(&r.body)).map_err(|_| "Microsoft sent something HrOS didn't understand".to_string())
+    json::parse(&String::from_utf8_lossy(&r.body)).map_err(|_| "Microsoft sent something Go didn't understand".to_string())
 }
 fn ms_save(a: &Acc) -> Result<(), String> {
     let v = obj(vec![("email", s(a.email.clone())), ("password", s("")), ("name", s(a.name.clone())), ("imap", s(a.imap.clone())), ("imapPort", s(a.imap_port.clone())), ("smtp", s(a.smtp.clone())), ("smtpPort", s(a.smtp_port.clone())), ("sec", s(a.sec.clone())), ("auth", s("ms")), ("refresh", s(a.refresh.clone())), ("client", s(a.client.clone()))]);

@@ -89,7 +89,7 @@ pub fn system() -> J {
         let model = if !vendor.is_empty() && !model.starts_with(&vendor) && !vendor.contains("To be filled") { format!("{} {}", vendor, model) } else { model };
         let osr = read_s(Path::new("/etc/os-release")).unwrap_or_default();
         let os = if c.os_mode {
-            "HrOS 17".to_string()
+            "Go 17".to_string()
         } else {
             osr.lines().find(|l| l.starts_with("PRETTY_NAME=")).map(|l| l[12..].trim_matches('"').to_string()).unwrap_or_else(|| "Linux".into())
         };

@@ -1,13 +1,13 @@
 #!/bin/bash
-# Builds the HrOS 17 ISO. Run as root on Debian 13 (trixie): in GitHub Actions, in Docker
-# (build-on-mac.sh), or in a Debian virtual machine. Makes iso/out/hros17-<version>-<arch>.iso
+# Builds the Go 18 ISO. Run as root on Debian 13 (trixie): in GitHub Actions, in Docker
+# (build-on-mac.sh), or in a Debian virtual machine. Makes iso/out/go18-<version>-<arch>.iso
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
 ARCH=$(dpkg --print-architecture)
 VER=$(grep -o 'HROS_VERSION="[0-9.]*"' "$ROOT/hros17.html" | head -1 | cut -d'"' -f2)
 VER=${VER:-17}
-echo "== HrOS $VER for $ARCH =="
+echo "== Go $VER for $ARCH =="
 
 if [ "$(id -u)" != 0 ]; then echo "Run this as root (sudo)."; exit 1; fi
 
@@ -41,8 +41,8 @@ lb config \
   --debian-installer none \
   --apt-recommends false \
   --memtest none \
-  --iso-application "HrOS 17" --iso-publisher "QNX Software" --iso-volume "HROS17" \
-  --bootappend-live "boot=live components quiet splash loglevel=3 username=hros hostname=hros noautologin locales=en_US.UTF-8 keyboard-layouts=us" \
+  --iso-application "Go 18" --iso-publisher "Go 18" --iso-volume "GO18" \
+  --bootappend-live "boot=live components quiet splash loglevel=3 username=hros hostname=go18 noautologin locales=en_US.UTF-8 keyboard-layouts=us" \
   "${EXTRA[@]}"
 
 cp -a "$HERE/config/." config/
@@ -59,7 +59,7 @@ lb build 2>&1 | tee "$W/build.log"
 ISO=$(ls "$W"/*.iso 2>/dev/null | head -1)
 if [ -z "$ISO" ]; then echo "The ISO wasn't made. The end of build.log says why."; tail -40 "$W/build.log"; exit 1; fi
 mkdir -p "$HERE/out"
-OUT="$HERE/out/hros17-$VER-$ARCH.iso"
+OUT="$HERE/out/go18-$VER-$ARCH.iso"
 mv "$ISO" "$OUT"
 (cd "$HERE/out" && sha256sum "$(basename "$OUT")" > "$(basename "$OUT").sha256")
 echo "== done: $OUT ($(du -h "$OUT" | cut -f1)) =="

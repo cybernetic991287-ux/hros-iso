@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the HrOS ISO on a Mac with Docker Desktop (https://www.docker.com/products/docker-desktop/).
+# Builds the Go 18 ISO on a Mac with Docker Desktop (https://www.docker.com/products/docker-desktop/).
 # On an Apple-chip Mac it makes an arm64 ISO (fast in UTM); on an Intel Mac, an amd64 ISO.
 # Usage:  bash iso/build-on-mac.sh
 set -euo pipefail

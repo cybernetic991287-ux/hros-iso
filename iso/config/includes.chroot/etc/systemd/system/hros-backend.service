@@ -1,6 +1,6 @@
-# hros-backend: HrOS's local server (data, Wi-Fi, files, sound, apps, heat control …)
+# hros-backend: Go's local server (data, Wi-Fi, files, sound, apps, heat control …)
 [Unit]
-Description=HrOS backend
+Description=Go backend
 After=network.target
 Before=hros-session.service
 
