@@ -1745,14 +1745,14 @@ function buildTerm(body,ctx){
     }
     box.scrollTop=box.scrollHeight;
   }
-  print("Go 18 [Version 18.0.2]","hi");
+  print("Go 18 [Version 18.0.3]","hi");
   print("(c) Go. Type 'help' for a list of commands.\n");
   var CMD={
     help:function(){print("Go 18 Terminal commands:\n\nSYSTEM & APPS\n  help              show this command list\n  help files        show Bash file and folder commands\n  open <app>        open an app (terminal, calc, sheet, rust, notes, hrbud, settings)\n  apps              list installed apps\n  ver               show Go version\n  neofetch          system summary\n  sysinfo           system and hardware summary\n  whoami            current user\n  hostname          computer name\n  date / time       current date or time\n  uptime            time since boot\n  restart           restart Go 18\n  lock              lock the screen\n  exit              close this terminal window\n\nFILES & FOLDERS\n  pwd               show current folder\n  cd <folder>       change folder\n  ls [-lah] [path]  list files (including .txt and .html)\n  dir [path]        list files (alias for ls)\n  tree [path]       show folder tree\n  mkdir [-p] <dir>  create a folder\n  touch <file>      create an empty file\n  cat <file>        display file contents\n  write <file> <text>  create/replace file contents\n  append <file> <text> add text to the end of a file\n  cp [-r] <src> <dest> copy a file or folder\n  mv <src> <dest>   move or rename a file/folder\n  rm [-r] <path>    delete a file/folder\n  rmdir <folder>    remove an empty folder\n  find [path] -name <pattern> find files by name\n  locate <name>     search filenames\n  whereis <name>    alias for locate\n  search <text> [path] search inside file contents\n  grep -R <text> [path] search file contents recursively\n  stat <path>       show file details\n  du [path]         show folder/file size\n  df                show virtual storage usage\n  head <file> [n]   show first lines\n  tail <file> [n]   show last lines\n  wc <file>         count lines, words and characters\n  file <path>       identify file or folder\n  realpath <path>   show absolute path\n  basename <path>   show final path component\n  dirname <path>    show parent folder\n  edit <file>       open a text/HTML file in Files\n  preview <file.html> preview an HTML file\n\nOTHER\n  calc <expr>       calculate an expression (e.g. calc sqrt(16)*3)\n  lite <expr>       calculator alias\n  wallpaper [name] list/change wallpaper\n  accent <color>    change accent colour\n  echo <text>       print text\n  history           show commands used this session\n  cls / clear       clear the terminal\n  battery           battery level and charging state\n  net               network status (also: ipconfig)\n  wifi [help]       real Wi-Fi: scan, on/off, connect (needs hros-backend)\n  ping [host]       time an HTTPS request to a host\n  tasklist          list open windows\n  taskkill <id|all> close a window by its id\n  clock <12|24>     set clock format\n  dark [on|off]     toggle dark mode\n  8ball [question]  ask the magic 8-ball\n  notes             list saved notes\n  calnotes          list calendar notes\n  rand [max]        random number\n  uuid              generate a random UUID\n\nTip: quote paths or filenames that contain spaces. Files are stored in Go browser storage and shared with the Files app. Use 'help files' for the focused file-command reference.")},
     cls:function(){out.innerHTML=""},
     clear:function(){out.innerHTML=""},
     echo:function(a){print(a)},
-    ver:function(){print("Go 18 [Version 18.0.2]")},
+    ver:function(){print("Go 18 [Version 18.0.3]")},
     date:function(){print(new Date().toLocaleDateString([],{weekday:"long",year:"numeric",month:"long",day:"numeric"}))},
     time:function(){print(new Date().toLocaleTimeString())},
     whoami:function(){print("go18\\y72892678")},
@@ -2445,7 +2445,7 @@ function buildSettings(body,ctx){
       var t=el("div");
       t.appendChild(el("div","","Go 18"));t.firstChild.style.cssText="font-size:22px;font-weight:600";
       
-      t.appendChild(el("div","note","Version 18.0.2"));
+      t.appendChild(el("div","note","Version 18.0.3"));
       a.appendChild(t);main.appendChild(a);
       main.appendChild(el("h5","",""));
       main.appendChild(el());
@@ -6247,7 +6247,7 @@ document.addEventListener("keydown",function(e){
       add("/root/notes.txt","file","root",O("600"),"Only the administrator (root) can read this file.");
       add("/etc/shadow","file","root",O("600"),"root:$6$hros$locked:19700:0:99999:7:::\nuser:$6$hros$hidden:19700:0:99999:7:::");
       add("/etc/passwd","file","root",O("644"),"root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000:Go User:/home/user:/bin/bash");
-      add("/etc/hros.conf","file","root",O("644"),"# Go 18 system configuration\ntheme=auto\nfilesystem=virtual\nversion=18.0.2");
+      add("/etc/hros.conf","file","root",O("644"),"# Go 18 system configuration\ntheme=auto\nfilesystem=virtual\nversion=18.0.3");
       add("/bin","dir","root",O("755"));
       add("/bin/README","file","root",O("444"),"System programs live here. This file is read-only for everyone.");
       add("/home/user/Private","dir","user",O("700"));
@@ -10566,7 +10566,7 @@ REPO.forEach(function(p){p.versions.forEach(function(v){v.sha=hash(v.html);v.siz
 function repoPkg(id){for(var i=0;i<REPO.length;i++)if(REPO[i].id===id)return REPO[i];return null}
 
 /* ---------------- package manager core ---------------- */
-var SYS_VERSION="18.0.2";
+var SYS_VERSION="18.0.3";
 var OPT={htmleditor:1,draw:1},PROT={set:1,market:1,term:1,auto:1};
 var TAGS={term:"SYSTEM",set:"SYSTEM",market:"SYSTEM",mon:"SYSTEM",auto:"SYSTEM",calc:"TOOLS",files:"TOOLS",timer:"TOOLS",sheet:"OFFICE",notes:"OFFICE",tasks:"OFFICE",rust:"CODE",htmleditor:"CODE",draw:"CREATIVE",bud:"ASSISTANT",search:"INTERNET",ec:"GAMES"};
 function pstate(){var s=store.get("pkg.installed",{});return s&&typeof s==="object"?s:{}}
@@ -14531,7 +14531,7 @@ function p2(n){return n<10?"0"+n:""+n}
  
 var seen=false;
 if(!seen&&!REDUCE){
-  var boot=mk("div","","<div><div class='crb-logo'>Go</div><div class='crb-sub'>Version 18.0.2</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
+  var boot=mk("div","","<div><div class='crb-logo'>Go</div><div class='crb-sub'>Version 18.0.3</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
   boot.id="crBoot";desk.appendChild(boot);
   var fill=boot.querySelector(".crb-bar i"),msg=boot.querySelector(".crb-msg");
   var steps=["Waking the kernel...","Mounting desktop...","Tuning the glow...","Loading apps...","Ready."],i=0;
@@ -24910,7 +24910,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 (function(){
 "use strict";
 if(window.__hrosV10)return;window.__hrosV10=1;
-window.HROS_VERSION="18.0.2";
+window.HROS_VERSION="18.0.3";
 var HD=window.HrData||{},C=window.HrOSCore,HUB=window.HrOS,NATIVE=window.hrosNative||null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function say(x){try{if(x)HUB.ui.toast(x)}catch(e){}}
@@ -25591,7 +25591,7 @@ backup:function(main){
 updates:function(main){
   main.innerHTML='<h3>Updates</h3>';
   var ver=(document.title.match(/17[.\d]*/)||[""])[0];
-  var c=card(main,"Go",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"18.0.2")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
+  var c=card(main,"Go",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"18.0.3")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
   if(!OSM){c.insertAdjacentHTML("beforeend",'<div class="v10note">On a Mac or in a browser, get new versions by downloading the newest Go zip and running setup again. When Go is the operating system, it updates itself from here.</div>');return}
   var st=c.querySelector("[data-st]"),log=c.querySelector("[data-log]");
   function poll(){api("GET","/api/os/job").then(function(j){if(!j)return;log.hidden=false;log.textContent=j.log;log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else st.textContent="System update finished."})}
