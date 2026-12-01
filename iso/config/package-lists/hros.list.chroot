@@ -60,6 +60,9 @@ fonts-dejavu-core
 libgl1-mesa-dri
 libglx-mesa0
 libegl1
+libegl-mesa0
+libgbm1
+libgles2
 mesa-vulkan-drivers
 mesa-va-drivers
 # ---- sound ----
