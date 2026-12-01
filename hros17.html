@@ -28902,7 +28902,7 @@ function batChart(h,W,H){
   area=path+"L"+X(pts[pts.length-1][0]).toFixed(1)+","+H+"L"+X(pts[0][0]).toFixed(1)+","+H+"Z";
   for(var i=1;i<pts.length;i++)if(pts[i][2]&&pts[i-1][2])ch+='<rect x="'+X(pts[i-1][0]).toFixed(1)+'" y="0" width="'+Math.max(1,X(pts[i][0])-X(pts[i-1][0])).toFixed(1)+'" height="'+H+'" class="chg"/>';
   var ticks="";for(var k=0;k<=24;k+=6){var tt=t0+k*3600000;ticks+='<text x="'+X(tt).toFixed(1)+'" y="'+(H+14)+'" text-anchor="'+(k===0?"start":k===24?"end":"middle")+'">'+(k===24?"Now":new Date(tt).toLocaleTimeString([],{hour:"numeric"}))+'</text>'}
-  return '<svg class="batc" viewBox="0 -4 '+W+' '+(H+22)+'" preserveAspectRatio="none">'+ch+'<line x1="0" x2="'+W+'" y1="'+Y(20)+'" y2="'+Y(20)+'" class="low"/><path d="'+area+'" class="a"/><path d="'+path+'" class="l"/>'+ticks+'</svg><div class="v10muted"><i class="lg c"></i> charging &nbsp; <i class="lg r"></i> 20% (Battery saver)</div>';
+  return '<svg class="batc" viewBox="0 -4 '+W+' '+(H+22)+'" preserveAspectRatio="none">'+ch+'<line x1="0" x2="'+W+'" y1="'+Y(20)+'" y2="'+Y(20)+'" class="low"/><path d="'+area+'" class="a"/><path d="'+path+'" class="l"/>'+ticks+'</svg><div class="v10muted"><i class="hrlg c"></i> charging &nbsp; <i class="hrlg r"></i> 20% (Battery saver)</div>';
 }
 function hibAsk(){
   return HUB.ui.confirm("Hibernate now?","HrOS saves everything and turns the computer fully off. When you turn it on again, you're right back where you were. It takes a little longer to start than sleep, but uses no battery.","Hibernate").then(function(ok){
@@ -29084,7 +29084,7 @@ function bootD(){
   st.textContent='.batbig{display:flex;align-items:center;gap:14px}.batbig b{font-size:40px;font-weight:300}.batbig.small b{font-size:30px}.batbig span{opacity:.75}'+
     '.batic{display:inline-block;width:64px;height:28px;border:2px solid currentColor;border-radius:7px;padding:2px;box-sizing:border-box;position:relative;opacity:.9}.batic::after{content:"";position:absolute;right:-6px;top:7px;width:3px;height:10px;border-radius:0 2px 2px 0;background:currentColor}.batic i{display:block;height:100%;border-radius:4px}'+
     '.batc{width:100%;height:140px;overflow:visible}.batc .a{fill:color-mix(in srgb,var(--accent,#3a6bff) 22%,transparent)}.batc .l{fill:none;stroke:var(--accent,#3a6bff);stroke-width:2;vector-effect:non-scaling-stroke}.batc .chg{fill:rgba(47,179,68,.14)}.batc .low{stroke:#e03131;stroke-dasharray:4 4;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.6}.batc text{font-size:10px;fill:currentColor;opacity:.6}'+
-    '.lg{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}.lg.c{background:rgba(47,179,68,.35)}.lg.r{border-top:2px dashed #e03131;height:0;border-radius:0}'+
+    '.hrlg{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}.hrlg.c{background:rgba(47,179,68,.35)}.hrlg.r{border-top:2px dashed #e03131;height:0;border-radius:0}'+
     '.v10s .mono{font-family:var(--mono,monospace);font-size:12px}.v10s .vadd{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}'+
     '#hrVpnTray svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}';
   document.head.appendChild(st);
@@ -29127,7 +29127,7 @@ function heatChart(h,W,H){
   var line="",cap="";h.forEach(function(p,i){line+=(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1);cap+=(i?"L":"M")+X(p[0]).toFixed(1)+","+Yc(p[2]).toFixed(1)});
   var tg=HEAT.j&&HEAT.j.targetC;
   return '<svg class="heatc" viewBox="0 -4 '+W+' '+(H+20)+'" preserveAspectRatio="none">'+(tg?'<line x1="0" x2="'+W+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" class="tg"/>':"")+'<path d="'+cap+'" class="cap"/><path d="'+line+'" class="tmp"/><text x="0" y="'+(H+14)+'">'+Math.round((t1-t0)/60)+' min ago</text><text x="'+W+'" y="'+(H+14)+'" text-anchor="end">Now</text></svg>'+
-    '<div class="v10muted"><i class="lg t"></i> temperature &nbsp; <i class="lg k"></i> CPU speed allowed &nbsp; <i class="lg g"></i> limit for this mode</div>';
+    '<div class="v10muted"><i class="hrlg t"></i> temperature &nbsp; <i class="hrlg k"></i> CPU speed allowed &nbsp; <i class="hrlg g"></i> limit for this mode</div>';
 }
 var _powerPage=PAGES.power;
 PAGES.power=function(main){
@@ -29160,7 +29160,7 @@ function bootE(){
   st.textContent='html.hr-hot *,html.hr-hot *::before,html.hr-hot *::after{animation-duration:0s!important;animation-iteration-count:1!important;transition-duration:0s!important}html.hr-hot #crW .crw{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'+
     '.heatbig{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.heatbig b{font-size:32px;font-weight:300}'+
     '.heatc{width:100%;height:120px;overflow:visible;margin-top:8px}.heatc .tmp{fill:none;stroke:#e8590c;stroke-width:2;vector-effect:non-scaling-stroke}.heatc .cap{fill:none;stroke:var(--accent,#3a6bff);stroke-width:1.5;stroke-dasharray:5 3;vector-effect:non-scaling-stroke}.heatc .tg{stroke:#e03131;stroke-width:1;stroke-dasharray:2 4;vector-effect:non-scaling-stroke;opacity:.7}.heatc text{font-size:10px;fill:currentColor;opacity:.6}'+
-    '.lg.t{background:#e8590c;height:3px}.lg.k{border-top:2px dashed var(--accent,#3a6bff);height:0;border-radius:0}.lg.g{border-top:2px dotted #e03131;height:0;border-radius:0}';
+    '.hrlg.t{background:#e8590c;height:3px}.hrlg.k{border-top:2px dashed var(--accent,#3a6bff);height:0;border-radius:0}.hrlg.g{border-top:2px dotted #e03131;height:0;border-radius:0}';
   document.head.appendChild(st);
   if(HD.live){heatPoll();setInterval(heatPoll,15000)}
   window.HrHeat={state:function(){return HEAT.j},hot:function(){return window.__hrosHot},refresh:heatPoll};
