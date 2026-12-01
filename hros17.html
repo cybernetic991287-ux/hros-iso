@@ -1692,14 +1692,14 @@ function buildTerm(body,ctx){
     }
     box.scrollTop=box.scrollHeight;
   }
-  print("QNX Software - HrOS 17 [Version 17.13.1]","hi");
+  print("QNX Software - HrOS 17 [Version 17.14.0]","hi");
   print("(c) HrOS. Type 'help' for a list of commands.\n");
   var CMD={
     help:function(){print("HrOS 17 Terminal commands:\n\nSYSTEM & APPS\n  help              show this command list\n  help files        show Bash file and folder commands\n  open <app>        open an app (terminal, calc, sheet, rust, notes, hrbud, settings)\n  apps              list installed apps\n  ver               show HrOS version\n  neofetch          system summary\n  sysinfo           system and hardware summary\n  whoami            current user\n  hostname          computer name\n  date / time       current date or time\n  uptime            time since boot\n  restart           restart HrOS 17\n  lock              lock the screen\n  exit              close this terminal window\n\nFILES & FOLDERS\n  pwd               show current folder\n  cd <folder>       change folder\n  ls [-lah] [path]  list files (including .txt and .html)\n  dir [path]        list files (alias for ls)\n  tree [path]       show folder tree\n  mkdir [-p] <dir>  create a folder\n  touch <file>      create an empty file\n  cat <file>        display file contents\n  write <file> <text>  create/replace file contents\n  append <file> <text> add text to the end of a file\n  cp [-r] <src> <dest> copy a file or folder\n  mv <src> <dest>   move or rename a file/folder\n  rm [-r] <path>    delete a file/folder\n  rmdir <folder>    remove an empty folder\n  find [path] -name <pattern> find files by name\n  locate <name>     search filenames\n  whereis <name>    alias for locate\n  search <text> [path] search inside file contents\n  grep -R <text> [path] search file contents recursively\n  stat <path>       show file details\n  du [path]         show folder/file size\n  df                show virtual storage usage\n  head <file> [n]   show first lines\n  tail <file> [n]   show last lines\n  wc <file>         count lines, words and characters\n  file <path>       identify file or folder\n  realpath <path>   show absolute path\n  basename <path>   show final path component\n  dirname <path>    show parent folder\n  edit <file>       open a text/HTML file in Files\n  preview <file.html> preview an HTML file\n\nOTHER\n  calc <expr>       calculate an expression (e.g. calc sqrt(16)*3)\n  lite <expr>       calculator alias\n  wallpaper [name] list/change wallpaper\n  accent <color>    change accent colour\n  echo <text>       print text\n  history           show commands used this session\n  cls / clear       clear the terminal\n  battery           battery level and charging state\n  net               network status (also: ipconfig)\n  wifi [help]       real Wi-Fi: scan, on/off, connect (needs hros-backend)\n  ping [host]       time an HTTPS request to a host\n  tasklist          list open windows\n  taskkill <id|all> close a window by its id\n  clock <12|24>     set clock format\n  dark [on|off]     toggle dark mode\n  8ball [question]  ask the magic 8-ball\n  notes             list saved notes\n  calnotes          list calendar notes\n  rand [max]        random number\n  uuid              generate a random UUID\n\nTip: quote paths or filenames that contain spaces. Files are stored in HrOS browser storage and shared with the Files app. Use 'help files' for the focused file-command reference.")},
     cls:function(){out.innerHTML=""},
     clear:function(){out.innerHTML=""},
     echo:function(a){print(a)},
-    ver:function(){print("QNX Software - HrOS 17 [Version 17.13.1]")},
+    ver:function(){print("QNX Software - HrOS 17 [Version 17.14.0]")},
     date:function(){print(new Date().toLocaleDateString([],{weekday:"long",year:"numeric",month:"long",day:"numeric"}))},
     time:function(){print(new Date().toLocaleTimeString())},
     whoami:function(){print("qnx\\y72892678")},
@@ -2370,7 +2370,7 @@ function buildSettings(body,ctx){
       var t=el("div");
       t.appendChild(el("div","","QNX Software"));t.firstChild.style.cssText="font-size:22px;font-weight:600";
       t.appendChild(el("div","","HomeroomOS 17"));
-      t.appendChild(el("div","note","Version 17.13.1"));
+      t.appendChild(el("div","note","Version 17.14.0"));
       a.appendChild(t);main.appendChild(a);
       main.appendChild(el("h5","",""));
       main.appendChild(el());
@@ -3896,7 +3896,7 @@ document.addEventListener("keydown",function(e){
       ".hs-note{font-size:12px;color:var(--hs-mut);text-align:center;max-width:520px;line-height:1.55}",
       /* all results */
       ".hs-all{display:grid;grid-template-columns:minmax(0,680px) minmax(0,320px);gap:28px;padding:16px 22px 30px;align-items:start}@container (max-width:860px){.hs-all{grid-template-columns:minmax(0,1fr)}.hs-info{order:-1}}",
-      ".hs-view{container-type:inline-size}.hs-meta{font-size:12px;color:var(--hs-mut);margin:0 0 10px}",
+      ".hs-view{container-type:inline-size}.hs-meta{font-size:12px;color:var(--hs-mut);margin:0 0 10px}.hs-by{font-size:11px;color:var(--hs-mut);margin-top:3px}",
       ".hs-r{padding:12px 14px;margin:0 -14px;border-radius:12px;cursor:pointer;transition:background .12s}.hs-r:hover{background:var(--hs-card)}",
       ".hs-site{display:flex;align-items:center;gap:9px;font-size:12px}.hs-fav{width:26px;height:26px;border-radius:50%;background:var(--hs-card);display:grid;place-items:center;flex:none;overflow:hidden}.hs-fav img{width:16px;height:16px}",
       ".hs-site b{display:block;font-weight:500;font-size:13px}.hs-site i{display:block;font-style:normal;color:var(--hs-mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:520px}",
@@ -3929,7 +3929,7 @@ document.addEventListener("keydown",function(e){
       ".hs-load{position:absolute;left:0;top:0;height:3px;width:30%;background:var(--accent);animation:hsLoad 1.1s ease-in-out infinite;z-index:3}@keyframes hsLoad{0%{left:-30%}100%{left:100%}}",
       ".hs-art{max-width:720px;margin:0 auto;padding:22px 26px 40px;font-size:15px;line-height:1.7}.hs-art .src{font-size:12px;color:var(--hs-mut);display:flex;gap:8px;align-items:center;flex-wrap:wrap}",
       ".hs-art h1.ttl{font-size:28px;line-height:1.25;margin:6px 0 18px;font-weight:650}.hs-art .imw{position:relative;margin:12px auto}.hs-art img{max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto}",
-      ".hs-art .imw .hs-dl{position:absolute;right:10px;bottom:10px;opacity:0;transition:opacity .15s}.hs-art .imw:hover .hs-dl{opacity:1}",
+      ".hs-art .imw .hs-dl{position:absolute;right:10px;bottom:10px;opacity:0;transition:opacity .15s}.hs-art .imw .hs-dlx{right:auto;left:10px}.hs-art .imw:hover .hs-dl{opacity:1}",
       ".hs-art a{color:var(--accent);cursor:pointer}.hs-art pre{white-space:pre-wrap;background:var(--hs-card);padding:10px;border-radius:8px;font-size:13px}.hs-art code{font-size:.92em}",
       ".hs-art blockquote{margin:12px 0;padding:2px 14px;border-left:3px solid var(--accent);opacity:.9}.hs-art table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:13px}.hs-art td,.hs-art th{border:1px solid var(--hs-line);padding:4px 8px}.hs-art figcaption{font-size:12px;color:var(--hs-mut);text-align:center}",
       /* messages */
@@ -4034,35 +4034,93 @@ document.addEventListener("keydown",function(e){
     });
     return c.out;
   }
+  function hsGoogleUrl(h){
+    try{var u=new URL(h,"https://www.google.com/");
+      if(/(^|\.)google\.[a-z.]+$/.test(u.hostname)){var q=u.pathname==="/url"?(u.searchParams.get("q")||u.searchParams.get("url")||""):"";return /^https?:/.test(q)?q:""}
+      return /^https?:$/.test(u.protocol)?u.href:""}catch(e){return ""}
+  }
+  function hsParseGoogle(html){
+    var d=hsDoc(html),c=hsCollect();
+    d.querySelectorAll("a h3, a .vvjwJb").forEach(function(h3){
+      var a=h3.closest("a");if(!a)return;var u=hsGoogleUrl(a.getAttribute("href"));if(!u||/(^|\.)google\.[a-z.]+$/.test(hsHost(u)))return;
+      var box=a.closest("div.g, div.MjjYud, div.Gx5Zad, div.tF2Cxc")||a.parentNode&&a.parentNode.parentNode,sn=box&&box.querySelector(".VwiC3b, .BNeawe.s3v9rd, .st, [data-sncf], .lEBKkf");
+      c.add(h3.textContent,u,sn&&sn.textContent);
+    });
+    return c.out;
+  }
+  function hsParseBrave(html){
+    var d=hsDoc(html),c=hsCollect();
+    d.querySelectorAll('[data-type="web"], .snippet.fdb').forEach(function(el){
+      var a=el.querySelector('a[href^="http"]');if(!a)return;
+      var t=el.querySelector(".title, .snippet-title, .search-snippet-title, .heading-serpresult");
+      var sn=el.querySelector(".snippet-description, .generic-snippet .content, .snippet-content, .description");
+      c.add((t||a).textContent,a.getAttribute("href"),sn&&sn.textContent);
+    });
+    return c.out;
+  }
   function E(s){return encodeURIComponent(s)}
   var HS_ENGINES={
-    ddg:{name:"DuckDuckGo",url:function(q){return "https://html.duckduckgo.com/html/?q="+E(q)},parse:hsParseDDG,
-      blocked:function(r){return r.status===202||/anomaly|bots use duckduckgo|challenge-form/i.test(r.text)}},
+    google:{name:"Google",url:function(q){return "https://www.google.com/search?q="+E(q)+"&hl=en&num=20&gbv=1"},parse:hsParseGoogle,
+      blocked:function(r){return /\/sorry\/|unusual traffic|enablejs|Please click <a href="\/httpservice/i.test(r.text)&&!/<h3/i.test(r.text)}},
     bing:{name:"Bing",url:function(q){return "https://www.bing.com/search?q="+E(q)+"&setlang=en&cc=US"},parse:hsParseBing,
       blocked:function(r){return /captcha|verify you are a human|unusual traffic/i.test(r.text)&&!/b_algo/.test(r.text)}},
+    brave:{name:"Brave",url:function(q){return "https://search.brave.com/search?q="+E(q)+"&source=web"},parse:hsParseBrave,
+      blocked:function(r){return r.status===429||(/captcha|rate.?limit|too many requests/i.test(r.text)&&!/data-type="web"/.test(r.text))}},
+    ddg:{name:"DuckDuckGo",url:function(q){return "https://html.duckduckgo.com/html/?q="+E(q)},parse:hsParseDDG,
+      blocked:function(r){return r.status===202||/anomaly|bots use duckduckgo|challenge-form/i.test(r.text)}},
     mojeek:{name:"Mojeek",url:function(q){return "https://www.mojeek.com/search?q="+E(q)},parse:hsParseMojeek,
       blocked:function(r){return /rate limit|too many requests|automated/i.test(r.text)&&!/results-standard/.test(r.text)}},
     wiki:{name:"Wikipedia",url:function(q){return "https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&utf8=1&srlimit=12&srsearch="+E(q)},parse:hsParseWiki,
       blocked:function(){return false}}
   };
-  var HS_ORDER=["ddg","bing","mojeek","wiki"],hsCool={};
+  var HS_ORDER=["google","bing","brave","ddg","mojeek","wiki"],HS_MIX=["google","bing","brave","ddg"],hsCool={};
   function hsStore(k,v){try{if(v!==undefined)localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v));return localStorage.getItem(k)}catch(e){return null}}
   function hsPref(v){return hsStore("hros.search.engine",v)||"auto"}
+  function hsTimeout(p,ms){return Promise.race([p,new Promise(function(_,rej){setTimeout(function(){rej(new Error("timeout"))},ms)})])}
+  /* one engine: {k, res[], bad} */
+  function hsOne(k,q){
+    var en=HS_ENGINES[k];
+    return hsTimeout(hsFetch(en.url(q)),8000).then(function(r){
+      var bad=r.status>=400||en.blocked(r),res=bad?[]:en.parse(r.text);
+      if(bad)hsCool[k]=Date.now()+10*60000;
+      return {k:k,res:res,bad:bad};
+    },function(){return {k:k,res:[],bad:true}});
+  }
+  /* the same page from different engines: ignore http/https, www., trailing /, #… and tracking bits */
+  function hsKey(u){
+    try{var x=new URL(u);["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid","ref","ved","sa"].forEach(function(p){x.searchParams.delete(p)});
+      return (x.hostname.replace(/^(www|m)\./,"")+x.pathname.replace(/\/(index\.html?)?$/,"")+(x.search&&x.search!=="?"?x.search:"")).toLowerCase()}catch(e){return u}
+  }
+  /* merge: a page that several engines rank high comes first (reciprocal rank fusion) */
+  function hsMerge(lists){
+    var by={},order=[];
+    lists.forEach(function(L){
+      L.res.forEach(function(r,i){
+        var key=hsKey(r.url),m=by[key];
+        if(!m){m=by[key]={title:r.title,url:r.url,snippet:r.snippet,score:0,by:[],best:i};order.push(m)}
+        m.score+=1/(8+i);
+        if(m.by.indexOf(HS_ENGINES[L.k].name)<0)m.by.push(HS_ENGINES[L.k].name);
+        if(i<m.best){m.best=i;m.title=r.title}
+        if((r.snippet||"").length>(m.snippet||"").length)m.snippet=r.snippet;
+        if(/^http:/.test(m.url)&&/^https:/.test(r.url))m.url=r.url;
+      });
+    });
+    return order.sort(function(a,b){return b.score-a.score||a.best-b.best}).slice(0,40);
+  }
   function hsSearch(q,pref){
-    var now=Date.now(),list=pref&&pref!=="auto"&&HS_ENGINES[pref]?[pref]:HS_ORDER.filter(function(k){return !(hsCool[k]>now)});
-    if(!list.length)list=["wiki"];
-    var i=0,skipped=[];
-    function next(){
-      if(i>=list.length)return Promise.resolve({res:[],engine:null,skipped:skipped});
-      var k=list[i++],en=HS_ENGINES[k];
-      return hsFetch(en.url(q)).then(function(r){
-        var bad=r.status>=400||en.blocked(r),res=bad?[]:en.parse(r.text);
-        if(res.length)return {res:res,engine:k,skipped:skipped};
-        if(bad){hsCool[k]=Date.now()+10*60000;skipped.push(en.name)}
-        return next();
-      },function(){skipped.push(en.name);return next()});
+    var now=Date.now();
+    if(pref&&pref!=="auto"&&HS_ENGINES[pref]){
+      return hsOne(pref,q).then(function(o){return {res:o.res,engine:pref,engines:[HS_ENGINES[pref].name],skipped:o.bad?[HS_ENGINES[pref].name]:[]}});
     }
-    return next();
+    var list=HS_MIX.filter(function(k){return !(hsCool[k]>now)}),skipped=HS_MIX.filter(function(k){return hsCool[k]>now}).map(function(k){return HS_ENGINES[k].name});
+    return Promise.all(list.map(function(k){return hsOne(k,q)})).then(function(rs){
+      var ok=rs.filter(function(o){return o.res.length});
+      rs.forEach(function(o){if(!o.res.length)skipped.push(HS_ENGINES[o.k].name)});
+      if(ok.length)return {res:hsMerge(ok),engine:"mix",engines:ok.map(function(o){return HS_ENGINES[o.k].name}),skipped:skipped};
+      /* every big engine said no: try the small ones one by one */
+      return ["mojeek","wiki"].reduce(function(p,k){return p.then(function(o){if(o)return o;return hsOne(k,q).then(function(x){if(x.res.length)return {res:x.res,engine:k,engines:[HS_ENGINES[k].name],skipped:skipped};skipped.push(HS_ENGINES[k].name);return null})})},Promise.resolve(null))
+        .then(function(o){return o||{res:[],engine:null,engines:[],skipped:skipped}});
+    });
   }
   /* Wikipedia info card for the right-hand side */
   function hsInfo(q){
@@ -4094,9 +4152,46 @@ document.addEventListener("keydown",function(e){
     });
     return out;
   }
+  function hsJsStr(s){try{return JSON.parse('"'+s+'"')}catch(e){return s}}
+  function hsParseDDGImages(text){
+    var j;try{j=JSON.parse(text)}catch(e){return []}
+    return (j.results||[]).filter(function(r){return /^https?:/.test(r.image||"")}).map(function(r){return {full:r.image,thumb:r.thumbnail||r.image,title:r.title||"",page:r.url||""}});
+  }
+  function hsParseBraveImages(html){
+    var out=[],seen={},m,full=[],thumbs=[],titles=[];
+    var rf=/"?properties"?\s*:\s*\{\s*"?url"?\s*:\s*"(https?:[^"]+)"/g,rt=/"?thumbnail"?\s*:\s*\{\s*"?src"?\s*:\s*"(https?:[^"]+)"/g;
+    while((m=rf.exec(html)))full.push(hsJsStr(m[1]));
+    while((m=rt.exec(html)))thumbs.push(hsJsStr(m[1]));
+    full.forEach(function(f,i){if(seen[f])return;seen[f]=1;out.push({full:f,thumb:thumbs[i]||f,title:"",page:""})});
+    if(!out.length){var d=hsDoc(html);d.querySelectorAll("img[src*='imgs.search.brave.com']").forEach(function(im){var s=im.getAttribute("src");if(!seen[s]){seen[s]=1;out.push({full:s,thumb:s,title:im.getAttribute("alt")||"",page:""})}})}
+    return out;
+  }
+  function hsParseGoogleImages(html){
+    var d=hsDoc(html),out=[],seen={};
+    d.querySelectorAll('a[href*="imgres?"]').forEach(function(a){
+      try{var u=new URL(a.getAttribute("href"),"https://www.google.com/"),f=u.searchParams.get("imgurl");if(!f||seen[f]||!/^https?:/.test(f))return;seen[f]=1;
+        var im=a.querySelector("img");out.push({full:f,thumb:(im&&im.getAttribute("src"))||f,title:(im&&im.getAttribute("alt"))||"",page:u.searchParams.get("imgrefurl")||""})}catch(e){}
+    });
+    if(!out.length)d.querySelectorAll('img[src^="https://encrypted-tbn"]').forEach(function(im){var a=im.closest("a"),pg=a?hsGoogleUrl(a.getAttribute("href")):"";var s=im.getAttribute("src");if(seen[s])return;seen[s]=1;out.push({full:s,thumb:s,title:im.getAttribute("alt")||"",page:pg})});
+    return out;
+  }
+  var HS_IMG={
+    bing:{name:"Bing",get:function(q){return hsFetch("https://www.bing.com/images/search?q="+E(q)+"&form=HDRSC2&first=1&setlang=en").then(function(r){return hsParseBingImages(r.text)})}},
+    ddg:{name:"DuckDuckGo",get:function(q){return hsFetch("https://duckduckgo.com/?q="+E(q)+"&iax=images&ia=images").then(function(r){
+      var v=(/vqd=["']?([\d-]+)/.exec(r.text)||[])[1];if(!v)return [];
+      return hsFetch("https://duckduckgo.com/i.js?l=us-en&o=json&q="+E(q)+"&vqd="+v+"&f=,,,,,&p=1").then(function(r2){return hsParseDDGImages(r2.text)});
+    })}},
+    brave:{name:"Brave",get:function(q){return hsFetch("https://search.brave.com/images?q="+E(q)).then(function(r){return hsParseBraveImages(r.text)})}},
+    google:{name:"Google",get:function(q){return hsFetch("https://www.google.com/search?q="+E(q)+"&tbm=isch&hl=en&gbv=1").then(function(r){return hsParseGoogleImages(r.text)})}}
+  };
+  function hsImgKey(u){try{var x=new URL(u);return (x.hostname.replace(/^www\./,"")+x.pathname).toLowerCase()}catch(e){return u}}
   function hsImages(q){
-    return hsFetch("https://www.bing.com/images/search?q="+E(q)+"&form=HDRSC2&first=1&setlang=en").then(function(r){return hsParseBingImages(r.text)},function(){return []}).then(function(a){
-      if(a.length)return {imgs:a,from:"Bing Images"};
+    var ks=Object.keys(HS_IMG);
+    return Promise.all(ks.map(function(k){return hsTimeout(HS_IMG[k].get(q),9000).then(function(a){return {k:k,a:a||[]}},function(){return {k:k,a:[]}})})).then(function(rs){
+      var by={},order=[],from=[];
+      rs.forEach(function(o){if(o.a.length)from.push(HS_IMG[o.k].name);o.a.slice(0,60).forEach(function(im,i){var key=hsImgKey(im.full),m=by[key];if(!m){m=by[key]=Object.assign({score:0,by:[]},im);order.push(m)}m.score+=1/(5+i);if(m.by.indexOf(HS_IMG[o.k].name)<0)m.by.push(HS_IMG[o.k].name);if(!m.title&&im.title)m.title=im.title;if(!m.page&&im.page)m.page=im.page})});
+      var imgs=order.sort(function(a,b){return b.score-a.score}).slice(0,120);
+      if(imgs.length)return {imgs:imgs,from:from.join(", ")};
       return hsFetch("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=40&prop=imageinfo&iiprop=url|mime&iiurlwidth=360&gsrsearch="+E(q))
         .then(function(r){return {imgs:hsParseCommons(r.text),from:"Wikimedia Commons"}},function(){return {imgs:[],from:""}});
     });
@@ -4117,13 +4212,15 @@ document.addEventListener("keydown",function(e){
     if(!window.HrFiles){toast("Files isn't available right now");return Promise.reject(new Error("no files"))}
     return window.HrFiles.save(name,blob,src||"HrOS Search").then(function(r){toast("Saved to Files: "+r.name);return r},function(e){toast("Couldn't save: "+(e&&e.message||"storage error"));throw e});
   }
-  function hsSaveUrl(url,hint){
+  function hsSaveUrl(url,hint,exp){
     if(!window.HrData||!HrData.live){toast("Saving needs hros-backend");return Promise.resolve()}
     toast("Saving to Files\u2026");
     return hsGet(url).then(function(r){
       if(r.status>=400)throw new Error("the site answered "+r.status);
       if(/text\/html/.test(r.type)&&/\.(jpe?g|png|gif|webp)(\?|$)/i.test(url))throw new Error("the site sent a web page instead of the picture");
-      return hsSaveBlob(hsFileName(r.url||url,r.type,hint),new Blob([r.bytes],{type:r.type.split(";")[0]||"application/octet-stream"}));
+      var nm=hsFileName(r.url||url,r.type,hint),bl=new Blob([r.bytes],{type:r.type.split(";")[0]||"application/octet-stream"});
+      if(exp&&window.HrExp)return HrExp.packBlob(nm,bl).then(function(pk){return hsSaveBlob(nm+".exp",pk.blob).then(function(){toast("Saved "+HrExp.said(nm,pk))})});
+      return hsSaveBlob(nm,bl);
     }).catch(function(e){toast("Couldn't save: "+e.message)});
   }
   window.HrSearchSave=hsSaveUrl;
@@ -4172,7 +4269,8 @@ document.addEventListener("keydown",function(e){
       var w=document.createElement("div");w.className="imw";
       var el=document.createElement("img");el.src=s;el.alt=alt||"";el.loading="lazy";el.referrerPolicy="no-referrer";el.onerror=function(){w.remove()};
       var b=document.createElement("button");b.className="hs-dl";b.innerHTML=SV.dl+"Save";b.setAttribute("data-save",s);b.title="Save this picture to HrOS Files";
-      w.appendChild(el);w.appendChild(b);dst.appendChild(w);
+      var bx=document.createElement("button");bx.className="hs-dl hs-dlx";bx.textContent=".exp";bx.setAttribute("data-save-exp",s);bx.title="Save as .exp (smaller, expands when you open it)";
+      w.appendChild(el);w.appendChild(b);w.appendChild(bx);dst.appendChild(w);
     }
     function clean(src,dst){
       src.childNodes.forEach(function(n){
@@ -4259,7 +4357,7 @@ document.addEventListener("keydown",function(e){
       '<button class="hs-pill" data-a="mode" title="Switch between the real page and a clean reader view">Reader</button>'+
       '<button class="hs-ib" data-a="win" title="Open in a new HrOS Search window">'+SV.win+'</button></div>'+
       '<div class="hs-tabs" hidden><button class="hs-tab" data-tab="all">'+SV.all+'All</button><button class="hs-tab" data-tab="images">'+SV.img+'Images</button><button class="hs-tab" data-tab="videos">'+SV.vid+'Videos</button><span class="sp"></span>'+
-      '<label style="font-size:12px;opacity:.7;margin-right:6px">Search site</label><select class="hs-eng" aria-label="Search site"><option value="auto">Auto</option>'+HS_ORDER.map(function(k){return '<option value="'+k+'">'+HS_ENGINES[k].name+'</option>'}).join("")+'</select></div>'+
+      '<label style="font-size:12px;opacity:.7;margin-right:6px">Search site</label><select class="hs-eng" aria-label="Search site"><option value="auto">All (best match)</option>'+HS_ORDER.map(function(k){return '<option value="'+k+'">'+HS_ENGINES[k].name+'</option>'}).join("")+'</select></div>'+
       '<div class="hs-view"></div>';
     var view=body.querySelector(".hs-view"),q=body.querySelector(".hs-q"),bar=body.querySelector(".hs-bar"),tabs=body.querySelector(".hs-tabs"),fi=body.querySelector(".hs-fi");
     var live=!!(window.HrData&&HrData.live),hist=[],pos=-1,seq=0,dead=false,frame=null,wv=null,quiet=false;
@@ -4335,10 +4433,10 @@ document.addEventListener("keydown",function(e){
           box.querySelector("[data-r]").onclick=render;var au=box.querySelector("[data-auto]");if(au)au.onclick=function(){hsPref("auto");render()};
           return;
         }
-        var h='<div class="hs-meta">'+o.res.length+' results from '+esc(HS_ENGINES[o.engine].name)+(o.skipped.length&&pref==="auto"?' \u00b7 skipped '+esc(o.skipped.join(", "))+' (busy)':'')+'</div><div class="hs-strip" hidden></div>';
+        var h='<div class="hs-meta">'+o.res.length+' results '+(o.engine==="mix"?'matched across '+esc(o.engines.join(", ")):'from '+esc(HS_ENGINES[o.engine].name))+(o.skipped.length&&pref==="auto"?' \u00b7 not answering: '+esc(o.skipped.join(", ")):'')+'</div><div class="hs-strip" hidden></div>';
         o.res.forEach(function(r,i){
           h+='<div class="hs-r" data-i="'+i+'"><button class="nw" data-nw="'+i+'" title="Open in a new HrOS Search window">New window</button><div class="hs-site"><span class="hs-fav"><img src="https://icons.duckduckgo.com/ip3/'+esc(encodeURIComponent(hsHost(r.url)))+'.ico" alt="" onerror="this.style.visibility=\'hidden\'"></span><span><b>'+esc(hsSiteName(r.url))+'</b><i>'+esc(hsCrumbs(r.url))+'</i></span></div>'+
-            '<div class="t">'+esc(r.title)+'</div><div class="s">'+esc(r.snippet)+'</div></div>';
+            '<div class="t">'+esc(r.title)+'</div><div class="s">'+esc(r.snippet)+'</div>'+(r.by&&r.by.length>1?'<div class="hs-by">Found by '+esc(r.by.join(" \u00b7 "))+'</div>':'')+'</div>';
         });
         main.innerHTML=h;
         main.querySelectorAll(".hs-r").forEach(function(el){
@@ -4377,11 +4475,12 @@ document.addEventListener("keydown",function(e){
       function show(){
         var x=imgs[i];
         lb.innerHTML='<div class="img"><img src="'+esc(x.full)+'" alt="" referrerpolicy="no-referrer" onerror="if(this.src!==\''+esc(x.thumb).replace(/'/g,"\\'")+'\')this.src=\''+esc(x.thumb).replace(/'/g,"\\'")+'\'"><button class="nav p" title="Previous">&#8249;</button><button class="nav n" title="Next">&#8250;</button><button class="x" title="Close">&times;</button></div>'+
-          '<div class="bot"><span>'+esc(x.title||"Picture")+(x.page?' \u00b7 '+esc(hsHost(x.page)):'')+'</span>'+(x.page?'<button class="pill2" data-pg>Visit page</button>':'')+'<button class="hs-dl" data-sv>'+SV.dl+'Save to Files</button></div>';
+          '<div class="bot"><span>'+esc(x.title||"Picture")+(x.page?' \u00b7 '+esc(hsHost(x.page)):'')+'</span>'+(x.page?'<button class="pill2" data-pg>Visit page</button>':'')+'<button class="hs-dl" data-sv>'+SV.dl+'Save to Files</button><button class="hs-dl" data-svx>Save as .exp</button></div>';
         lb.querySelector(".p").onclick=function(){i=(i-1+imgs.length)%imgs.length;show()};
         lb.querySelector(".n").onclick=function(){i=(i+1)%imgs.length;show()};
         lb.querySelector(".x").onclick=function(){lb.remove()};
         lb.querySelector("[data-sv]").onclick=function(){hsSaveUrl(x.full,x.title)};
+        lb.querySelector("[data-svx]").onclick=function(){hsSaveUrl(x.full,x.title,true)};
         var pg=lb.querySelector("[data-pg]");if(pg)pg.onclick=function(){go({t:"page",url:x.page})};
       }
       lb.addEventListener("keydown",function(ev){if(ev.key==="Escape")lb.remove();else if(ev.key==="ArrowLeft"){i=(i-1+imgs.length)%imgs.length;show()}else if(ev.key==="ArrowRight"){i=(i+1)%imgs.length;show()}});
@@ -4523,6 +4622,7 @@ document.addEventListener("keydown",function(e){
     window.addEventListener("message",onMsg);
 
     view.addEventListener("click",function(ev){
+      var sx=ev.target.closest("[data-save-exp]");if(sx){ev.preventDefault();hsSaveUrl(sx.getAttribute("data-save-exp"),(sx.parentNode.querySelector("img")||{}).alt,true);return}
       var s=ev.target.closest("[data-save]");if(s){ev.preventDefault();hsSaveUrl(s.getAttribute("data-save"),(s.parentNode.querySelector("img")||{}).alt);return}
       var a=ev.target.closest("a[data-href]");if(!a)return;
       ev.preventDefault();var u=a.getAttribute("data-href");
@@ -5001,6 +5101,7 @@ document.addEventListener("keydown",function(e){
       ab("Rename",rename);
       ab("Open in app",function(){openIn(f)});
       ab("Download",function(){download(f)});
+      ab(/\.exp$/i.test(f.name)?"Expand copy":"Save as .exp",function(){if(!window.HrExp){toast("Not ready yet");return}HrExp.libToggle(f).then(function(r){refresh();if(r&&r.packed&&window.HrOS&&HrOS.ui)HrOS.ui.confirm("Remove the original?","The .exp copy has everything. Delete the big “"+f.name+"” to free the space?","Delete").then(function(ok){if(ok)delFile(f.id).then(function(){sel=null;refresh()})})},function(e){toast(e.message)})});
       ab("Delete",function(b){
         if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Really delete?";delT=setTimeout(function(){b.classList.remove("arm");b.textContent="Delete"},3000);return}
         delFile(f.id).then(function(){sel=null;refresh();toast(window.HrBin?"Moved to the Recycle Bin":"File deleted")},fail);
@@ -6038,7 +6139,7 @@ document.addEventListener("keydown",function(e){
       add("/root/notes.txt","file","root",O("600"),"Only the administrator (root) can read this file.");
       add("/etc/shadow","file","root",O("600"),"root:$6$hros$locked:19700:0:99999:7:::\nuser:$6$hros$hidden:19700:0:99999:7:::");
       add("/etc/passwd","file","root",O("644"),"root:x:0:0:root:/root:/bin/bash\nuser:x:1000:1000:HrOS User:/home/user:/bin/bash");
-      add("/etc/hros.conf","file","root",O("644"),"# HrOS 17 system configuration\ntheme=auto\nfilesystem=virtual\nversion=17.13.1");
+      add("/etc/hros.conf","file","root",O("644"),"# HrOS 17 system configuration\ntheme=auto\nfilesystem=virtual\nversion=17.14.0");
       add("/bin","dir","root",O("755"));
       add("/bin/README","file","root",O("444"),"System programs live here. This file is read-only for everyone.");
       add("/home/user/Private","dir","user",O("700"));
@@ -10357,7 +10458,7 @@ REPO.forEach(function(p){p.versions.forEach(function(v){v.sha=hash(v.html);v.siz
 function repoPkg(id){for(var i=0;i<REPO.length;i++)if(REPO[i].id===id)return REPO[i];return null}
 
 /* ---------------- package manager core ---------------- */
-var SYS_VERSION="17.13.1";
+var SYS_VERSION="17.14.0";
 var OPT={htmleditor:1,draw:1},PROT={set:1,market:1,term:1,auto:1};
 var TAGS={term:"SYSTEM",set:"SYSTEM",market:"SYSTEM",mon:"SYSTEM",auto:"SYSTEM",calc:"TOOLS",files:"TOOLS",timer:"TOOLS",sheet:"OFFICE",notes:"OFFICE",tasks:"OFFICE",rust:"CODE",htmleditor:"CODE",draw:"CREATIVE",bud:"ASSISTANT",search:"INTERNET",ec:"GAMES"};
 function pstate(){var s=store.get("pkg.installed",{});return s&&typeof s==="object"?s:{}}
@@ -11671,7 +11772,7 @@ var CSS=
 ".hx-row:hover{background:rgba(255,255,255,.06)}.hx-row.on{background:color-mix(in srgb,var(--accent,#2b8cff) 26%,transparent)}.hx-row.dim{opacity:.45}"+
 ".hx-row .ic{width:26px;height:22px;flex:none;border-radius:5px;display:grid;place-items:center;font:700 8px ui-monospace,monospace;background:#3b5bdb;color:#fff}.hx-row .ic.d{background:none;color:#f5b72a;font-size:16px}"+
 ".hx-row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hx-row small{color:#8a9bb5;font-size:11px}"+
-".hx-name{display:flex;gap:8px;align-items:center;padding:10px 16px 0}.hx-name input{flex:1;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;padding:0 10px;font:inherit;outline:0}.hx-name input:focus{border-color:var(--accent,#2b8cff)}"+
+".hx-exp{display:flex;gap:7px;align-items:center;padding:8px 16px 0;font-size:12.5px;opacity:.9}.hx-exp small{opacity:.6}.hx-name{display:flex;gap:8px;align-items:center;padding:10px 16px 0}.hx-name input{flex:1;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.25);color:#fff;padding:0 10px;font:inherit;outline:0}.hx-name input:focus{border-color:var(--accent,#2b8cff)}"+
 ".hx-err{color:#ff8a84;font-size:12px;padding:6px 18px 0;min-height:18px}"+
 ".hx-menu{position:fixed;z-index:2147483000;min-width:200px;padding:5px;border-radius:12px;background:rgba(18,23,34,.98);border:1px solid rgba(255,255,255,.13);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#e8eef8;font:13px system-ui;animation:hxU .12s}"+
 ".hx-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 11px;border:0;border-radius:8px;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}.hx-menu button:hover,.hx-menu button.kb{background:rgba(255,255,255,.09)}.hx-menu button:disabled{opacity:.4;cursor:default}"+
@@ -11753,7 +11854,7 @@ function pickFile(opt){
     var cwd=home(opt.dir||"/home/user");if(!VFS.isDir(cwd))cwd="/home/user";
     var selPath=null;
     var d=el("div","hx-dlg");
-    d.innerHTML="<h3></h3><div class='hx-crumb'></div><div class='hx-list' role='listbox'></div>"+(mode==="save"?"<div class='hx-name'><label>Name</label><input type='text' spellcheck='false'></div>":"")+"<div class='hx-err'></div><div class='hx-bar'><span style='flex:1;color:#8a9bb5;font-size:11.5px' data-hint></span><button class='hx-btn' data-up>⬆ Up</button><button class='hx-btn' data-nf>+ Folder</button><button class='hx-btn' data-x>Cancel</button><button class='hx-btn pri' data-ok></button></div>";
+    d.innerHTML="<h3></h3><div class='hx-crumb'></div><div class='hx-list' role='listbox'></div>"+(mode==="save"?"<div class='hx-name'><label>Name</label><input type='text' spellcheck='false'></div><label class='hx-exp'><input type='checkbox'> Save as .exp <small>stays small, only expands while it's open</small></label>":"")+"<div class='hx-err'></div><div class='hx-bar'><span style='flex:1;color:#8a9bb5;font-size:11.5px' data-hint></span><button class='hx-btn' data-up>⬆ Up</button><button class='hx-btn' data-nf>+ Folder</button><button class='hx-btn' data-x>Cancel</button><button class='hx-btn pri' data-ok></button></div>";
     d.querySelector("h3").textContent=opt.title||(mode==="save"?"Save as":"Open a file");
     d.querySelector("[data-ok]").textContent=mode==="save"?"Save":"Open";
     d.querySelector("[data-hint]").textContent=exts.length?(mode==="save"?"Saves as ":"Shows ")+exts.map(function(x){return "."+x}).join(", "):"";
@@ -11787,6 +11888,7 @@ function pickFile(opt){
       if(VFS.exists(p)){if(VFS.isDir(p)){err.textContent="That's a folder";return}
         if(!d.dataset.ow){d.dataset.ow=p;err.textContent="“"+n+"” already exists — click Save again to replace it";return}
         if(d.dataset.ow!==p){d.dataset.ow=p;err.textContent="“"+n+"” already exists — click Save again to replace it";return}}
+      var xb=d.querySelector('.hx-exp input');if(xb&&xb.checked&&window.HrExp)HrExp.markSave(p);
       close(p);
     }
     okB.onclick=finish;
@@ -14342,7 +14444,7 @@ function p2(n){return n<10?"0"+n:""+n}
  
 var seen=false;
 if(!seen&&!REDUCE){
-  var boot=mk("div","","<div><div class='crb-logo'>HrOS</div><div class='crb-sub'>Version 17.13.1 &middot; QNX Software</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
+  var boot=mk("div","","<div><div class='crb-logo'>HrOS</div><div class='crb-sub'>Version 17.14.0 &middot; QNX Software</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
   boot.id="crBoot";desk.appendChild(boot);
   var fill=boot.querySelector(".crb-bar i"),msg=boot.querySelector(".crb-msg");
   var steps=["Waking the kernel...","Mounting desktop...","Tuning the glow...","Loading apps...","Ready."],i=0;
@@ -24570,7 +24672,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 (function(){
 "use strict";
 if(window.__hrosV10)return;window.__hrosV10=1;
-window.HROS_VERSION="17.13.1";
+window.HROS_VERSION="17.14.0";
 var HD=window.HrData||{},C=window.HrOSCore,HUB=window.HrOS,NATIVE=window.hrosNative||null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function say(x){try{if(x)HUB.ui.toast(x)}catch(e){}}
@@ -25235,7 +25337,7 @@ backup:function(main){
 updates:function(main){
   main.innerHTML='<h3>Updates</h3>';
   var ver=(document.title.match(/17[.\d]*/)||[""])[0];
-  var c=card(main,"HrOS",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"17.13.1")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
+  var c=card(main,"HrOS",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"17.14.0")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
   if(!OSM){c.insertAdjacentHTML("beforeend",'<div class="v10note">On a Mac or in a browser, get new versions by downloading the newest HrOS zip and running setup again. When HrOS is the operating system, it updates itself from here.</div>');return}
   var st=c.querySelector("[data-st]"),log=c.querySelector("[data-log]");
   function poll(){api("GET","/api/os/job").then(function(j){if(!j)return;log.hidden=false;log.textContent=j.log;log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else st.textContent="System update finished."})}
@@ -25917,6 +26019,7 @@ function realUrl(path){return "/api/fs/read?path="+encodeURIComponent(path)}
 function sizeTxt(n){return fmtSize(n)}
 /* open any file (library item, real file, or a file from this computer) with the right HrOS app */
 function openItem(it){
+  if(ext(it.name)==="exp"){expOpen(it);return}
   var k=kindOf(it.name,it.type);
   var app=k==="image"?"photos":k==="audio"||k==="video"?"media":k==="pdf"?"pdf":k==="code"||k==="text"?"code":null;
   if(!app){say("HrOS can't open "+it.name+" yet");return}
@@ -25955,7 +26058,7 @@ function buildComputer(body,ctx){
   body.classList.add("v10app");
   if(!OSM){body.innerHTML='<div class="v10empty">'+AIC.computer+'<h3>This Computer</h3><p>Shows the real files and USB drives of the computer when HrOS is the operating system (from the ISO). On a Mac or in a browser, HrOS keeps its own files in the Files app.</p></div>';return {}}
   var cwd=(ctx.opt&&ctx.opt.path)||"~",hidden=false,sel=null,dead=false;
-  body.innerHTML='<div class="v10split"><nav class="side"></nav><div class="main"><div class="v10tb"><button data-up title="Up">⬆</button><span class="crumb"></span><span class="sp"></span><button data-new>New folder</button><button data-imp>Copy to Files library</button><button data-exp>Add from Files library</button><button data-ow>Open with…</button><button data-ren>Rename</button><button data-del>Delete</button><button data-zip title="Compress to .zip, or extract a .zip">Zip / Unzip</button><label><input type="checkbox" data-hid> Hidden</label></div><div class="v10files"></div></div></div>';
+  body.innerHTML='<div class="v10split"><nav class="side"></nav><div class="main"><div class="v10tb"><button data-up title="Up">⬆</button><span class="crumb"></span><span class="sp"></span><button data-new>New folder</button><button data-imp>Copy to Files library</button><button data-exp>Add from Files library</button><button data-ow>Open with…</button><button data-ren>Rename</button><button data-del>Delete</button><button data-zip title="Compress to .zip, or extract a .zip">Zip / Unzip</button><button data-xp title="Save a file as .exp: it stays small and only expands while it\'s open">.exp</button><label><input type="checkbox" data-hid> Hidden</label></div><div class="v10files"></div></div></div>';
   var side=body.querySelector(".side"),list=body.querySelector(".v10files"),crumb=body.querySelector(".crumb"),j0=null;
   function places(){
     var home="~";
@@ -26013,6 +26116,17 @@ function buildComputer(body,ctx){
     var files=[];
     var go=x.dir?collect(p,x.name,files).then(function(){files.unshift({name:x.name+"/",dir:true})}):fetch(realUrl(p)).then(function(r){return r.arrayBuffer()}).then(function(bf){files.push({name:x.name,data:new Uint8Array(bf)})});
     busyBtn(b,go.then(function(){return makeZip(files)}).then(function(blob){return fetch("/api/fs/write?path="+encodeURIComponent(p.replace(/\.[^.\/]+$/,"")+".zip"),{method:"POST",headers:{"X-HrOS":"1"},body:blob}).then(function(r){return r.json()}).then(okOr)})).then(function(){say("Made "+x.name.replace(/\.[^.]+$/,"")+".zip");load()}).catch(function(e){say(e.message)});
+  };
+  body.querySelector("[data-xp]").onclick=function(){
+    var x=selected();if(!x||x.dir){say(x?"Pick a file (zip a folder first)":"Pick a file first");return}
+    var p=cwd+"/"+x.name,b=this;
+    if(/\.exp$/i.test(x.name)){busyBtn(b,expItemBytes({path:p,name:x.name}).then(expUnpack).then(function(u){return expExpandCopy({path:p,name:x.name},u)})).then(load).catch(function(e){say(e.message)});return}
+    busyBtn(b,expMake({path:p,name:x.name}).then(function(pk){
+      return fetch("/api/fs/write?path="+encodeURIComponent(p+".exp"),{method:"POST",headers:{"X-HrOS":"1"},body:pk.blob}).then(function(r){return r.json()}).then(okOr).then(function(){
+        say(expSaid(x.name,pk));load();
+        return HUB_UI().confirm("Remove the original?","“"+x.name+".exp” has everything. Move the big “"+x.name+"” to the Recycle Bin to free the space?","Move to Recycle Bin").then(function(ok){if(ok)return trashReal(p).then(function(){load()})});
+      });
+    })).catch(function(e){say(e.message)});
   };
   places();load();
   var iv=setInterval(places,6000);
@@ -29204,7 +29318,7 @@ function bootE2(){
   window.addEventListener("hros-alarms",function(){setTimeout(wakeSync,500)});
 }
 
-/* =================== HrOS 17.13.1: Lite graphics (fast on slow / software-drawn screens) =================== */
+/* =================== HrOS 17.14.0: Lite graphics (fast on slow / software-drawn screens) =================== */
 var LITE_WHY="";
 function softwareGpu(){
   try{
@@ -29242,6 +29356,136 @@ function bootLite(){
   window.HrLite={on:function(){return document.documentElement.classList.contains("hros-lite")},why:function(){return LITE_WHY},apply:liteApply};
 }
 
+/* =================== HrOS 17.14: .exp — expandable files (stored small, expanded only while open) =================== */
+/* layout: "HREXP1" · 4-byte header length · JSON header {v,name,type,size,alg,webp} · data */
+var EXP_MAGIC=[72,82,69,88,80,49];
+function isExpBytes(u8){return u8&&u8.length>10&&EXP_MAGIC.every(function(c,i){return u8[i]===c})}
+function expSmallerPicture(u8,type){
+  if(!/^image\/(jpeg|png|bmp)$/.test(type)||typeof createImageBitmap==="undefined")return Promise.resolve(null);
+  return createImageBitmap(new Blob([u8],{type:type})).then(function(bm){
+    var c=document.createElement("canvas");c.width=bm.width;c.height=bm.height;c.getContext("2d").drawImage(bm,0,0);
+    return new Promise(function(res){c.toBlob(function(b){res(b&&b.type==="image/webp"?b:null)},"image/webp",0.9)});
+  }).then(function(b){return b?b.arrayBuffer().then(function(a){var w=new Uint8Array(a);return w.length<u8.length*0.85?w:null}):null}).catch(function(){return null});
+}
+/* pack: name + bytes → .exp Blob (pictures may be re-saved as WebP 90% when that's much smaller) */
+function expPack(name,type,u8,opt){
+  opt=opt||{};type=type||mimeOf(name);
+  return (opt.pictures===false?Promise.resolve(null):expSmallerPicture(u8,type)).then(function(w){
+    var body=w||u8,hd={v:1,name:name,type:w?"image/webp":type,size:body.length,orig:u8.length,alg:"store",webp:!!w};
+    return (body.length>64?deflateRaw(body):Promise.resolve(null)).then(function(z){
+      if(z&&z.length<body.length*0.98){hd.alg="deflate-raw";body=z}
+      var hj=new TextEncoder().encode(JSON.stringify(hd)),len=new Uint8Array(4);new DataView(len.buffer).setUint32(0,hj.length,true);
+      return {blob:new Blob([new Uint8Array(EXP_MAGIC),len,hj,body],{type:"application/x-hros-exp"}),header:hd};
+    });
+  });
+}
+/* unpack: .exp bytes → {name,type,blob,header} — this is the only time it takes full space, and only in memory */
+function expUnpack(u8){
+  if(!isExpBytes(u8))return Promise.reject(Error("That isn't an .exp file (or it's damaged)"));
+  var n=new DataView(u8.buffer,u8.byteOffset+6,4).getUint32(0,true),hd=JSON.parse(new TextDecoder().decode(u8.subarray(10,10+n))),data=u8.subarray(10+n);
+  return (hd.alg==="deflate-raw"?inflateRaw(data):Promise.resolve(data.slice())).then(function(b){
+    var name=hd.webp?String(hd.name).replace(/\.(jpe?g|png|bmp)$/i,"")+".webp":hd.name;
+    return {name:name,type:hd.type,blob:new Blob([b],{type:hd.type}),bytes:b,header:hd};
+  });
+}
+function expItemBytes(it){
+  if(it.vfs)return Promise.resolve(vfsBytes(window.HrOSVirtualFS.read(it.vfs)));
+  if(it.blob)return it.blob.arrayBuffer().then(function(a){return new Uint8Array(a)});
+  if(it.path)return fetch(realUrl(it.path)).then(function(r){if(!r.ok)throw Error("Couldn't read "+it.name);return r.arrayBuffer()}).then(function(a){return new Uint8Array(a)});
+  return Promise.reject(Error("Nothing to open"));
+}
+function expFmt(n){return fmtSize(n)}
+/* open an .exp from anywhere: expand in memory, show it in the right app */
+function expOpen(it){
+  return expItemBytes(it).then(expUnpack).then(function(x){
+    var rec={name:x.name,type:x.type,blob:x.blob,fromExp:it.name};
+    var _k=kindOf(x.name,x.type);
+    if(_k==="other"&&!/^text\//.test(x.type)){
+      return HUB_UI().confirm("Open “"+x.name+"”?","HrOS has no app for this kind of file. Expand a normal copy next to the .exp instead?","Expand copy").then(function(ok){if(ok)return expExpandCopy(it,x)});
+    }
+    if(_openExtraBeforeExp&&_openExtraBeforeExp(rec))return;
+    openItem(rec);
+  }).catch(function(e){say(e.message)});
+}
+function HUB_UI(){return (window.HrOS&&window.HrOS.ui)||{confirm:function(t,m){return Promise.resolve(window.confirm(t+"\n\n"+m))}}}
+function expExpandCopy(it,x){
+  if(it.path){var dir=it.path.replace(/\/[^\/]+$/,""),t=dir+"/"+x.name;
+    return fetch("/api/fs/write?path="+encodeURIComponent(t),{method:"POST",headers:{"X-HrOS":"1"},body:x.blob}).then(function(r){return r.json()}).then(okOr).then(function(){say("Expanded: "+x.name)})}
+  if(it.vfs){var vp=it.vfs.replace(/\.exp$/i,"");if(window.HrOSVirtualFS.exists(vp))vp=vp.replace(/(\.[^.\/]+)?$/," (expanded)$1");window.HrOSVirtualFS.write(vp,bytesToVfs(x.name,x.bytes));say("Expanded: "+vp.split("/").pop());return Promise.resolve()}
+  return window.HrFiles.save(x.name,x.blob,"Expanded from "+it.name).then(function(r){say("Expanded: "+r.name)});
+}
+/* make an .exp next to a file; offer to remove the big original */
+function expMake(it,where){
+  return expItemBytes(it).then(function(u8){
+    if(isExpBytes(u8))throw Error(it.name+" is already an .exp");
+    return expPack(it.name,it.type||mimeOf(it.name),u8).then(function(p){p.before=u8.length;return p});
+  });
+}
+function expSaid(name,p){return name+".exp — "+expFmt(p.before)+" → "+expFmt(p.blob.size)+(p.header.webp?" (picture re-saved as WebP)":"")}
+
+/* ----- virtual files: an opened .exp looks like a normal file to every app until it's closed; saving packs it again ----- */
+var EXPV={},EXP_SAVE={};
+function expRepack(vp){
+  var e=EXPV[vp];if(!e)return;clearTimeout(e.tm);
+  e.tm=setTimeout(function(){
+    var nm=vp.split("/").pop();
+    expPack(nm,mimeOf(nm),vfsBytes(e.content)).then(function(p){return p.blob.arrayBuffer()}).then(function(a){
+      EXP_ORIG.write(e.src,bytesToVfs(e.src,new Uint8Array(a)));
+    }).catch(function(x){say("Couldn't save "+nm+": "+x.message)});
+  },250);
+}
+var EXP_ORIG=null;
+function expWrapVfs(){
+  var V=window.HrOSVirtualFS;if(!V||V.__exp)return;V.__exp=true;
+  EXP_ORIG={read:V.read,write:V.write,exists:V.exists,isFile:V.isFile,stat:V.stat,remove:V.remove};
+  V.read=function(p){return EXPV[p]?EXPV[p].content:EXP_ORIG.read.apply(V,arguments)};
+  V.exists=function(p){return EXPV[p]?true:EXP_ORIG.exists.apply(V,arguments)};
+  V.isFile=function(p){return EXPV[p]?true:EXP_ORIG.isFile.apply(V,arguments)};
+  V.stat=function(p){if(EXPV[p]){var c=EXPV[p].content;return {path:p,name:p.split("/").pop(),type:"file",size:c.length,mtime:Date.now(),perms:"-rw-r--r--"}}return EXP_ORIG.stat.apply(V,arguments)};
+  V.write=function(p,c){
+    if(EXPV[p]){EXPV[p].content=c;expRepack(p);return p}
+    if(EXP_SAVE[p]){delete EXP_SAVE[p];EXPV[p]={src:p+".exp",content:c};expRepack(p);say("Saved as "+p.split("/").pop()+".exp");return p}
+    return EXP_ORIG.write.apply(V,arguments);
+  };
+  V.remove=function(p){if(EXPV[p]){delete EXPV[p];return}return EXP_ORIG.remove.apply(V,arguments)};
+  var H=window.HrOS&&window.HrOS.files;
+  if(H&&H.register)H.register({app:"files",id:"exp",name:"Expand and open",exts:["exp"],binaryOK:true,priority:100,open:function(path){
+    expUnpack(vfsBytes(EXP_ORIG.read.call(V,path))).then(function(x){
+      var vp=path.replace(/\.exp$/i,"");if(EXP_ORIG.exists.call(V,vp))vp=vp.replace(/(\.[^.\/]+)?$/," (opened)$1");
+      EXPV[vp]={src:path,content:bytesToVfs(x.name,x.bytes)};
+      try{H.open(vp)}catch(e){delete EXPV[vp];return expOpen({name:x.name,vfs:path})}
+    }).catch(function(e){say(e.message)});
+  }});
+}
+/* Files (Terminal folders) right-click menu: Save as .exp / Expand */
+function expVfsMenu(){
+  document.addEventListener("contextmenu",function(e){
+    var row=e.target.closest&&e.target.closest(".hfx .hfx-row[data-path]");if(!row)return;
+    var p=row.dataset.path,V=window.HrOSVirtualFS;
+    setTimeout(function(){
+      var m=document.querySelector(".hfx .hfx-menu");if(!m||m.querySelector("[data-exp]")||!V.isFile(p))return;
+      function add(label,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("data-exp","");b.onclick=function(ev){ev.stopPropagation();m.remove();fn()};m.insertBefore(b,m.querySelector(".hfx-minfo"))}
+      var nm=p.split("/").pop();
+      if(/\.exp$/i.test(p))add("Expand a normal copy",function(){expUnpack(vfsBytes(V.read(p))).then(function(x){return expExpandCopy({vfs:p,name:nm},x)}).catch(function(x){say(x.message)})});
+      else add("Save as .exp (smaller)",function(){expMake({vfs:p,name:nm}).then(function(pk){return pk.blob.arrayBuffer().then(function(a){V.write(p+".exp",bytesToVfs(p+".exp",new Uint8Array(a)));V.remove(p);say(expSaid(nm,pk))})}).catch(function(x){say(x.message)})});
+    },60);
+  },true);
+}
+/* the Files library: open .exp; "Save as .exp" / "Expand copy" buttons call this */
+var _openExtraBeforeExp=null;
+function expLibToggle(rec){
+  if(/\.exp$/i.test(rec.name))return expItemBytes(rec).then(expUnpack).then(function(x){return expExpandCopy({name:rec.name,blob:rec.blob},x)}).then(function(){return {expanded:true}});
+  return expMake(rec).then(function(pk){return window.HrFiles.save(rec.name+".exp",pk.blob,"Compact copy").then(function(){say(expSaid(rec.name,pk));return {packed:true}})});
+}
+function bootExp(){
+  expWrapVfs();expVfsMenu();
+  _openExtraBeforeExp=window.HrOSOpenExtra;
+  window.HrOSOpenExtra=function(rec){if(/\.exp$/i.test(rec.name)){expOpen({name:rec.name,type:rec.type,blob:rec.blob,id:rec.id});return true}return _openExtraBeforeExp?_openExtraBeforeExp(rec):false};
+  window.HrExp={pack:expPack,unpack:expUnpack,open:expOpen,make:expMake,libToggle:expLibToggle,said:expSaid,
+    markSave:function(p){EXP_SAVE[p]=1},
+    packBlob:function(name,blob){return blob.arrayBuffer().then(function(a){var u=new Uint8Array(a);return expPack(name,blob.type,u).then(function(p){p.before=u.length;return p})})}};
+}
+
 /* ---------- start ---------- */
 function v10boot(){
   try{applyAll()}catch(e){console.error(e)}
@@ -29262,6 +29506,7 @@ function v10boot(){
   try{bootE()}catch(e){console.error(e)}
   try{bootE2()}catch(e){console.error(e)}
   try{bootLite()}catch(e){console.error(e)}
+  try{bootExp()}catch(e){console.error(e)}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",v10boot);else v10boot();
 window.HrOSv10={IME:IME,imeSwitch:imeSwitch,xget:xget,xset:xset,switchAccount:switchAccount,addAccount:addAccount,removeAccount:removeAccount,accounts:accounts,makeBackup:makeBackup,restoreBackup:restoreBackup,runProgram:runProgram,printBlob:printBlob,askPermission:askPermission,speak:speak,readZip:readZip,makeZip:makeZip,vfsExtract:vfsExtract,vfsCompress:vfsCompress,parseMessage:parseMessage,parseFetchList:parseFetchList,parseFolders:parseFolders,buildMessage:buildMessage,occurrences:occurrences,importIcs:importIcs,exportIcs:exportIcs,vcardImport:vcardImport,syncNow:syncNow,mergeVfs:mergeVfs,makeRestorePoint:makeRestorePoint,recStart:recStart,recStop:recStop,voiceToggle:voiceToggle};
