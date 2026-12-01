@@ -1755,8 +1755,8 @@ function buildTerm(body,ctx){
     ver:function(){print("Go 18 [Version 18.0.2]")},
     date:function(){print(new Date().toLocaleDateString([],{weekday:"long",year:"numeric",month:"long",day:"numeric"}))},
     time:function(){print(new Date().toLocaleTimeString())},
-    whoami:function(){print("qnx\\y72892678")},
-    hostname:function(){print("HROS-17")},
+    whoami:function(){print("go18\\y72892678")},
+    hostname:function(){print("GO-18")},
     uptime:function(){var s=Math.floor((Date.now()-BOOT)/1000);print("Up "+Math.floor(s/60)+" min "+(s%60)+" s")},
     dir:function(){print(" Directory of C:\\Users\\Go\n\n  <DIR>   Documents\n  <DIR>   Pictures\n  <DIR>   Sheets\n  1 KB    readme.txt\n\n  1 file, 3 directories")},
     ls:function(){CMD.dir()},
@@ -6211,7 +6211,7 @@ document.addEventListener("keydown",function(e){
       "Welcome to the Go 18 file workspace.\nYour files are stored locally in this browser.");
     file("/home/user/Documents/ideas.txt","My ideas:\n- Organise my Go files\n- Build projects");
     file("/home/user/Projects/example.sh",'#!/bin/bash\necho "Hello from Go!"');
-    file("/etc/hostname","HROS-17");
+    file("/etc/hostname","GO-18");
     return {nodes:n};
   }
 
@@ -8262,7 +8262,7 @@ document.addEventListener("keydown",function(e){
     function promptStr(){return promptUser()+"@GO18:"+shortPath(cwd)+(sess==="root"?"#":"$")}
     function setPrompt(t,root){if(prSpan){prSpan.textContent=t;prSpan.classList.toggle("root",!!root)}}
     function prompt(){if(reading)return;if(pendingSrc)setPrompt(">",sess==="root");else setPrompt(promptStr(),sess==="root")}
-    function onName(){if(!prSpan||!prSpan.isConnected){window.removeEventListener("hros:displayname",onName);return}if(prSpan.textContent.indexOf("@HROS:")>=0)prompt()}
+    function onName(){if(!prSpan||!prSpan.isConnected){window.removeEventListener("hros:displayname",onName);return}if(prSpan.textContent.indexOf("@GO18:")>=0)prompt()}
     window.addEventListener("hros:displayname",onName);
 
     /* ---------- variables ---------- */
