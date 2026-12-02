@@ -12910,6 +12910,11 @@ function fill(el,slot,size){
     g.textContent=p.g;
     g.style.cssText="font-size:"+Math.round(size*.5)+"px;line-height:1;color:#fff;font-weight:700;font-family:var(--font),'Apple Color Emoji','Segoe UI Emoji',sans-serif";
     el.appendChild(g);
+  }else if(size>=100&&typeof window.HrOSLogo==="function"){
+    /* lock screen with no picture yet: show the Go 18 logo */
+    el.style.background="radial-gradient(120% 90% at 30% 15%,#3b4bd6 0%,#1a2170 50%,#0b1030 100%)";
+    el.innerHTML='<span style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:#fff">'+window.HrOSLogo()+'</span>';
+    var sv=el.querySelector("svg");if(sv){sv.style.cssText="width:70%;height:70%;display:block;margin:0;flex:none"}
   }else{
     el.innerHTML=DEFAULT_SVG;
   }
@@ -12924,6 +12929,7 @@ function applyStart(){
   Array.prototype.forEach.call(document.querySelectorAll(".pfp-start"),function(b){fill(b,P.start,40)});
 }
 function applyAll(){applyLock();applyStart()}
+window.addEventListener("load",function(){setTimeout(applyAll,50)});
 
  
 function openProfile(){
@@ -13815,6 +13821,7 @@ function apply(){
   if(t)t.textContent=n?"Good to see you, "+n+".":"Good to see you.";
 }
 if(apps)new MutationObserver(apply).observe(apps,{childList:true});
+window.addEventListener("hros:displayname",apply);
 apply();
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function page(main,msg){
@@ -14532,12 +14539,12 @@ function p2(n){return n<10?"0"+n:""+n}
  
 var seen=false;
 if(!seen&&!REDUCE){
-  var boot=mk("div","","<div><div class='crb-logo'>Go</div><div class='crb-sub'>Version 18.0.4</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
+  var boot=mk("div","","<div><div class='crb-logo'>Go</div><div class='crb-sub'>Version "+(window.HROS_VERSION||"18")+"</div><div class='crb-bar'><i></i></div><div class='crb-msg'></div></div>");
   boot.id="crBoot";desk.appendChild(boot);
   var fill=boot.querySelector(".crb-bar i"),msg=boot.querySelector(".crb-msg");
   var steps=["Waking the kernel...","Mounting desktop...","Tuning the glow...","Loading apps...","Ready."],i=0;
   (function go(){
-    msg.textContent=steps[i];fill.style.width=((i+1)/steps.length*100)+"%";i++;
+    msg.textContent=steps[i];var sb=boot.querySelector(".crb-sub");if(sb&&window.HROS_VERSION)sb.textContent="Version "+window.HROS_VERSION;fill.style.width=((i+1)/steps.length*100)+"%";i++;
     if(i<steps.length)setTimeout(go,330);
     else setTimeout(function(){boot.classList.add("out");setTimeout(function(){boot.remove()},700)},420);
   })();
@@ -25075,7 +25082,7 @@ html.v10-cursor,html.v10-cursor *{cursor:url("data:image/svg+xml;utf8,<svg xmlns
 (function(){
 "use strict";
 if(window.__hrosV10)return;window.__hrosV10=1;
-window.HROS_VERSION="18.0.5";
+window.HROS_VERSION="18.0.6";
 var HD=window.HrData||{},C=window.HrOSCore,HUB=window.HrOS,NATIVE=window.hrosNative||null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function say(x){try{if(x)HUB.ui.toast(x)}catch(e){}}
@@ -25756,7 +25763,7 @@ backup:function(main){
 updates:function(main){
   main.innerHTML='<h3>Updates</h3>';
   var ver=(document.title.match(/17[.\d]*/)||[""])[0];
-  var c=card(main,"Go",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"18.0.5")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
+  var c=card(main,"Go",'<div class="v10muted" data-st>Version '+esc(window.HROS_VERSION||"18.0.6")+'</div>'+btn("Check for updates",'data-chk',true)+'<pre class="v10log" data-log hidden></pre>');
   if(!OSM){c.insertAdjacentHTML("beforeend",'<div class="v10note">On a Mac or in a browser, get new versions by downloading the newest Go zip and running setup again. When Go is the operating system, it updates itself from here.</div>');return}
   var st=c.querySelector("[data-st]"),log=c.querySelector("[data-log]");
   function poll(){api("GET","/api/os/job").then(function(j){if(!j)return;log.hidden=false;log.textContent=j.log;log.scrollTop=log.scrollHeight;if(j.running)setTimeout(poll,1500);else st.textContent="System update finished."})}

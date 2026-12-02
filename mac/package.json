@@ -1,0 +1,8 @@
+{
+  "name": "go18",
+  "productName": "Go 18",
+  "version": "18.0.6",
+  "description": "Go 18 as a Mac app",
+  "main": "main.js",
+  "private": true
+}

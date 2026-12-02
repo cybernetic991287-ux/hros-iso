@@ -5,7 +5,7 @@ name: Build Go 18 ISO
 on:
   push:
     branches: [main]
-    paths: ["hros17.html", "backend/**", "iso/**", ".github/workflows/build-iso.yml"]
+    paths: ["hros17.html", "backend/**", "iso/**", "mac/**", ".github/workflows/build-iso.yml"]
   workflow_dispatch:
 
 permissions:
@@ -77,6 +77,7 @@ jobs:
             Go ${{ steps.v.outputs.ver }} — download the ISO for your computer:
             - **arm64**: Macs with Apple chips (M1, M2, M3, M4) in UTM, and ARM laptops
             - **amd64**: Intel Macs in UTM, and normal Windows/Linux PCs (USB stick)
+            - **Mac app** (no VM): go18-…-mac-arm64.dmg for Apple chips, go18-…-mac-x64.dmg for Intel Macs
             See README.md for how to start it in UTM.
           files: |
             iso/out/*.iso
@@ -84,4 +85,81 @@ jobs:
             iso/out/hros17.html
             iso/out/update.json
             iso/out/hros-backend-*
+          fail_on_unmatched_files: true
+
+  mac:
+    name: Mac app (${{ matrix.arch }})
+    runs-on: macos-14
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the version
+        id: v
+        run: echo "ver=$(grep -o 'HROS_VERSION="[0-9.]*"' hros17.html | head -1 | cut -d'"' -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Get Electron
+        working-directory: mac
+        run: |
+          cp ../hros17.html go18.html
+          npm install --no-save --no-audit --no-fund electron@latest @electron/packager@latest
+          EV=$(node -p "require('electron/package.json').version")
+          echo "Electron $EV"
+          echo "EV=$EV" >> "$GITHUB_ENV"
+
+      - name: Make the app icon
+        working-directory: mac
+        run: |
+          mkdir go18.iconset
+          for s in 16 32 128 256 512; do
+            sips -z $s $s icon.png --out go18.iconset/icon_${s}x${s}.png >/dev/null
+            sips -z $((s*2)) $((s*2)) icon.png --out go18.iconset/icon_${s}x${s}@2x.png >/dev/null
+          done
+          iconutil -c icns go18.iconset -o go18.icns
+
+      - name: Build Go 18.app
+        working-directory: mac
+        run: |
+          npx @electron/packager . "Go 18" --platform=darwin --arch=${{ matrix.arch }} \
+            --icon=go18.icns --app-bundle-id=io.github.go18.app \
+            --app-version=${{ steps.v.outputs.ver }} --electron-version="$EV" --app-category-type=public.app-category.utilities \
+            --ignore='^/go18\.iconset' --ignore='^/icon\.png$' --ignore='^/out' --out=out --overwrite
+          APP="out/Go 18-darwin-${{ matrix.arch }}/Go 18.app"
+          # sign it (no Apple account needed) so macOS doesn't call it "damaged"
+          codesign --force --deep --sign - "$APP"
+          codesign --verify --deep --strict "$APP" && echo "signature OK"
+          echo "APP=$PWD/$APP" >> "$GITHUB_ENV"
+
+      - name: Open it and check it works
+        if: matrix.arch == 'arm64'
+        run: |
+          GO18_SELFTEST=1 "$APP/Contents/MacOS/Go 18" 2>&1 | tee selftest.log || true
+          grep -q 'GO18_SELFTEST {"ok":true' selftest.log
+
+      - name: Make the .dmg (drag Go 18 into Applications)
+        run: |
+          mkdir dmg && cp -R "$APP" dmg/ && ln -s /Applications dmg/Applications
+          hdiutil create -volname "Go 18" -srcfolder dmg -ov -format UDZO "go18-${{ steps.v.outputs.ver }}-mac-${{ matrix.arch }}.dmg"
+          shasum -a 256 go18-*.dmg | tee "go18-${{ steps.v.outputs.ver }}-mac-${{ matrix.arch }}.dmg.sha256"
+          # the same app as a .zip (ditto keeps the signature and icon intact)
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "go18-${{ steps.v.outputs.ver }}-mac-${{ matrix.arch }}.zip"
+          ls -lh go18-*
+
+      - name: Put the Mac app on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.ver }}-build${{ github.run_number }}
+          name: Go ${{ steps.v.outputs.ver }} (build ${{ github.run_number }})
+          files: |
+            go18-*.dmg
+            go18-*.dmg.sha256
+            go18-*.zip
           fail_on_unmatched_files: true
